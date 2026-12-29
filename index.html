@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seni Rupa 5 · BAB 10 Mengkreasi Jenis dan Pola Ragam Hias</title>
+<style>
+/* ========== 1. WARNA & DASAR ========== */
+:root{--krem:#fbf1dc;--putih:#fffdf8;--cokelat:#7a4a24;--muda:#f3e2bd;--bata:#a8432a;--emas:#d9a21b;
+--biru:#1f3f73;--hijau:#4f8a62;--tinta:#33261d;--abu:#6e5f50;--garis:#e2cc9c;--bayang:0 8px 24px rgba(70,45,20,.12)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Nunito","Trebuchet MS","Segoe UI",Verdana,sans-serif;background:var(--krem);color:var(--tinta);line-height:1.65;font-size:17px}
+h1,h2,h3,h4{line-height:1.3;margin:.2em 0 .5em}
+h1{font-size:clamp(1.5rem,3.6vw,2.1rem);color:var(--biru)}
+h2{font-size:1.45rem}h3{font-size:1.15rem;color:var(--cokelat)}
+p{margin:.4em 0 .9em}
+svg{max-width:100%;display:block}
+.g{width:100%;height:auto;border-radius:12px}
+.wadah{max-width:1040px;margin:0 auto;padding:18px}
+.kartu{background:var(--putih);border-radius:22px;box-shadow:var(--bayang);padding:22px;margin-bottom:18px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+.grid2{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));align-items:start}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mt{align-self:start;min-width:0;border:1px solid var(--garis);border-radius:16px;padding:14px;background:#fffdf7}
+figure{margin:0}figcaption{font-size:.9rem;text-align:center;color:var(--abu);margin-top:6px}
+.sedang{max-width:520px;margin:0 auto}
+.kecil{max-width:340px;margin:0 auto}
+.muncul{animation:muncul .35s ease}
+@keyframes muncul{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ========== 2. TOMBOL & FORM ========== */
+button{font:inherit;cursor:pointer;border:2px solid transparent;border-radius:999px;padding:9px 20px;font-weight:700;background:var(--cokelat);color:#fff;min-height:44px}
+button:hover:not(:disabled){filter:brightness(1.07)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.klik:focus-visible{outline:3px solid var(--emas);outline-offset:2px}
+button.garis{background:#fff;color:var(--cokelat);border-color:var(--cokelat)}
+button.utama{background:var(--bata)}
+button.pilih{background:#fff;color:var(--tinta);border-color:var(--garis);border-radius:14px;text-align:left}
+button.pilih.aktif{border-color:var(--biru);background:#e6edfa}
+button.pilih.benar{border-color:var(--hijau);background:#e2f4e6;opacity:1}
+button.pilih.salah{border-color:#c0392b;background:#fdeaea;opacity:1}
+.baris{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.kolom{display:grid;gap:8px}
+input[type=text],textarea,select{font:inherit;border:2px solid var(--garis);border-radius:14px;padding:10px 12px;background:#fff;color:var(--tinta);max-width:100%}
+input[type=text],textarea{width:100%}
+textarea{min-height:78px;resize:vertical}
+input[type=color]{width:52px;height:44px;border:0;padding:0;background:none}
+input[type=range]{width:150px;accent-color:var(--bata)}
+label.f{display:flex;gap:6px;align-items:center;font-weight:700;font-size:.95rem;flex-wrap:wrap}
+.umpan{border-radius:14px;padding:12px 16px;margin-top:10px;background:#e6edfa}
+.umpan.ok{background:#e2f4e6}.umpan.no{background:#fdeaea}
+.catatan{background:#fff3cf;border-left:6px solid var(--emas);border-radius:12px;padding:12px 16px;margin:12px 0}
+.klik{cursor:pointer;border:2px solid var(--garis);border-radius:16px;background:#fffdf7;padding:8px;transition:transform .2s}
+.klik:hover{transform:translateY(-3px)}
+.klik.aktif{border-color:var(--bata)}
+.chip{display:inline-block;background:var(--muda);border-radius:99px;padding:1px 12px;font-size:.85rem;font-weight:800;color:var(--cokelat)}
+
+/* ========== 3. LOGIN ========== */
+.login{min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(circle at 92% 8%,#f5d98a 0 150px,transparent 151px),radial-gradient(circle at 6% 94%,#cfe0c4 0 180px,transparent 181px),var(--krem)}
+.login-atas{display:flex;align-items:center;gap:10px;padding:14px 18px;font-weight:900;font-size:1.15rem;color:var(--biru)}
+.logo{height:auto;width:150px;filter:drop-shadow(0 2px 4px rgba(60,30,10,.4))}
+.login-isi{flex:1;display:grid;grid-template-columns:1.15fr 1fr;gap:28px;max-width:1080px;width:100%;margin:0 auto;padding:6px 18px;align-items:center}
+.pita{height:16px;background:repeating-linear-gradient(135deg,var(--bata) 0 12px,var(--emas) 12px 18px,var(--biru) 18px 30px,var(--emas) 30px 36px)}
+footer{text-align:center;padding:16px;color:var(--abu);font-size:.95rem}
+@media(max-width:760px){.login-isi{grid-template-columns:1fr}.logo{width:110px}}
+
+/* ========== 4. HEADER & NAVIGASI ========== */
+header{background:#fff;box-shadow:var(--bayang);position:sticky;top:0;z-index:5;border-bottom:5px solid var(--bata)}
+.head{max-width:1040px;margin:0 auto;padding:6px 18px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.head .logo{width:66px}
+.merek{display:flex;gap:10px;align-items:center;font-weight:900}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:transparent;color:var(--cokelat);padding:6px 11px;min-height:40px;font-size:.95rem}
+nav button.aktif{background:var(--muda)}
+.bar{height:12px;background:#efe3c6;border-radius:99px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--emas),var(--bata))}
+.tahap{display:flex;gap:6px;flex-wrap:wrap}
+.tahap button{font-size:.9rem;padding:5px 14px}
+.nilai{font-size:3.6rem;font-weight:900;color:var(--bata);line-height:1.1;text-align:center}
+@media(max-width:600px){header{position:static}nav button{padding:4px 8px;font-size:.88rem}.kartu{padding:15px}.wadah{padding:10px}}
+
+/* ========== 5. AKTIVITAS ========== */
+.papan{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;max-width:480px;background:var(--garis);padding:4px;border-radius:14px}
+.papan button{padding:0;border-radius:6px;background:#fff8ea;aspect-ratio:1;min-height:0;border:0}
+.papan svg{width:100%;height:100%}
+#kanvas{width:100%;height:auto;background:#fff;border:3px solid var(--tinta);border-radius:14px;touch-action:none;cursor:crosshair;display:block}
+.cek{display:flex;gap:10px;align-items:flex-start;margin:6px 0}
+.cek input{width:22px;height:22px;flex:none;accent-color:var(--hijau)}
+.titik{cursor:pointer}
+.modal{position:fixed;inset:0;background:rgba(30,20,10,.55);display:flex;align-items:center;justify-content:center;padding:18px;z-index:20}
+.modal .kartu{max-width:400px;margin:0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript><p>Aktifkan JavaScript untuk membuka buku digital ini.</p></noscript>
+<script>
+"use strict";
+/* ==================================================================
+   BAGIAN 1 · GAMBAR (SVG buatan sendiri)
+   ================================================================== */
+const LOGO = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAcwAAAEhCAMAAADF32DoAAABgFBMVEXqoqXgWmEkJCRXa9qZottQarOamprg3t+Tk5Obm5vdKDAbGRl1kdhnZmZaWloZnNstS+KZmKxCOztfwumCzezdOkQrVqPe3t5iXVzIyMh2dnaBfHzmfIJwhLkRPpyEgH7hvsVFQD6Afn7DwL4+Pj5hYR+Ff4VAPYx+foB+gICIf4CBgX/Dw8MAAAD9/f0BounmISkZRLEhOu0cQMcdPdQyKikwMYoAnuYXRp0gPdzp6OwrLIflHCUcOOnX19dwx+oBAQHIyMnO6fWQ1e8UPLJNuebR1+205PQpq+PX8vm5xO64t7c4suUrR81FRpG3t7fcJi85NTSqt+il3PFYVVXGxsZxh9Cpp6eMmcxMR0eKh4ewttYzVq5QaM6np6eWlpbFzOmUptUlSa94dXV0d6+Hh4fz2Nh3d3fDw8M4U8yYlpaZp+ZrZ2epqalISEhWVpo4ODizw92IiIhac821tbVnaKVXV1dXV1dnZ2eGiLd1dXVVVVX0yMlmZWWWlpampqaomGAAAAAAgHRSTlP//xz///9h0y6m////JWj///v//////2v/o5T///////f/ZP9IHS7/dXP/gB4A/v///////////////f////f///b+///////////5////zf//////0P/+////////r4///////3H+bi7/////yi7/Kv+O/7D/MExO/1Fz/zJzkUs5fR8AADmwSURBVHja7Z2JQ1rH9vgtuMSIMS71meSlfe99l98qFsUSb+SaC4gKUoqyKO5a409Ea9Wn1lb913+z37n7XHYs814aEw0M87nnzNnmTNfkix9XSVmWlfT9y/+kXS/9A3pu/HjIbzow23xcpv10SHsdmG09bhU/N/o7MNt4/CFjil+/4t93OzDbdpxgltI3P7/uwjTTlx2Y7TmOJSyW38z/MP8zoZm87cBsx9GPWf757fwPYLz+BtNU7jow2288Y3hdrxHLH36Y/wbDlU86MNvNvTwnLH8mLCFNbAZJTx2YbTUG0waWkOafmOZVB2Ybjbs+zPLvHEpIkxq1zx2YbTMeFOKSAJYanMyoPfd0YLbH6JUoS61g8jTTtx2YbRQq+GqQS4zz7y/XRXl5MK+Ye2kkiR1O4qL0dmC2m3tpHNThlE46MFvbvdw1cUmMNL++TBflZcH0aNxLa9n89s8XmRN7UTAvkkIsOYdztwOzRccrkon+xgaj3kXZ7cBsyfHmqxoqcB6U5s1lB2brjWPOvRQZ8yQnlrvtwGxV91KUJZcTu+/AbK2xh8XsH98Ks+TCBycdmK00bgTcSxuH87gDs0XdS1c0X1SG8yXAfJMjLOddsoThg5fkorwAmPfMvXTP8mVlONsfZq/sxr20Dh/k/qsDs9njX5KIe2kb2qMZzvsOzCa7JCLu5bw9zfmXkuFsc5j9jtlLrEm7bP3P19RFOenAbJ5LIpK9xBarg+hSF+X/dGA2aVyKuJfzJDLw1dbYpTmx9j7D2cYwb5MicklVKDB37XQxM2r7OzCbESpQBFwSZtxYlF6a0LzxdGA2j6VIRQEJK9jK5g9tf4azXWGeiLiXTNrocNhdu9q8pLZNYQpkL+eNLJ1tJfyyypsOzMYNWhz77bxIEF2YJnBR8Ikj+X0HZqPcy3MxMH/6TYZDfKGtS2rbEKaQe8mwwJHw7sTZH/50EOc2LqltP5gseym0/cFxcBgMphLsj4JGUxu6KG0H8566JK/touc0EwJHPhicATTX3NJsPxel3WCq2ct5QZfEG5yBIxjrVhuvwSdBIMN514FZzyFUHMuzlK4JSyCceS58YP0szKtFmO2W4WwvmHuSiA3DhX0iO4wl+I9XEnZR2rIIs61gimUvOZckQnQsGcGdiFsX5akDsz6Dy17OC7kk8VMNSyibrl2U5w7MJrqXqipNHOpYApqn+6JGLTv15+nArPVg2Utb9fjzN6qRswZZpniUc2DrFHNR5tsyi9IuMO/VjNe8mEtyEDDKJfyV4l0U+1wozaI8dmDWcpy4di99sRnzEQxuCNGch2Ek0t79rgOzduOKz17Om4uRNhOdt2SpdTj/Pv+CXJSuNmKJ7c95AZdEurZiOROcmwsGvVwWZV7IRXnfgdlQ95JzSXasWWKaO+Lhgz/bp2yv9WF6ht1mSeLbliyBjg0CmjNBLifmQPN1+5TttTxMseJYPkti4l5qYQahi8I5nF2vheLuaU8HZnWDFOHZbm3zGjN26zAYCNjDDOoczj/F4va5iw7MasaDUHGs1r20QanCFA4ftFMnzNaGeSJy9lLjkvhiAKUNTyqY8Is5TfhAyEV56MCsdBwLFcfyhVvemK1cUsmkw8vnq0XC95HjDszKhlj2knNJpB0nljqYGofz5x/a3UVpYZiC7iXnkvQAlq4kc06T4RRzUXY7MN27lzdCLgmXJQHuZcAtzDk+w2lXUz3fDr0TWxUmcy9/EI2sJwhLe5pBvWi6yHAyh/OiA9PNuHXtXnYfUpZuYMLBuSh99i4Ka2Xx2IHpwr2U3Z7X2wiowyVMNxnOb1qaZkvC5NzLeTGXJB+oHCZQtd1cTuy1UCfM4w5MsfEk5l5+1bqXlcOc02Q4xY6wtGTvxBaEKdLaR5MlifRoWLpWs1A2tSW1885le614Tqz1YIq4l/PzXJYkrmNZAcy5aRcltd+2bE6s1WAKnb3UmLH72zqWlcCcC7soqW3Z3oktBvPCtXu5dqhnWRHMuUpO/bWaw9laMO+Spvde2rgkB4eBQC1gQjPIRU6MXkd+14Fp6V4qAifuXvMuyUYgUBuYUDSDc2eiDidt7648dGCaj2Oh7CXvkuRjNYUZ5h1O+4BFSxZhthDMfgENp3FJJK8py4phTkMziHM4f2i3c2ItA5N2qLS1JDVZEr17WS1MYNJOhwWLMOdb8pxYq8BkFyC8FjVj41YsK5ZM4G5qXRQH2Wy5DGeLwLxIu3UvE9tWLKuACR3OsKYIs60cztaA+ei6q+HWYSBQD5hw43RfhJm87cBk7qWYGfuntqCyLjDDYfCLc1GcTuR+00pFmK0A80Sohci3Xx3cy5rAnA6GgWzOuchwtpCL0gIwHQoq50Xdy9rARCMc9ImV1M6rLspJB6buvJ5IEZ70iz3LGsAENPmc2A9C58SuOjD3hDJe2jNegTrDDIP/h8WKMPlDvs9/cZhiLUR4M/Y3R5Y1kcyw1uH8uS1clObCZGe8hN3L7sNAoCEwwf95F0Usw5ke/OvCfFAECjUMZ7waARMD5Yxah+uPf26Jc2LNhPlGFrlwhG/O7Qs0DGY4rDVqvzo1JmmBc2JNhKm6JPOCBZW/xBoLE/zHK7k99ffmrwhT8IxXn3OWpD5qFtGc5o3ab1q9d2LTYPa7dklEWdZqzyRMxbMoTW/v3iSYYme8+ILK/W1RlrWFOR3mCr26bK/ibHpOrDkwuYyXoBn722Eg0ByY07yLIuhwNqkxSVNgkoyX/bkO1+5lvWBO81kUhy2ele09/lVgPrhuO3EQCDQR5nR4ulu0CJPmxOT7vwbMXtfZy4+BJsIkLorwGc4mOpyNh9lL3cvXogWVH2PNhql3OO3z1V+bdeqv4TCfqHv5usIzXk2BqXVR/v66NXsnNhqmSMbrB03bCdcs6wMT0Nxv9cYkDYYp4F7O6854BQKtAXM6/Na1i3LzgmEKZC91V5j+VgHLesGc5rMoLVmE2UiYjzmBXlhVuCT1hqlxUf4U653Y0E6YDYRJ3Et784EFOBHLT60FExi1Qjmxec5FaWSGs3EwKzjj9anVYEIzSNBFaUYnzIbBFGwh0sdlLytDWV+YgGZE+OqFrw0uqW0UzD01tDkv6F5+F2hFmNqcmFiGc+9lweSzl/Mipk+8cpZ1hglclISoi/LtPxrqcDYEplj2slr3slEwK3I4L14KzNt/uHYvx832y1gscAgH/MIZZtB84O/MOBxPIEMtH9HxPRPqa8o36398GTDv+xw7VM6rGgllL8cDRpiHPfmDRDweiccTB/ltO56I5enOzvW115sHw7cBRz5/vXOaou32NbB1MAHFU+9bMFLg1/Scc05sXqB3YiNyYvWHSTPR4hmvjU9Glj0HqhEJbYqtHnuYsQ2/2Yis5b1ILu1hzoFdUQIDPDnxuDdsQjPsdd2s//4FwEy7dS8/ApJaD/NTz29GLlvbdsfgYz6/1Uh455zU7Fyc+/mdsGnCmjtZ9HchozbZ/jAHJYETyPwZr57vPumCBYcHplDidg0qYnm/9Vg7tTWAwuHgPvfT3rB5+YH4WRQc1ZIe2h7mK7SvCHc1jPQAHauluZ2wYGKV6UQwvTYw/XGv/SkwDUxzyYRGrXhODNGspKD28rLlYFoq2XlDC5FPZKhymbBmcmgN89pvS/OU3zWNMBPOkunC4SSBrV73IdC0LOeuag/zrvdvf6vEvPYo9h3UtC1ExhFGHuanbhsmB5YduoI7tjD9iRRHs0KYwKgVcjjJCX7Z7fLR1ki7NYZ5cQN3NSnXf+w6CbBnf8j9tda9/IS1rArzFzsk0nalMP0+WzXLwzy1hAnGmXNojyhZ92Ggc/rSVzWD6dlL96Vldf36bnrvK5iTecGpxiWJj39SB1WycY12PMjnN+JOoolgnmr+XWI/LukUbcrGmg2ucQ9MygZm+G3EqaSWqh7XhdEPbMayp0Yw3yRNBELZPRbvfEOab/1p8uSyxMJ7OPH9TwaYn3r49904jMUCscO8w66JggYpLrvhz8eCqdSOd40HuhOcqR7m9DSSYZuMEGWpXLoVzGf1lftrA5O2QTMM+eZY9FG7TFrsKsyf7r2wgsnvmBtEDGMcYTODFofzYpwE5wm1Uw7ShqBkRt7awQwn0I3UlrlaylJ23/bpHfx3xSJ64fuawHxQP1UhqdNUyp4gTnLljK5chGW8lHvsjZrADHBEEmqQNs9fsWgBk/+nXmTtwF+qy3pWE5hYMl/dy+YZTnpeoZLwzxNam1n0yspgLWDuqp+qNDAyUUzKGpyCW/OgTKKzVjFoK5jbEVMhjCXsNk0jzGsME96Ayv52TRBmXADm/2NBS10AmkRmK8pPX6BFy2bFd1wHmCdIdiTwsoDi5iwYmeyHAgf0XGwrIPU/nBpSC9jgK7yC75MwgckpA85yVRVtwhrmvmZ/pCkwhilhFwHSwJx2UrMA5uTlufEMJ42yV3gJChIk5UtB2BbuEpEov1yQ/EXpP2bJyGSLChNOsc2APBWMploojB45S5gWbggzcuMBlzDPhGByW3V8WggmMViYaTDP2QQVtnt6RKtfHkC/SYPVwnzCvADNI0UpS0ez6sgOE6GR3/WKSCfuYEANPv0pYyHJ5IQwRve+yKFLmN3OahbAPKsApqFan7Ks9CQ16Q85m5EEg4H2MFGFQGG2BB6Mo+LRhPJPjubsP0vq1ukRVBrEGWPVMTTCZQVzPGI0ZlUTSIofXFtLZkJrAGGWc/vOBpAW5r4wTF2bBtq6sdKaEbI1ybNfkDewVy1M9CrZ2VloHxczs+UPs5qRZZun4vzckOtn/vHzvMn1aFYwP/G5L94NuY4kNnq2zWsOiGtiCtMr5ppUBpNsJjhfTY2C8wpZkpOPyuyXkua5rw4mtHvKYJaFzOyIFubsppqGzDkmeDw5uqeoLokTzACfY5Y4mnbFI0aYp0HDlgksXDGYibA4TPV+wZ9fVxr40b6SMkAMoKSnJjDlLBRCSZLQF9pR5pY67eRLXeD6ka4uo+lkCVMTAYIhIOGCLjOYXMQ2kqoHTLXp2Df4U/YNVsbyPX7ekwMDSfH2QvYwycyGgURuKnLy6wcDzWG/VKBGimN96B3vpOZ4s8kS5qctbbJD5IAfgam6FxKBGUypRtFa0C6cx8FccwVz8k1OEyer8HAC6dta+EJYijk3zjClbFGWy8AfScolpbCpg5np82c3C8zrvBfa01HxoUZtWMLUhA1QlEC0q6URJn+jEDJwrWF2VwyTOZzVdBQmdjFjKRh0EIAJxLJcAjRnS1KpqOiF8whYu7PZJNO1vSI7gcHEs4b5XY8+yu+oa01hBrUs1+xLLauAyYzayk/CE5alL18Iyz8mawVTFcaylJwoJSe0oilLGfDbBI0iSLu2XiduSirrFbI1zMB3hmqeiM9eOg0wI6e6i8Ih3vrBnHzADJIV1uOR6EPxC7Zj/bLovitiABWZEbupSOVsUqtrj/xl9PsH5qbY2rUXz+n0s2EnsYEZMKnNiuTdwYTGzg6fB/UG6wkT+BX97/p7J6uSyyPXLB1gkjC7NMzwlfylzJFS4n0UuUDllj727sNXdjADsZ6IsezDxhIyg5nakCzKDJxgdlcCs4pBbB+VpXhRX5dznaSUPUoqyQ/ZDEGmbGZKcjGjiqbCZFQxtW6qhRmIbW8ZE+T5mDhMb15TsLBhXwSthXnWWJjHjOWR64SLQ9YE0TkamM1sHhU/YPH8Z9L//exmUmaB2swwBZs8KhMDJ31bS5iwFChurOZygMmZO9pEbN75rEnTYOpZukq4OMBER/GkstaALfq7NmfLskJjCCMUZrkwMJKsqL+1I8zA4UcDTqsrpIwwNcU/18AWclKzvkbCvHja7Se2Eul4BWyfbAXJsy6hoqJkVheTlT7MZkqS3usc+Y8RHMd1TdMZZiAWMOBcs4V5IFTN3nyYqD+AhPqSkKgKYIkzJX53x3SdKg36aSFhOcP7IwW/sjmwmZSKWpqFsmoIuaqUEIAJcB76IqJ1sxYw94FYzsw5w8w3DibpDwCf/guF+pe4WMRtItSxoAvFM6SCLMmFo+wms2KPJD8AefRV0chs8XvkwMiuZVMIJrSEdIR6Ym5gJrypoNnBzWZK5gnbz5MXORL3+TKgVJQ8cyy19JDAwWa5lFQUpfC/R6jL6VeyA5mCVOJEdgJL6ojilqYgTOimxB0PKFjBlHbQ2UyBG4caB/OeC1fjVUt+oYEf18kz5yJolKAm6jQzMrKZUe0g4HMOlL9yyZQMiQ5l3NJ0cE00wqk5e5K3LrU0ntCUvEjJzjQR5uVVLrf7oK9CLSkq0QHqYLpPnjnDRKUjcmbWOIBwyhNAOP0lw7fc0rSE+d13n7Z78gf7XMtZzUmiNTcwsVcy10TJHMQnb3Ypp3OySWZZmmWWOiWK+0pbZ5i44q84azY+SADkAIwjWNG8rQrmp/GNLXyuwGdWzQXjAduuYPoP5kxUrRGmtz4wL6kEkp56e0SxzlJlK21Sp6SS5JnAwaFdvzbcrhHOpF/OAudS+l7/HbJvnlcF87sDM7tVE6w1MYEITB93RIUT5VRwTm8E2cKsZThPPR6wpzp+8sAA2ziz1Cmp6GSuAExc8adkTGkSs7boT46Y09yrCqbPWM6uLcD0X1vCzHNmEl85cGrYOBsF85nLWgPRJJ5I5gs7znPEDNmKqjNFjvRhZVAwhwmFMzkykJWlCf03ZPFTiVYwP5qq08OIAMwgBzM1t2Z5bLpxMEnhalbCp0fIMZ7ylyJ9qyIwZAsVOSXiMMm7lixozn6AqjaTNOyraNZiDXStDCA1M63pLhJ3CzPI3TTjl66bAvMe609cBgtg9uuNH+BgErAVVoEJHbbFitY/bKFpYcllGanajJ4ynPZdFTBVhZrgnBW+NHrHEqZXcxYzFffrT4URTTtHYU6Dr+oHkyjV7CzeKD1XWE5p4A47JdkKj/+5gEnjv1yaWme7IrEsG+r3FFGVYVk3Gze5Q4E/0uff1vbwigVm6J6pgTkTPOVpbsyhQhLtmA4Hw/WDidXbEdkTny+InDLjR5qlxk/FHYMEj8Ff0QBiacKcZwnuqcDx/KArEBI892sJ88CkapZ3NFkI6PBwe3t7Z+f6lEnmtQYmkFQ+sHsGhHUO00yBcerd2dlJhYPT9jDDlcPcJZqUBHdIEXFWNX42mfFT8R0aog0qaO3f0dFR2RTnEVSyQEILmoC8LNhlA8H8zaFudgMWPse0mWrissQ24hEJTdEbIzT1MGeCO5KuQwVmmSD/FNYFmUomG9Nv31YKE4dglQG6J/YT67XIGbLkD5Vf8ifcbeSKyEehbKFqJyR5E0qoMqIpqxVLylnC/MSHeyJbG76NLU2mmdhFsW6uhDKgL3hGajbI48XdYzDMCLezhslhE669xdmp1+v1dXefrcHOffrWI4IwceRFIkXjfYM4B53UGj/4m+nJ+sMkJq1UKk5Y+SiKlEW1IyP6infn7rl3VjADPbY9Q7pjulNh/tPYzIwZTJ1NBB+NHQwzzp3xQ+Zs+K3Xsr9XhTBx2G6T7ImDbwhbFvmBxg+xjG4bAHPyNmnrbmIzCBm1XHBvRBIr8XpjCfPTgQ1L5n1yR/xsYPLuCvNQGMzuIHZNNEdtawMTe+pFctLyhBhDYMOUyPpkgGAqVZzLdQuTtGcy+B+a5DSOBskj2k3TeY7WMAPj1h261FgegxlnrYPNJDMY3DDEDhoAE+e5lIECiYk9kxBBiYvikQ2zqg7gbtqtkdvb5QlrmkVMU9W0ynBJpMjMBqZ17zxJDRiwqHoiZgMTJkwO1BgtDtEymD4Cc7rWMEmTMmzbgz2xl2yYrDYVRn42q90wXcJkhwuGRyxpHhGarGBveKAkkAWwg2nV1XKf71ixwVJiM9QA8vJ1szO43chMkAT28kGaPWEwvfWCib2ScgbvjoODMhcJoulorIHlu8bBpLLpl4ojDjSTDCa0cNGpr8FKYQY+9ewbi+zy/JETBvMgNhOwgEkEFp5SiO9wsbw4s4MpzLOawsReSYHhSus8TBgtICHZKm9pdNnV8p4dKSll7TUtieQmi2grdQrS2sOEPb23Ihofxas9PcRSJPkYCxqcJuJoRKQ4BxPQTCT4Cr25BDuQQmF21xIm9kpksghP1BhSN8xN5pVUe8mC2xalF+qBta6jEYuk2BF0MHEsqKusZqqvKoeJeH7cONja2jrYyPccGk5NH/Zso3E4o96eAH7mMJVKgV/87QmAZkrTch/6kaen3tPgNIXpS4CxBkb3GRzd3d0+MLxwvHUdNMBKdpPiwuF25UuZT5Vgr0Ssc1MNYU5OHqv1KlKhbGbaorYkSXyeKLmpZsNsEq4CMFHkNYb+Y3kwAX5HpRlUAfKXYczA3dKqRo80qJgLWwzXESCsZIt4w8x5cBhPt2FijStV3cS9gubBnmeuokxKFrMZI83yQEaBxQkjJNMy4ZANEIIpeKuJ08UmEKamc3AQ/09zr0nYNrwuDhNbsjJOOcg071X+ovAb5lGVYbwqYMJjebK2yWWy9P1ReWJiIpvdRGcVjqTswKYETNoMjR98j83gBsCs/yU1bmASJVsk+wwxhrQeJpbSpKc5MMEDhw+hKBqoX5VCoTBcKm9mZkvS5sCEJlpUsD0W/lJhYnilTVIPhXOa8gDbMEtfaOhHrsHVjJX2aH+FCzAzmxNHxWJpeLhUPKLqNgN/L8gjwKTlWnqNyHbXQfzRdJg4ozlncoNJFTBveSULNhkip7N8Ppoo2avJ5sH0IDbf20T2gJJN+rP6mPtJdTANtg/6C94kiuFh5Mdvk+ZE0W+au0+nkcljZviIwcQ7ZLZItNIxkUa2YWaYkk1PNhEmOey3aU2zKzmbkfni6YJN6aUTzG10ddT+bwe+Hg3J7Xw3+Pu1g2vqdp7m0QB/ZiYsukIqD1zLHfi7dwc6Jqe+tf39NW+KQD71nSX24/trZz7vHL0CDEJMebvX4vHEmfct+Muwa5jYDSlliVdyQUK0JT6HiRPSQm1+6gfzjW0BJtKrpYEsv21mbbYGW5ifevh0dGJbLR9Rc5tx2INkRg0exK8pzJREG3KR6EB8J3WmZqhRf2guRZrYCdJ6gzkfqzSRui26ztrCTGMlS6sUsYueYTlM5JUUa6Zkq7nXpN8pI5aVPgxots3/sG7OaAfzU5422/cdxPlKEfz3a6QFP76AaLsnH6EBHQIzQvsHn+7gIK+kVgOtAd2KCxAiZz5fd4K7lCaMu5Psd/sSOMkiLpme20G1tLJcImmjK1IEJPFeScZfMyVbDUxSxWJDEzgos0lOE3+wnrcdTB+9+guMw7yEK0NoOFbqgX97gJPNeP/coRV4ephACKlIxs/y+TMJieZpRK07mIMtSdbmwohlAtMOkyv5JFOaJjA9u7Ikpx/IAiWzxIm81eTBiFeCwwXyRbNh0gLMpHUKZfjrSEZW1FIE6/Iua5jf/aKpaIeVeahXKVGoqEd7DJd4RbaD0JaN4aj8gR5mcCZF02IbSL3uxGFZ1xlJmYSBXRSGVV+RFNovz3CIHn6NY/GmzdqNMG9z5BKBS1RYtEktWaJky3yhSA0t2Sph0nOiNvnNLgXslCVNpto8aGUNk7Rb6+HaBqMiLlw7S1QuKb7cAtsm2DfXWDJMs2dyt514cXA2pSZNvLh8djqY90upILy2jTs1RPpVnAnBvKFuB/KdpSSxZK/4PBhyNllMNu1pAZi0NYa/kLUxgj74JzTlXXvuYPr0R016EExSWkDPE5GDYXDbpJ0pzGFKJNvFBklnXpPQQRj8OLxiiAoshonJSm8FSi0fmTH1Xo2o7BIlmxxQTJTs3WQrwMS9FdBj+GHTwggqzxaYf3KEg82uYOK13uDyIxIQQFrUTvPTsS3GVhDmDHE4Ccz9FI0dnMWBag0T5UxgvpWsbgUzwOxlBPvZOSH5FitZabaoCf1ka6pkq76l743ikEE5kjYz8jDvnJjmNS1hjhtPmhyAfZJcwsea8JMdFGpdUZg0htDNlQRNzwGMKRgs2CEt9pB7SWF2C8C8YgfabzxJdpcXrhQ50ilZuaZKtvorFy9uuNjs8ISRZ6ELiSfeNCWrmoM//BYwPxoPIcTUygLWbp+asMCgdalmg+yG2v18KhgOB3HQB2v3CLlKnGysZwIwkcdWgq+Zm7zchbjkK3J7kKIqWZiQxtUFUg1vL67+/kw1vylLftiSZCSjPUJdHChSRUt+1Njazwrmpw2TEyWqWmUuJz1+cu0eJl9e0n0aDE/DaDsxeaQ8ykh785IwTCSZRQhRAX+6POl9goWw6INntEp2s0aJr1rCRFd2knNF5WKX/FVWkoVimTWy2PyanVWSXETPzNm0hHlgcbViQnurCYXprQAmfwhFOjtF0VnzMiBhNXukaG8iwVnNEt+EgsTxcp4Wgwm2TlJMktwcmB3ZzMKhdiU5UoCHiQNBJXL7lPQouGc2BGYwdcbdeZ2HMYMwgRnXDK8wzKROgWp6fWMlW6z4tHudYbLu65JZI4tCaaCIA0HlQgE3JTwRhPmdlZpdq52ahdmS025VOruBbBI1G0ml3nJDJAKEYJYLugNTxzxLpGQzjkVuTYPJbg3wK1kTb3OCKNpsoSihz/ksas0SA2hcD1NvAPXQEveZAIMZFIE5R7yUlNrFFAgg9SxT4TDJgIUFU2Co+K5c1J9+4y7IQ5YsyUg/tiTMyctnqqoMTflnyzAQBC3akVJZPjJ7It24Jhw8M9ck4Eoy54KpFMlNp7wEZ2KOwmSepWVC0wJm2RAe2ZM14YJyLepk6wYTCGeO1dTqcSZLA6WvcBMtZxXkbCqiMMnR6Q19UtouaHDgSs2exb20boQ0PoDySKN8YYf6EQNMFCnIlo3nUj39kqpkcRzvfLJlYYIPwo50D2/qGo9kZ3HoIJvMwKtq5EtRmIZwXmB7O2AVzttBMPOaI0Rq1sQE5hzMcuaDpDqPeikAJtk0u1lOOvxWLGuCYSL18zdNWuJG4pRsobZxvHrAnLx7x3YGbYtaYNGW4enN2YkScjb1rrJ4oD2wHY9vGwLt1yTQDussqQoml5mcOkjmGjxXhPTsHDl4G0HxPJwknaOlI9Pdpjkw86DBpgEm07JZNY73PNnSMFkIIano4rVKcaAAk2ETE9jZPBaFSa4Q/+2T2gcR74x5/ppikgKDSRMmpnmoZ4P0TLXlnnmGerYjPUt2yu6gGlz3kSKSuTN/xCsime/MYD6yHaj8hZ0Syk22OsxJ0kWjVIZUlSL1Nze/bo7AnmwZco7oSjg5/YlPTgd64v74Nm/QXrPkNOtgQfqMRHZisWDqwO93COeRdhXQQUmoWWiiaCUviu9518BXQnsmKhXJaGFeUbEsweIC0rWylnG8esGcZPGDiYIswSuOlWSpnJktKbMfpBGWO3nnomzkI67rOPChspE4u6EGB9nWfHzZCH/0VjqAFSX7XnuYyOqJdG/ku3EpUGSH1AAFyXbdjcpJJMGyERRcx6WIBOYF7ZinoGABdTH7J9sAJjku74cHTjIwGlQuFpLDIxn5w6xSYLkTFzAD3213swhNZOMwYFrQ5TvE50zwCYV8RO0RgxWyddAgxQUMWDwPJUu86kFN4YIuaN5JA5xknih0Pb6Qkazm+r7GwlRvNlPKmQEabgdeydeRLOqvt2kSnXUstfx4kNjfTxz8or04KgZLMPf3uVJLUgUdO/Sif7AB2wWndq6vr1Po+FDqGg3d7Qmp6+418NP7a91emDiZZqWWYS8syUys+bxhwaCBB34QGcfqEEx6MVhylqAsK/VwMesFk8tZy0XOBioUBoYVCjPnDqZFCTStf9Z+A5/ng4XQQXwATC2DZl9aFUHroYXx/ilcBI1qYxUMs+/Kw1QsFcus4q9lPV4DYKrWm1/qOtpk6ZOJzFegezelSmHW4HjCjKG8nXTPg79Nh2nNrPDQw0QNjZL0YFCSoFMyZLdkp6Uf2wcm8J25PASwafGZamX2SM5UIZm1O2syY3Z91HTQ7NyQu7MmJ7jwrqDJkpRQoODLwBG7i/Fksp1gTt7f8J20FKhvM/LRrHKEj0C9a5Zkzlhq2KDZGTAnnHqYT/gwNA8T+5ZAw7LNZ/d+sr1gTk4+7PIH/qTSRLYgz07IKHGrj3788VKO9L3DZ2kHZrP09mYZq1hW/CzdPNZrxesIE1gDVzntlWr+o1lyh/LdC4WZZsnnLzg6khzQimX6vn7rXVeYYAzupXn5VLD583IlE6kd6oWAz1pALNnBL3mvnotdb5gwinDM8czSOzI8LxImOrYqDdDwQKaIodI6jP6LyTaHCeMIewqr4JOSkjHZ91JgottjlS/acSR0f3PbwAQ4j/sV0hkc65ybFwmzlx0JYmM2KXSzejvBpGUwxYGRomzsc/miYBZ5llTFKr31X+EGwkQVanJSkgpfUbDL8wJhpln+Wadizy8nXxRM0tr6wwjpVXH1cmC+0iTAMipLYsXKVw1Z4QbCxJlOmVW287HmNu8DxNpLaI1Zul3m7idfHEzcfAPG3ZGzyZ84aXOYf9AEg8aYzZKIyY1n8uXBxDvKETtB9OolwFzjJfOEN2bJdim9b9j6NhQmKhAeHiAwpZcHs19NXdJYbJ0SJM2H+YA+3Sa5VIFXs/cvA2aORWbp6cX07eQLhXmJ7dlSZlPfR894Sc2n5sDEjQ2EU9NhDcwLZv+QCLR/1zP5UmHS20DxFZJ8eBbfBTaOmjmP46GBitoGNwomL4zWnYPJyTAe5oOf2D+kP4x01dDVbTBMeueyImkPo7IeHRIYETDIgchEIvEb7OR9cLDh+9jTA2Af0o7Q9YNJCII/Q1jenR10edRZN+zzDSa0D0acdn8nl8yccDZBkbZQq38strkwJx/TXLqag+lR/CIDgI4ntjbyPT3bh9ZIK4YJG3rDP6a8AODZGmAmSSLTors/cqSz1PRp6HbZDJiTk2p3HE0W7L3f5YgnDnzX26YVey5hzqktS+dSO77utbjkci67XDJTyiYb7F02EebkoMIaqhjC8G6HFF/b6NnWA3UBk/QMRsWzgOO+VMkszj1cMtMvCd5l9yJgkpuxDOX5Jzd9fbmkgoaMhiQJaTkpvgFENBZQC9qFYVKRTO3kE2IcJTTw/GQ011yvtswAK97jyb8GzMmL53Ty3CYj5IFjEI5XYNw/9Pb2vu/vv3l3XgCUzddcWvNtM3PXhWTCmxRO82sRK3CyUnj37ma3v/8KTOLh/tX/BVNCMxtEk9Rp0ivG8s3kXwVmVfbw46uTvf7zPsUIdd93inm62TNPTURSkvvSu89Xva9uXW575I7RJpg+LQLTM/jqvrf3qb9/9wYPIAZPUAgG7f/d7f3Tbk4vp4k8uovICSa+vwZ2MViT9Bhv9nofLx1mPHh3D7XFXj8Z78Gf7u8ePfBMLZDm52atpR3Mwafepzf1g3jSu5vOgf3RdGOEGi6X7n96GLSD6nl8es5pruOIHPTEUKNSO5hzuDH7Rlx7O8vN06tL2zd79dS7m8vBGUvmOvkdeBKP/7NusO6eek88lcF8kupUG/jYu3eTlgQNR6kv9+6q166q7QKsMP9iazuxoK1kogJ2L9fICYI8frTBeNG79y7XJzzjd8+9j3UwNdAZAbtIhCVMdn6ppv7Sbe9zWqnA/peB2NzbiM3tFV+em7DGSbdKvidX7tkmeXzxsPdOexePGFEl9/xQ062TXl4qPbuGeazOP1ejphiPx/052V/5kOR3e73WT9btMSefa6cxG+FM+SR10Z/vbGT++V01M5b7+p9q1VHkvfrhbi5cwbzUuPDKv6pXEce7OQuBXIksRaMLcCzCAb8Yi0aXIivm63PzZP28v+pX299uHJoLJ/BGdtjVqnZHeB7607LljNejZM5kRC1nLOV2j2sgoVeaY1gPLmCy3mlRKtnVqFpP766JngIrAugtL09NDYXMxtTU8urigtkSAbVouW94jtnJ0P2dmHrrIn8XKrvqVNmzesQve2+MDi186siUbWdsZCrn+nurq2Un568j6367+FKX9b/0Ly2HFleqVLV3e8bnGyzK6CpakSn7gZdo1bhAkrJryfOExfJ9gaABJukoAlFeeaweiF3FfMZkQvYzBkwXF9YNYQg5bbdHOOg10lggOhVaoKr2VgjmJV2MKJzc8hI9JuF+JoMnBt26AsRxWQCjASkgGtHx7Ld6wJh0rulVbTB4TV5FtlI2D3qSS9HFVdcznhoCRA2PoHx+VYmVS1tcRMEcQqv0A/xLACa5lsMfWUTTD01F6ZPsKtzoudu70YlkZH3B7apoF2h5UQtUSl9ZGLi0H1b8VL3dFvmW9HaptLn//PjcpwU5tojeubIJw0dw3ahTXG6hF+dEIBYwkKGopartsshpRIfoRwiN0vnkRGuTLh/0IgkkcrXSVdEC1S6PfGNuwdwSxRTZQT1GyIW29A4wizD4SZqf9Ep0cTlU5ZQxUL2EutlCL/upSCwwIAtWTmOXeSnAAj+joXU6jfSxo7L1POzpHRCgqKoHqa7P0GJ0hTeHnkzn1Et6Tl8H2eXEKdLWJ31nGv3nZx2p4ZTByyyOGYGKBBbeMJREUeIXpKo2bQ8T3zu/sqr7HAtsKkr/gy3ItM4KXIkuLE8JWTpG49BGQDU8ZVOrlN7Sgbs5BVXTx6zI6q5fFiZpOj37KZvsEQjo7t69x8YLOGeTiuoeD6JqH2xhpokVq5/MclQTw7wzTOHi/qk/qTfnI2POqwKMP2DRL45iZw0N8OXoIvYBrPZYyHOJW5bnR+sY1jVuAHQat7TqH84lXrtOWb0ncT+A/xFdXwIjggf8cj06urC4umxjo5tuocAoyt303g8a1vP2iQtX8GJJxUtT4mAOEz3NPpPpcLoW22XPe1cnMN148v7q+d27PoNbtrJuI5LUgl+wDA7g11iJALLY/A2Z6NsF9VmX+99YZqQQzZ2IVU1y7zt17ksLQyZzxvb04sKY7WyxbQBcUVsrz7iFkmzNu+e992jA9eSXc2VhyGQFoyYNtXUw0ZUzS+brvxoVjmMtwU9kp3J0riOMqaxjsVwHC7ZiskSrU8ZXBOK5zuE0WImec3r7YvCatO41bBJ3qtWzEl01e2bAlmf0dFe4KUMx5SmD6S4uT01ZSyjwWoSXcmVh2Uy2Fv0m96rpYJ6QaIH5LJbHIs7vHoGfxE7VsL0DhVRGkXLit80prHkXxgBXv36J9KsNNoAVVdkaPBVC84DcMqPcm2Yi8LwX9LM2+rdoxlCdGqeM4z9jS5S6wzIsG20ic6kwfQ1i0Mq39q4J/vQriyELw8y4jWvtVmvdyu8ZSBst20ZU8CLpZTiC/AXtlJZVbatcWcgmHn06Q+lS7YK/pFclKPTEbXFA4S8i7eBkm0FOJACE3VTrn4SxLXuxMP/XdMvbc/Az/5P6mctWkzDbxhkey01yij4GYC+12ARtXLVFnujSgu6R5zfPnL62iEsZpHV5bvXiKz1K8ISMqk9tJOoubIWewlH2cZdtdhzyuBoFhERYTP8VjbHuOkaA7hSqq+12vSFgfoK9Yh3tG0BV2plxSHjW8aqMLlcSAwrhjUsFikIQmndgOCV91LJf0lVE0g96rqIMhXTTXdJtGpXMGXojS2y2IdsPB352lJnzC/ZiEfVbsDSJzQ5Ta2BpMSTsG9q5zHhpVtarjQFpLYfIwrL2bZgvLOvuKO/tw8Flrf7dU91x/rkAhgF7jxX07FUZscIeMXZdQ4LLabeai4sRYZjUOYMZkyUHnGLht6VaBlSg/mJKXqtvQ1NjTJ9qQzyep3ThXGvG9ip+EwXEy2StwlY4oEemW210EDyx0dAUDeelL+1h3it8xCFqtAvcLTwmCc2A2g1N/EdjIrAYtFPl0uWuxCIrITNHJ7KwKrDuTmLEP9OjnIBWgdK/zqeykrbW7P+SNaFZaAFXhpM9j5Gow35B12OZDE1wKOTMU2O8h5gOSg86p5T8S3zYkhnFaMr29IDrxA0aqnII6GEL0M5lcURJhIwpId1FpF0mtoLqmKDFibhVD3DiYxE725pZctCMWtLHVVYisC4DxvSGhqYsUlDgLxeIHK2MqZa3qoMsj5+zkpiVBTOhXDedMglZAUfSOF219mURG4LWPIaownUrIdhgX1EzJ4tmNHmY/eTJ5L2S5XX6CUPC2+RoNGKrUtDCjJoZ5Ca+FlgkmuQ3BjGoMEVVEQut0nT6rilLtluqzhd4ApaYVRVy4T+Yz9fOYme7MnJZhFXuELLu1rnJhZbxdJRbc5h3kt8kzB7CVuKKwVs3maiaG1gas/SSQiY5eOc1Wl8we+rVcPu6aqsNMQPBJAtM242rsWvwSKxYx4BEQzU6p3ts0SZ4QixcoWw9syGh1a0NfS0Zzl916dNf0SnLjInVe4dI4GPByU9WLbuKRgQHsS1Cxqq3yIRT1kcQbtN6wyc0NLZiEThAsbyVime7ZL05Qj+dxCRWWD1UyFSOiatq4vYTmrLHFOYNrjAgARv+n6khdlhSp+73NCQ5qsbclsYWbUQyGvFXOWARkW5+LDy7pJqgUdOmArSOmIllaHnUFCX4bHwIqIrJWpp/fNEECp9pQtQwvcKVhUUWhkxeZUh/DwMHE3ePWDTd/pc1j2hkaWl9fR0l9PgMh2kk3CSqUvUaretNMqop1+neqYa8PMaqw+iyXsFqYkBV6g/RACtSckCHa6yoJZyI0RpZ5jYZibZbSOaDpK01cRNiRxI7ZJlJtidJPgRfVDxmngvj0wmaZz60PKY1a0JD5B3TF7oo7QpJ16oxIy1Kh1zCCl1ytfwZTtUu0Ql5Dll6WQ4mhFWoIYQzmpo4UJcxJr00ZJkyMQmxR+wj7CgwH7G0/BaI1p6yKBtBzsu6+UpFNAFatrWzzSWqOfhKM9Xk04EPQ93K0SnOs1m1yPKx5JdpmQtLgUUtjN4VGycNfmPZPNoetYzSh4jlp7m1ussk++dfsFEMq4s0ILyAP5x9FGR5dMkiH786JZI7IWsF18kE6RLvSlC7h/qP1KqVnrhq4Kh2LXjDwkKBRJbG2GRDwpM1Cpud000cIJgQxQUp6w7RdmaUXllHgPqti070UyaPZMg+CBQxPODmPoaQA6tLhRksFyZtJKbMNs5+ltcktadsLXhnc3HdMNnowmolaR5SLGSQNnuefBjJ9slREye6gqYu8+pho4fiOvpkMCJQeUzViZOpRX1tOx8BogEgbOOwIGb/jZ+37uhmqXrhoeWFiNENqjLSTvKamucvMlZ1/TCrtDT0JNbB9FDZ9FeTMDEorMi6UHpXlXjbBxNlqzVrr9p7qq4N8RsnCVNqvFDVQdEb6/hAgnOySkRoiUaJ6Pb6aoAyuXxvmzW5p7fI+UerT/loS3ds1wabD7jgkg5Ybbm6bKFxUGCEJ7BEzZgQCVnRSNaCOpNVHCTQGQbaos2IeeGLrigU2ttj/CSnHCt9NUZrpLrcbtTiJqous+NflgatUHoqwq/M6pCtiGFrYd26hJFEsE0qUkO6MjcWjGPKdQElXhZ4XcMMH7JZautvgX81ZHwTtP3BSa7Y+FbRsQX7cgtS9KPGARzT1TbLzJJD2kQ8D/NZxPxxSKtHhARSDV6viEdTqAVsGYxQY6sLftUQojRHQ+o36CcMTanGtr60iBqm60vu5mhn3oHXHFKBRqKLy5UJqJoc0twowsG8lWnNbaiSXXKRVZrBHdKGo8UBRuHl0lXQ8hs0xakK5xStF46CHW55XeufqCh1rrlZba+rOS5O2T7Iak3ckghQZCUs65wT8lly5hGgJ52Fp47VVbuaXhwO1k4uZCOPS9XGPHFwmnsTrtySaZUo92cwt5Vl5qmww4pUWWlI0mLZlarnuLA6NRUSKSCOkI8TskS/FFlatAgb8PcddumcTPPdchns+vzRYeZmDnHhYGqyijsVVQZo+Yh7KERrD8jTyJzMKBLNMeackYQJ3T2BrxAKaSa5tFKzOdrKHX60VZ27oNp7qkGPZNg0fhQaGrWB+USNwJC52xhdWkL7/CJpJBFlFecspBeyyXPWbo00eUP1XZmviHUti85GFn1+v4/aOaMY5eq6PoaNjLc6TBJagbaHbpbRIRbyw7DGYoxGfaFJsWJelsBqheULU5hvZGboWUAB/lIUp0rQiGBL02HHn6p4gxQ918JCtCEiblTXUhMevP0SX0VBIkAr7JPWNlFinrhbnrK3dJexXU+XF4XzrRaXqxO2CrTv+f32OA2K3cm5r49AmqeZQnyuGnkeIdUtocEFLl2iujJOiZLaiahtUEm3mNZry6H05ywD7WqzmfXFoWrDbqv1FUirMHYIix2OtrONE48x1UlbYj+uPbhb57FSQbsL0zI90yp9HuZTzjLB5C4g6XAgpl4LFV2c4nBiJ3OZe6AWQtSkpxnMxpLkbTdr98AxUMpPWMo9mcK8ODdJMLl5xxCtumv88ujThhgnjvIsaVjCpYgsEpO8GSQNJWohN/rOZMbnt0aYFzlT62JMpMjSrjtVwxcJOY0hZK7CZCUrc18I4VgCUcDWOfNGPnxLKMkmtMQhUhVvGLkLPUxP2voNR2EYzSo6RXKxzV8YXqPA1UGWLaxZx2YQjADBHRSbRssLS60zXwEhXR212bhyl1qY9LzQ1u//7unp+fe/f/nl942N7q0tRUEXsiS6fT5jJGF1tCVk0VTdokgAlD0YI4DF4MtIRBHcpqpXp7iuScTG1/1bPN4HMOwrytZW98bG77//8su/wfh9i9Q5eXiY5FBm/NfP+vEjG4fjb4fIePt2fHzct7FxAHD/A+EWvOigkeKJ9ocozGJCigtDwIhdGUXHGpb8LTqkyPqYb0gdaJ23x1UGP+rx/BrnHZQurrms9CvHTjM+45cxf038Vz+B8SsYQKyBXP/y++/Dw91YtJFsS43HDR1JtEuug+3TF0Vdx0LLY80SSrQC6F6s/X3lNyBhB8NQwpCM9YCF+wmN/6Fdd7rCny3IfP4J08Q9x7pU99KapfP4bDnYj/xEcFPUQK4BbIq7LqyRAcTC6ashvp1RfXBBVgpEtdXdDfQhwIU0ImXltFxW1KzBfP6VuxSniwV+4lWwrAI2L9pArtF+DWn/DjdtJNrVCDYqvoMEI6PVo0STAJORAS2K6iOWLSxaAp/18+car/LnX8nD+gxhnuBF2vqpjiyroo2+P65V4x9/H0aokVxTPW6Jc3UpyuVz7VhFkBbc399CssUsDcjqV1W0GgVKbOV+UmjVZdcF/rL7x6ayrBI1t2mTHRvq8W4k2b/5hqDfCSM/WLCQTahVg/8WVINN4uWwOD/i3tbyXdcu+mL4cyuzrHbXHh8aCoxDXOP2P/rjj5/b86P/jmNBXUgwNz4LjbYFPT7epp/hs+BANOUubMf+ZDLGa/p2TRwA5lvmXLXwNAXG+PhPpgP7m10Ss9OsR9xi7OOBbh7c0o9ubmywMUzG79rxEVmFJuPfutEDxq/68ZPTwzjOf22xHPrRg0JhumE+yY8fdR8Hf0b1Ux8ccIuhXyhkwynov/sWCy312QMil3Z2Kf4XNUw/ax+8xDpivgwvaChdV/7OeCHjqou1bOiMNh+7MALUe9NnHLLVkMRGZ23d7gX6EbFEYIKrL3fzYHUX2H95yLhE4wKPWzge4cA39aJbhPnx5s0fdLwh44SM/3lMxhMcvdz4m268Gz6nI41HTh106gU0ksahGAa/DMbvmrxEIckvEhtkMmxyu/qJ/43/VPBT0o9M1+CELsobbpW0K/jf/40WFq0xXG2y8hjDJYFieaXo/wfKWwiSG9bkRgAAAABJRU5ErkJggg==";
+let nomorId = 0;
+const idBaru = () => 'i' + (++nomorId);
+const ulang = (n, f) => Array.from({length:n}, (_, i) => f(i)).join('');
+const svg = (vb, isi, label) => `<svg class="g" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vb}" role="img" aria-label="${label}">${isi}</svg>`;
+const garisS = (d, w, t = 3, x = '') => `<path d="${d}" fill="none" stroke="${w}" stroke-width="${t}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+const bulat = (x, y, r, w, x2 = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${w}" ${x2}/>`;
+const elips = (x, y, rx, ry, w, rot = 0, x2 = '') => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${w}" transform="rotate(${rot} ${x} ${y})" ${x2}/>`;
+const acak = benih => () => (benih = (benih * 16807) % 2147483647) / 2147483647;
+const KREM = '#fdf3d8';
+
+/* ---------- Kumpulan motif (kotak -50..50) ---------- */
+const MOTIF = {
+  daun: (a, b) => `<path d="M0-46C30-30 36 8 0 40C-36 8-30-30 0-46Z" fill="${a}" stroke="${b}" stroke-width="3"/>` +
+    garisS('M0-36V48M0-18L-15-28M0-18L15-28M0 0L-19-12M0 0L19-12M0 18L-15 7M0 18L15 7', KREM, 2.6) + bulat(0, 46, 4, b),
+  bunga: (a, b) => ulang(8, i => `<path d="M0-8C-17-20-13-42 0-48C13-42 17-20 0-8Z" fill="${i%2?b:a}" stroke="${KREM}" stroke-width="2" transform="rotate(${i*45})"/>`) +
+    bulat(0,0,15,KREM) + bulat(0,0,10,b) + ulang(8, i => bulat(0,-12,2.2,a,`transform="rotate(${i*45+22})"`)),
+  kupu: (a, b) => [1,-1].map(s => `<g transform="scale(${s} 1)"><path d="M3-6C12-44 50-46 47-20C45 0 22 2 3 2Z" fill="${a}" stroke="${b}" stroke-width="3"/>
+    <path d="M3 4C24 4 46 10 39 30C30 48 8 36 3 10Z" fill="${b}" stroke="${a}" stroke-width="3"/>${bulat(29,-20,9,KREM)}${bulat(29,-20,4,b)}${bulat(23,22,6,KREM)}
+    ${garisS('M3-18Q6-38 18-44', b, 2.5)}${bulat(19,-45,3.5,b)}</g>`).join('') + elips(0,4,4.5,28,'#4a2c1a') + bulat(0,-24,6,'#4a2c1a'),
+  ikan: (a, b) => `<path d="M20 0L47-25Q38 0 47 25Z" fill="${b}"/><path d="M-46 0Q-18-34 24-4Q28 0 24 4Q-18 34-46 0Z" fill="${a}" stroke="${b}" stroke-width="3"/>
+    <path d="M-16-18Q0-40 14-13ZM-12 18Q0 36 10 14Z" fill="${b}"/>` + garisS('M-22-16Q-12 0-22 16M-9-13Q0-7-9 0Q0 7-9 13M4-9Q12-4 4 0Q12 4 4 9', KREM, 2.4) +
+    bulat(-31,-5,5,KREM) + bulat(-31,-5,2.5,'#2a1a10') + garisS('M-44 4Q-38 7-33 4','#2a1a10',2),
+  burung: (a, b) => `<path d="M14 4C30-6 36-30 50-30C40-18 46-10 50-6C38-8 36 0 50 14C34 4 28 18 14 14Z" fill="${b}"/>
+    <path d="M-30-14C-10-22 0-2 18 2C22 26-20 32-30 10Q-34 0-30-14Z" fill="${a}"/>${bulat(-27,-18,13,a)}
+    <path d="M-38-22L-50-16L-38-12Z" fill="#d9a21b"/><path d="M-18 4C-6-8 12-4 24 8C8 22-10 20-18 4Z" fill="${b}" stroke="${KREM}" stroke-width="2"/>` +
+    bulat(-29,-21,3.4,KREM) + bulat(-29,-21,1.6,'#222') + garisS('M-28-31Q-24-44-14-42M-12 26L-14 42M0 26L2 42','#7a4a24',2.5),
+  awan: (a, b) => [a, '#3f6aa3', b, '#a9c6e4', KREM].map((w,i) =>
+    `<path transform="scale(${1-i*.17} ${1-i*.17})" d="M-46 18C-54 0-38-10-24-6C-28-30 6-40 14-18C28-34 52-18 40-2C56 4 50 26 30 20C20 32 4 30-4 22C-14 34-32 30-32 22C-38 28-44 26-46 18Z" fill="${w}" stroke="${KREM}" stroke-width="1.6"/>`).join(''),
+  matahari: (a, b) => ulang(12, i => `<path d="M-8-26L0-48L8-26Z" fill="${i%2?b:a}" transform="rotate(${i*30})"/>`) +
+    bulat(0,0,27,a) + bulat(0,0,19,KREM) + bulat(0,0,12,b) + ulang(8, i => bulat(0,-23,2.3,KREM,`transform="rotate(${i*45})"`)),
+  ombak: (a, b) => [0,1,2].map(i => garisS(`M-48 ${-18+i*24}C-30 ${-44+i*24} 4 ${-30+i*24} -8 ${-12+i*24}C-16 ${-4+i*24} -24 ${-18+i*24} -14 ${-22+i*24}M-8 ${-12+i*24}C10 ${2+i*24} 30 ${-4+i*24} 48 ${-20+i*24}`, i%2?b:a, 8)).join(''),
+  kawung: (a, b) => ulang(4, i => `<g transform="rotate(${i*90+45})">${elips(0,-26,15,23,a,0,`stroke="${b}" stroke-width="4"`)}${garisS('M-5-34V-18M5-34V-18',KREM,2.4)}</g>`) +
+    '<path d="M0-10L10 0L0 10L-10 0Z" fill="' + b + '"/>',
+  bintang: (a, b) => `<path d="M-30-30H30V30H-30Z" fill="${a}"/><path d="M0-46L46 0L0 46L-46 0Z" fill="${a}"/>${bulat(0,0,24,KREM)}<path d="M0-22L6-6L22 0L6 6L0 22L-6 6L-22 0L-6-6Z" fill="${b}"/>`,
+  ketupat: (a, b) => [[48,a],[36,KREM],[26,b],[14,'#d9a21b'],[6,KREM]].map(([r,w]) => `<path d="M0-${r}L${r} 0L0 ${r}L-${r} 0Z" fill="${w}"/>`).join(''),
+  segitiga: (a, b) => `<path d="M0-44L46 40H-46Z" fill="${a}"/><path d="M0-22L28 30H-28Z" fill="${KREM}"/><path d="M0-4L14 22H-14Z" fill="${b}"/>` + ulang(7, i => bulat(-36+i*12,46,3,b)),
+  lingkaran: (a, b) => [[46,a],[36,KREM],[29,b],[17,KREM],[9,a]].map(([r,w]) => bulat(0,0,r,w)).join('') + ulang(12, i => bulat(0,-41,2.6,KREM,`transform="rotate(${i*30})"`))
+};
+const NAMA_MOTIF = {daun:'Daun',bunga:'Bunga',kupu:'Kupu-kupu',ikan:'Ikan',burung:'Burung',awan:'Awan',matahari:'Matahari',ombak:'Ombak',kawung:'Kawung',bintang:'Bintang',ketupat:'Belah ketupat',segitiga:'Segitiga',lingkaran:'Lingkaran'};
+const KELOMPOK = {Flora:['daun','bunga'], Fauna:['kupu','ikan','burung'], 'Bentuk alam':['awan','matahari','ombak'], Geometris:['kawung','bintang','ketupat','segitiga','lingkaran']};
+const pilihanMotif = terpilih => Object.entries(KELOMPOK).map(([g,d]) => `<optgroup label="${g}">${d.map(k=>`<option value="${k}" ${k==terpilih?'selected':''}>${NAMA_MOTIF[k]}</option>`).join('')}</optgroup>`).join('');
+const m = (k, x, y, s, rot = 0, a = '#a8432a', b = '#1f3f73') => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s/100})">${MOTIF[k](a,b)}</g>`;
+const ikon = (k, a, b, rot = 0) => `<svg viewBox="-52 -52 104 104"><g transform="rotate(${rot})">${MOTIF[k](a,b)}</g></svg>`;
+
+/* ---------- Penyusun pola: beraturan | pengulangan | menyudut | acak | bata ---------- */
+function isiPola(jenis, w, h, o = {}) {
+  const {A='bunga', B='daun', c1='#a8432a', c2='#1f3f73', latar=KREM, ukuran=56, jarak=70, benih=7} = o;
+  let s = `<rect width="${w}" height="${h}" fill="${latar}"/>`;
+  if (jenis == 'menyudut') {
+    const u = Math.min(w,h);
+    [[0,0,0],[w,0,90],[w,h,180],[0,h,270]].forEach(([x,y,r]) => {
+      s += `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 0H${u*.48}Q${u*.34} ${u*.34} 0 ${u*.48}Z" fill="${c2}" opacity=".16"/>
+        ${garisS(`M0 ${u*.48}Q${u*.34} ${u*.34} ${u*.48} 0`, c2, 3)}${garisS(`M0 ${u*.4}Q${u*.28} ${u*.28} ${u*.4} 0`, '#d9a21b', 2, 'stroke-dasharray="5 5"')}
+        ${m(A, u*.17, u*.17, u*.27, -45, c1, c2)}${m(B, u*.34, u*.07, u*.13, 90, c1, c2)}${m(B, u*.07, u*.34, u*.13, 180, c1, c2)}</g>`;
+    });
+    return s;
+  }
+  if (jenis == 'acak') {
+    const r = acak(benih), letak = [];
+    for (let i = 0; i < 400 && letak.length < Math.round(w*h/(jarak*jarak*1.15)); i++) {
+      const uk = ukuran * (.55 + r()*.8), x = uk/2 + r()*(w-uk), y = uk/2 + r()*(h-uk);
+      if (letak.every(p => Math.hypot(p.x-x, p.y-y) > (p.uk+uk)*.43)) letak.push({x,y,uk});
+    }
+    return s + letak.map((p,i) => m([A,B,'daun','lingkaran','segitiga'][i%5], p.x, p.y, p.uk, Math.round(r()*360), i%3 ? c1 : c2, i%3 ? c2 : '#d9a21b')).join('');
+  }
+  const kol = Math.max(1, Math.floor(w/jarak)), brs = Math.max(1, Math.floor(h/jarak)), dx = w/kol, dy = h/brs;
+  for (let j = 0; j < brs; j++) for (let i = 0; i < kol + (jenis=='bata' && j%2 ? 1 : 0); i++) {
+    const x = dx*(i+.5) - (jenis=='bata' && j%2 ? dx/2 : 0), y = dy*(j+.5);
+    const ganti = jenis == 'beraturan' && (i+j) % 2;
+    s += ganti ? m(B, x, y, ukuran*.8, 0, c2, c1) : m(A, x, y, ukuran, 0, c1, c2);
+  }
+  return s;
+}
+const pola = (jenis, w = 320, h = 220, o = {}, label = 'contoh pola ragam hias') => svg(`${w} ${h}`, isiPola(jenis,w,h,o), label);
+/* pola di dalam bentuk tertentu (untuk benda) */
+function dalam(d, jenis, o) {
+  const id = idBaru();
+  return `<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})">${isiPola(jenis,360,260,o)}</g>`;
+}
+const gradasi = (id, a, b, x2 = 1, y2 = 1) => `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+/* kilap/bayangan agar benda tampak bervolume */
+function volume(d) {
+  const id = idBaru();
+  return `<defs><linearGradient id="${id}"><stop offset="0" stop-color="#000" stop-opacity=".4"/><stop offset=".3" stop-color="#fff" stop-opacity=".3"/><stop offset=".65" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient></defs><path d="${d}" fill="url(#${id})" stroke="#4a2c14" stroke-width="2.5"/>`;
+}
+
+/* ---------- Media penerapan ragam hias ---------- */
+function media(k) {
+  const id = idBaru();
+  let s = `<defs>${gradasi(id,'#efe0bd','#d6bd8c',0,1)}</defs><rect width="360" height="260" fill="url(#${id})"/><rect y="205" width="360" height="55" fill="#9c6b41"/>${garisS('M0 220H360M0 240H360','#7a4a24',2)}${elips(180,228,135,13,'#000',0,'opacity=".18"')}`;
+  if (k == 'kertas') {
+    s += `<g transform="rotate(-3 180 125)"><rect x="70" y="24" width="210" height="194" fill="#fff" stroke="#b89d72" stroke-width="2"/><svg x="84" y="38" width="182" height="166" viewBox="0 0 182 166">${isiPola('beraturan',182,166,{jarak:56,ukuran:46,latar:'#fff'})}</svg><rect x="84" y="38" width="182" height="166" fill="none" stroke="#33261d"/></g>
+      <g transform="translate(310 120) rotate(18)"><rect x="-7" y="-80" width="14" height="135" fill="#e0a21b"/><path d="M-7 55L0 82L7 55Z" fill="#f1c999"/><path d="M-3 71L0 82L3 71Z" fill="#33261d"/><rect x="-7" y="-95" width="14" height="15" fill="#d8737f"/></g>`;
+  } else if (k == 'buku') {
+    const d = 'M100 22H262V220H100Z';
+    s += `<path d="M262 22L280 36V232L262 220Z" fill="#e9dcc0" stroke="#7a4a24"/><path d="M100 220L118 232H280L262 220Z" fill="#fff" stroke="#7a4a24"/>` + dalam(d,'bata',{A:'daun',c1:'#4f8a62',c2:'#24503a',jarak:52,ukuran:46}) +
+      `<path d="${d}" fill="none" stroke="#4a2c14" stroke-width="3"/><rect x="100" y="22" width="20" height="198" fill="#a8432a"/><rect x="138" y="92" width="108" height="52" rx="8" fill="#fff" stroke="#a8432a" stroke-width="3"/><text x="192" y="115" text-anchor="middle" font-size="15" font-weight="bold" fill="#33261d">BUKU SENI</text><text x="192" y="134" text-anchor="middle" font-size="13" fill="#33261d">Kelas 5</text>`;
+  } else if (k == 'dinding') {
+    s += garisS('M112 48L180 12L248 48','#4a2c14',3) + bulat(180,12,5,'#4a2c14') + `<rect x="74" y="46" width="212" height="170" rx="6" fill="#8a5a30" stroke="#4a2c14" stroke-width="3"/><rect x="86" y="58" width="188" height="146" fill="#fff8e6"/><svg x="96" y="66" width="168" height="130" viewBox="0 0 168 130">${isiPola('menyudut',168,130,{A:'bunga'})}${m('matahari',84,65,58,0,'#d9a21b','#a8432a')}</svg>`;
+  } else if (k == 'kain') {
+    const d = 'M46 34Q120 54 190 32T318 36Q306 120 328 210Q260 190 190 218T40 208Q58 120 46 34Z';
+    s += garisS('M30 32Q180 16 332 32','#4a2c14',8) + dalam(d,'pengulangan',{A:'kawung',c1:'#7a4a24',c2:'#3b2414',jarak:48,ukuran:47}) + volume(d) +
+      [110,180,250].map(x => garisS(`M${x} 46Q${x+18} 120 ${x-6} 204`,'#000',9,'opacity=".12"')).join('') + ulang(24, i => garisS(`M${48+i*11.6} ${207+Math.sin(i/3)*6}v18`,'#7a4a24',2.5));
+  } else if (k == 'keramik') {
+    const d = 'M148 28H212Q204 58 222 82Q278 130 240 196Q228 222 212 224H148Q132 222 120 196Q82 130 138 82Q156 58 148 28Z';
+    s += `<path d="${d}" fill="#e8f0f5"/>` + (() => { const c = idBaru(); return `<clipPath id="${c}"><path d="${d}"/></clipPath><g clip-path="url(#${c})"><rect x="60" y="96" width="240" height="84" fill="#1f3f73"/><rect x="60" y="102" width="240" height="72" fill="#f4f8fb"/>${ulang(6, i => m('bunga',92+i*36,138,42,0,'#1f3f73','#5d86bd'))}${ulang(9, i => m('ombak',80+i*26,76,22,0,'#1f3f73','#1f3f73') + m('segitiga',80+i*26,200,24,0,'#1f3f73','#5d86bd'))}</g>`; })() + volume(d) + elips(180,28,32,6,'#1f3f73');
+  } else if (k == 'anyaman') {
+    const d = 'M80 100H280L252 218Q180 236 108 218Z';
+    const c = idBaru();
+    s += garisS('M108 100C112 6 248 6 252 100','#8a5a30',11) + garisS('M108 100C112 6 248 6 252 100','#d9a866',4,'stroke-dasharray="9 7"') +
+      `<clipPath id="${c}"><path d="${d}"/></clipPath><g clip-path="url(#${c})"><rect x="70" y="90" width="220" height="150" fill="#b98548"/>${ulang(8, j => ulang(11, i => {const merah = (i+j)%4==0 || (i-j+12)%4==0; return `<rect x="${72+i*20}" y="${96+j*18}" width="${(i+j)%2?18:8}" height="${(i+j)%2?8:16}" rx="3" fill="${merah?'#a8432a':'#e8bd7d'}" stroke="#6b3f18"/>`;}))}</g>` +
+      volume(d) + `<rect x="72" y="90" width="216" height="18" rx="9" fill="#8a5a30"/>` + ulang(18, i => garisS(`M${80+i*12} 92l8 14`,'#e8bd7d',2));
+  } else { /* kipas bambu */
+    const d = 'M180 214L52 112Q92 30 180 28Q268 30 308 112Z';
+    const c = idBaru();
+    s += `<clipPath id="${c}"><path d="${d}"/></clipPath><path d="${d}" fill="#f7e3b0"/><g clip-path="url(#${c})"><path d="M36 122Q100 26 180 26T324 122L300 140Q250 62 180 62T60 140Z" fill="#a8432a"/>${[[88,98],[128,70],[180,60],[232,70],[272,98]].map(([x,y],i) => m('bunga',x,y,34,0,'#d9a21b','#fdf3d8')).join('')}${m('kupu',180,122,84,0,'#1f3f73','#a8432a')}</g>` +
+      ulang(9, i => { const t = -52+i*13; return garisS(`M180 214L${180+150*Math.sin(t*Math.PI/144*1.1)} ${214-178*Math.cos(t*Math.PI/144*1.1)}`,'#8a5a30',1.8,'opacity=".6"'); }) +
+      `<path d="${d}" fill="none" stroke="#7a4a24" stroke-width="4"/><path d="M168 208H192L188 250Q180 256 172 250Z" fill="#8a5a30"/>` + bulat(180,214,9,'#d9a21b');
+  }
+  return svg('360 260', s, 'ragam hias pada ' + k);
+}
+
+/* ---------- Ilustrasi utama: anak membuat ragam hias ---------- */
+function utama() {
+  const a = idBaru(), b = idBaru(), c = idBaru(), d = idBaru(), k = idBaru();
+  const kulit = `url(#${k})`;
+  let s = `<defs>${gradasi(a,'#f8e6bb','#e9c98c',0,1)}${gradasi(b,'#b4794a','#6e431f',0,1)}${gradasi(c,'#2c5c99','#17305a')}${gradasi(d,'#c4553a','#86301e',0,1)}${gradasi(k,'#f8cfa4','#dc9d6c')}</defs>
+  <rect width="600" height="440" rx="18" fill="url(#${a})"/>`;
+  s += ulang(7, j => ulang(10, i => m('kawung', 30+i*62, 24+j*62, 40, 0, '#dbb671', '#e6c689')));
+  /* kain batik tergantung */
+  s += garisS('M28 40H190','#6e431f',9) + `<svg x="40" y="42" width="138" height="178" viewBox="0 0 138 178">${isiPola('beraturan',138,178,{A:'kawung',B:'ketupat',c1:'#6b3414',c2:'#1f3f73',jarak:46,ukuran:42})}</svg>` +
+    `<rect x="40" y="42" width="138" height="178" fill="none" stroke="#a8432a" stroke-width="5"/>` + ulang(14, i => garisS(`M${44+i*10} 220v12`,'#a8432a',3));
+  /* bingkai di kanan */
+  s += `<rect x="430" y="48" width="132" height="132" rx="6" fill="#6e431f"/><svg x="439" y="57" width="114" height="114" viewBox="0 0 114 114">${isiPola('menyudut',114,114)}${m('matahari',57,57,44,0,'#d9a21b','#a8432a')}</svg>`;
+  s += m('kupu',398,62,48,18,'#a8432a','#d9a21b') + m('bunga',234,70,34,0,'#4f8a62','#d9a21b');
+  /* anak */
+  s += `<path d="M205 345Q200 232 300 222Q400 232 395 345Z" fill="#fff" stroke="#8b7a68" stroke-width="2"/>
+  <path d="M262 226L300 262L338 226L318 220H282Z" fill="#e8ecf3" stroke="#8b7a68" stroke-width="2"/>
+  <path d="M292 250L308 250L314 310L300 328L286 310Z" fill="url(#${d})"/>
+  <rect x="282" y="188" width="36" height="42" rx="14" fill="${kulit}"/>
+  <ellipse cx="300" cy="148" rx="62" ry="64" fill="${kulit}"/>
+  <ellipse cx="238" cy="154" rx="9" ry="14" fill="${kulit}"/><ellipse cx="362" cy="154" rx="9" ry="14" fill="${kulit}"/>
+  <path d="M236 150C218 72 270 66 300 70C352 58 392 96 364 156C358 122 346 112 330 106C300 130 262 128 250 116C242 124 238 134 236 150Z" fill="#2c1b14"/>`;
+  s += garisS('M262 92Q292 78 330 90M252 108Q270 96 290 96','#6a4a38',3) + garisS('M264 142q12-8 24 0M312 142q12-8 24 0','#3a2317',4);
+  s += [276,324].map(x => elips(x,158,7,9,'#2a1a12') + bulat(x+3,154,2.6,'#fff')).join('') +
+    elips(258,176,12,7,'#ee7f6c',0,'opacity=".55"') + elips(342,176,12,7,'#ee7f6c',0,'opacity=".55"') +
+    `<path d="M282 184Q300 206 318 184Q300 192 282 184Z" fill="#9b3a2c"/>` + garisS('M297 168q3 5 8 2','#b9744c',2.5);
+  /* meja */
+  s += `<path d="M22 338H578L596 440H4Z" fill="url(#${b})"/>` + garisS('M30 370H570M16 405H586','#5a3517',2,'opacity=".6"');
+  /* kertas gambar */
+  s += `<path d="M188 340H418L444 424H162Z" fill="#fffdf6" stroke="#c8ad7c" stroke-width="2"/>` +
+    [0,1,2,3,4].map(i => m(i%2?'daun':'bunga', 224+i*40, 366, 34, 0)).join('') + [0,1,2,3].map(i => m(i%2?'bunga':'daun', 240+i*42, 402, 32, 0, '#4f8a62', '#1f3f73')).join('');
+  /* lengan & pensil */
+  s += `<path d="M222 270Q180 330 232 372" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round"/>${elips(238,376,20,15,kulit,30)}
+  <path d="M378 270Q444 340 412 372" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round"/>
+  <path d="M418 334L378 398" stroke="url(#${c})" stroke-width="11"/><path d="M378 398l-9 15 17-9Z" fill="#f1c999"/>${elips(403,372,19,16,kulit,-30)}`;
+  s += garisS('M396 364l14 8M393 372l14 8','#b9744c',2);
+  /* gelas pensil dan palet */
+  s += [['#a8432a',-16,-14],['#d9a21b',0,0],['#4f8a62',14,12],['#1f3f73',26,20]].map(([w,x,r]) => `<g transform="translate(${82+x} 322) rotate(${r})"><rect x="-5" y="-62" width="10" height="66" fill="${w}"/><path d="M-5-62L0-76L5-62Z" fill="#f1c999"/></g>`).join('') +
+    `<path d="M56 318H122L114 376Q89 386 64 376Z" fill="url(#${c})"/>${m('ketupat',89,347,34,0,'#d9a21b','#a8432a')}
+    <path d="M466 392C452 352 516 334 556 356C590 376 574 416 540 408C522 404 520 424 500 424C480 424 470 408 466 392Z" fill="#e8bd7d" stroke="#7a4a24" stroke-width="3"/>` +
+    [['#a8432a',488,374],['#d9a21b',514,362],['#4f8a62',542,370],['#1f3f73',556,392],['#fdf3d8',490,400]].map(([w,x,y]) => bulat(x,y,10,w)).join('');
+  return svg('600 440', s, 'anak sekolah dasar menggambar pola ragam hias di atas kertas, dengan kain batik tergantung di belakangnya');
+}
+
+/* ---------- Laboratorium stilasi: 5 tahap (0..4) ---------- */
+const OBJEK = {daun:'Daun', bunga:'Bunga', kupu:'Kupu-kupu', ikan:'Ikan'};
+const TAHAP = ['Bentuk asli','Amati bentuk utama','Sederhanakan','Tambah variasi','Motif stilasi'];
+function asli(k) {
+  const g1 = idBaru(), g2 = idBaru();
+  const rg = (id,a,b) => `<radialGradient id="${id}" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`;
+  if (k == 'daun') return `<defs>${rg(g1,'#9ccc52','#2f6b32')}</defs>${garisS('M120 190Q122 170 118 156','#5b7a2c',6)}
+    <path d="M118 158C92 156 62 134 66 104L74 108C66 86 78 62 92 52L94 60C98 40 112 26 124 14C130 30 146 38 148 56L156 52C172 70 178 92 166 108L174 108C174 138 146 156 118 158Z" fill="url(#${g1})"/>` +
+    garisS('M118 158Q122 90 124 18M120 134Q100 122 76 112M121 134Q146 122 168 112M121 108Q104 92 88 64M122 108Q140 90 156 66M123 80L106 46M123 78L140 46','#d5e89a',2) +
+    garisS('M96 118l-12-4M104 100l-14-12M140 112l18-4M132 92l12-18','#bcd97e',1) + elips(146,128,5,3,'#8a6a1c',20,'opacity=".7"') + elips(92,88,3,2,'#8a6a1c',0,'opacity=".7"');
+  if (k == 'bunga') return `<defs>${rg(g1,'#ffd9e2','#d4517a')}${rg(g2,'#ffe27a','#c9760f')}</defs>${garisS('M120 108Q112 150 124 196','#4d7c3a',6)}
+    <path d="M118 160C94 138 70 146 62 160C82 176 104 176 118 160ZM122 172C142 148 170 154 178 164C160 184 136 188 122 172Z" fill="#5c9d4a"/>` +
+    [0,52,100,156,205,255,308].map((r,i) => `<g transform="rotate(${r} 120 82)"><path d="M120 82C${96+i%3*3} 66 ${92+i%2*6} 24 118 ${14+i%3*4}C${146-i%2*5} ${20+i%3*3} 146 62 120 82Z" fill="url(#${g1})"/>${garisS('M120 74Q116 48 120 28M112 66l-5-22M128 66l6-20','#b23c66',1,'opacity=".6"')}</g>`).join('') +
+    bulat(120,82,19,`url(#${g2})`) + ulang(30, i => { const r = Math.sqrt(i/30)*16, t = i*2.4; return bulat(120+r*Math.cos(t), 82+r*Math.sin(t), 1.8, '#7a4a14'); });
+  if (k == 'kupu') return `<defs>${rg(g1,'#ffc34d','#c4560f')}</defs>` + [1,-1].map(s => `<g transform="translate(120 100) scale(${s} 1)">
+    <path d="M4-14C24-68 92-90 108-68C114-44 90-14 62-6Q36 2 4 0Z" fill="url(#${g1})" stroke="#241408" stroke-width="6"/>
+    <path d="M4 4C40 0 82 14 80 40C76 68 48 84 36 74C18 60 6 34 4 4Z" fill="url(#${g1})" stroke="#241408" stroke-width="6"/>
+    ${garisS('M4-8Q50-42 98-66M4-6Q58-24 102-42M4-4Q40-8 72-12M6 6Q42 24 74 40M6 10Q30 40 50 70M5 14Q14 40 30 62','#241408',2)}
+    ${[[94,-68],[104,-54],[100,-38],[88,-24],[74,30],[72,48],[60,64],[44,71]].map(([x,y]) => bulat(x,y,2.6,'#fff')).join('')}
+    ${garisS('M3-28Q14-64 30-76','#241408',2)}${bulat(30,-76,3.5,'#241408')}</g>`).join('') + elips(120,112,6,34,'#241408') + bulat(120,74,8,'#241408');
+  return `<defs>${rg(g1,'#ffd27a','#d5621c')}</defs><path d="M172 100L218 62Q206 84 208 100Q206 118 220 140Z" fill="#e8872a"/>
+    <path d="M82 66Q120 26 156 70ZM96 134Q116 168 134 132ZM140 128Q158 148 166 118Z" fill="#e8872a"/>
+    <path d="M22 102C50 58 118 48 180 92V108C126 158 52 148 22 102Z" fill="url(#${g1})"/>` +
+    ulang(4, j => ulang(5, i => garisS(`M${82+i*18+j%2*9} ${76+j*15}q11 7 0 15`,'#a8480f',1.3))) + garisS('M68 74Q84 102 68 132','#a8480f',2) +
+    garisS('M184 98L212 72M186 100H206M184 104L212 130M92 62L110 46M112 58L128 46','#b5540f',1) + bulat(52,92,9,'#fff') + bulat(50,92,5,'#1a1008') + bulat(48,90,1.6,'#fff') + garisS('M24 108Q36 112 44 108','#7a3008',2) + elips(92,112,16,8,'#f7a64a',30);
+}
+/* bentuk utama (garis bantu) tiap objek */
+const BANTU = {
+  daun: c => `<path d="M122 14C200 60 180 140 120 158C60 140 44 60 122 14Z" ${c}/><path d="M121 14V190" ${c}/>`,
+  bunga: c => `<circle cx="120" cy="82" r="68" ${c}/><circle cx="120" cy="82" r="20" ${c}/><path d="M120 108Q112 150 124 196" ${c}/>`,
+  kupu: c => `<path d="M120 88L228 30L190 96ZM120 88L12 30L50 96Z" ${c}/><circle cx="166" cy="140" r="36" ${c}/><circle cx="74" cy="140" r="36" ${c}/><ellipse cx="120" cy="108" rx="8" ry="40" ${c}/>`,
+  ikan: c => `<ellipse cx="100" cy="100" rx="80" ry="46" ${c}/><path d="M174 100L220 62V140Z" ${c}/><circle cx="52" cy="92" r="11" ${c}/>`
+};
+function dekor(k, tahap) {   /* tahap 2 = polos, 3 = bergaris, 4 = berwarna */
+  const warna = tahap == 4, a = warna ? '#a8432a' : '#f6ead0', b = warna ? '#1f3f73' : '#efdcb4', e = warna ? '#d9a21b' : '#fffaf0', t = warna ? '#3b2414' : '#4a3826';
+  const bentuk = (d, f) => `<path d="${d}" fill="${f}" stroke="${t}" stroke-width="3.5" stroke-linejoin="round"/>`;
+  const orn = warna ? KREM : t, v = tahap >= 3;
+  if (k == 'daun') return bentuk('M120 14C190 46 184 132 120 162C56 132 50 46 120 14Z', warna?'#4f8a62':a) + (v ? bentuk('M120 36C164 62 160 118 120 140C80 118 76 62 120 36Z', warna?'#2f6b4a':b) : '') +
+    garisS('M120 36V190', v?orn:t, 4) + (v ? [62,90,118].map(y => garisS(`M120 ${y}Q138 ${y-4} 144 ${y-20}a7 7 0 1 1 -10 4M120 ${y}Q102 ${y-4} 96 ${y-20}a7 7 0 1 0 10 4`, warna?e:t, 3)).join('') + [[120,24],[160,70],[80,70],[152,126],[88,126]].map(([x,y]) => bulat(x,y,4,warna?e:t)).join('') : '') + garisS('M120 162V190',t,5);
+  if (k == 'bunga') return ulang(8, i => `<g transform="rotate(${i*45} 120 96)">${bentuk('M120 80C94 66 96 30 120 14C144 30 146 66 120 80Z', warna?(i%2?b:a):a)}${v?garisS('M120 68V32M120 50l-9-11M120 50l9-11',orn,2.6)+bulat(120,24,3,warna?e:t):''}</g>`) +
+    bulat(120,96,26,e,`stroke="${t}" stroke-width="3.5"`) + (v ? bulat(120,96,15,warna?a:'none',`stroke="${t}" stroke-width="2.5"`) + ulang(8, i => bulat(120,75.5,2.8,t,`transform="rotate(${i*45+22} 120 96)"`)) + garisS('M120 85l11 11-11 11-11-11Z', warna?KREM:t, 2.5) : '');
+  if (k == 'kupu') return [1,-1].map(s => `<g transform="translate(120 100) scale(${s} 1)">${bentuk('M4-12C16-78 100-92 106-52C108-18 66 2 4 0Z', a)}${bentuk('M4 4C50-2 90 24 72 56C50 92 8 56 4 4Z', b)}
+    ${v ? garisS('M14-14C28-56 80-70 90-48C94-28 62-10 14-14ZM14 14C40 10 70 28 60 46C46 70 18 46 14 14Z', orn, 3) + bulat(62,-38,13,e,`stroke="${t}" stroke-width="2.5"`) + bulat(62,-38,5,t) + bulat(40,32,9,e,`stroke="${t}" stroke-width="2.5"`) + [[30,-48],[84,-62],[100,-34],[68,58],[24,48]].map(([x,y]) => bulat(x,y,3.4,warna?KREM:t)).join('') : ''}
+    ${garisS(v?'M4-30C8-60 30-86 44-74C52-64 40-56 34-64':'M4-30Q14-60 36-76',t,3.5)}</g>`).join('') + elips(120,108,7,36,warna?'#3b2414':'#f6ead0',0,`stroke="${t}" stroke-width="3"`) + bulat(120,66,10,warna?'#3b2414':'#f6ead0',`stroke="${t}" stroke-width="3"`);
+  return bentuk(v?'M170 100C192 76 196 52 224 56C206 72 232 90 206 100C232 110 206 128 224 146C196 148 192 124 170 100Z':'M170 100L218 62V138Z', b) +
+    bentuk('M78 70Q116 22 158 74ZM92 132Q116 176 140 130Z', e) + bentuk('M20 100Q94 26 178 100Q94 174 20 100Z', a) +
+    (v ? garisS('M70 66Q96 100 70 134', orn, 4) + ulang(3, j => ulang(4-j%2, i => garisS(`M${90+i*22+j%2*11} ${72+j*20}q18 10 0 20`, warna?KREM:t, 3))) + ulang(3, i => garisS(`M${100+i*16} ${60-(i==1)*6}v14`, t, 2.5) + bulat(104+i*14,146,3,t)) : '') +
+    bulat(50,94,12,e,`stroke="${t}" stroke-width="3"`) + bulat(50,94,5,t) + (v ? garisS('M20 100q14 8 26 4M32 118a8 8 0 1 0 12 4', warna?KREM:t, 2.6) : '');
+}
+function stilasi(k, tahap) {
+  let s = `<rect width="240" height="200" fill="#fdf6e4"/>`;
+  if (tahap == 0) s += asli(k);
+  else if (tahap == 1) s += `<g opacity=".45">${asli(k)}</g>` + BANTU[k]('fill="none" stroke="#c0271b" stroke-width="3" stroke-dasharray="8 6"');
+  else s += dekor(k, tahap);
+  return svg('240 200', s, `${OBJEK[k]}: ${TAHAP[tahap]}`);
+}
+
+/* ==================================================================
+   BAGIAN 2 · DATA MATERI
+   ================================================================== */
+const JUDUL = ['Mengenal Pola Ragam Hias','Teknik Stilasi Bentuk Alam','Berkarya pada Media Gambar dan Kriya'];
+const SUB = ['Beraturan, tidak beraturan, pengulangan, dan menyudut','Menggayakan bentuk alam menjadi motif baru','Praktik menggambar pola ragam hias dan Asesmen Bab 10'];
+
+const AWAL = [
+ {gambar:() => `<div class="grid2"><figure>${pola('pengulangan',320,210,{A:'kawung',c1:'#7a4a24',c2:'#3b2414',jarak:64,ukuran:60},'gambar A')}<figcaption>Gambar A</figcaption></figure><figure>${pola('acak',320,210,{benih:11},'gambar B')}<figcaption>Gambar B</figcaption></figure></div>`,
+  cerita:'Sinta membantu ibunya merapikan lemari. Ia menemukan dua kain. Gambar pada kain pertama tampak berbaris rapi, sedangkan pada kain kedua tersebar ke mana-mana. Sinta penasaran: apa yang membuat keduanya terasa berbeda?',
+  tanya:[['Mengapa motif pada kain batik dapat terlihat tersusun rapi?','Coba tarik garis khayal pada Gambar A. Apakah jarak antarmotifnya sama? Bagaimana dengan arahnya?'],
+   ['Apa perbedaan susunan motif yang berulang dengan motif yang disusun secara bebas?','Tutup sebagian gambar dengan tanganmu. Pada gambar mana kamu bisa menebak bagian yang tertutup? Mengapa?'],
+   ['Jika sebuah motif diputar atau dipindahkan, apakah jenis polanya akan berubah?','Bayangkan hanya satu motif diputar, lalu semua motif diputar dengan aturan yang sama. Apakah hasilnya sama? Buktikan nanti di Susun Polaku.'],
+   ['Bagaimana cara membuat sebuah pola terlihat seimbang?','Bandingkan sisi kiri dan kanan, atas dan bawah. Unsur apa yang membuat satu sisi terasa lebih ramai?']],
+  tuju:['Menjelaskan pengertian ragam hias dan pola.','Membedakan pola beraturan, tidak beraturan, pengulangan, dan menyudut.','Menemukan penerapan pola pada benda sehari-hari.','Menyusun motif menjadi pola.']},
+ {gambar:() => `<div class="grid2"><figure>${stilasi('daun',0)}<figcaption>Gambar A</figcaption></figure><figure>${stilasi('daun',4)}<figcaption>Gambar B</figcaption></figure></div>`,
+  cerita:'Saat berjalan di taman sekolah, Dimas memetik selembar daun yang sudah gugur. Di kelas, ia melihat hiasan dinding yang bentuknya mirip daun itu, tetapi garis dan warnanya berbeda. "Ini daun atau bukan, ya?" tanya Dimas.',
+  tanya:[['Mengapa bentuk daun pada gambar hiasan terkadang berbeda dengan daun aslinya?','Sebutkan dua hal yang berbeda dari Gambar A dan B. Menurutmu, pembuatnya sengaja atau tidak?'],
+   ['Bagian apa dari bunga yang masih dapat dikenali ketika bentuknya disederhanakan?','Pikirkan: jika satu bagian dihilangkan, bagian mana yang membuat orang tidak lagi mengenalinya sebagai bunga?'],
+   ['Bagaimana cara mengubah gambar kupu-kupu menjadi motif hias?','Mulai dari bentuk dasar apa? Sayapnya mirip segitiga, lingkaran, atau yang lain?'],
+   ['Apakah motif harus sama persis dengan bentuk benda aslinya?','Bayangkan motif itu harus digambar 30 kali pada selembar kain. Apa yang terjadi jika semua detail aslinya disalin?']],
+  tuju:['Menjelaskan pengertian dan tujuan stilasi.','Menentukan ciri utama tumbuhan, hewan, dan benda alam.','Menyederhanakan dan menghias bentuk alam menjadi motif.','Membuat motif baru dari hasil pengamatan.']},
+ {gambar:() => `<div class="grid2"><figure>${media('buku')}<figcaption>Sampul buku</figcaption></figure><figure>${media('keramik')}<figcaption>Vas keramik</figcaption></figure></div>`,
+  cerita:'Kelas 5 akan mengadakan pameran kecil. Rani ingin menghias sampul bukunya, sedangkan Bayu ingin menghias benda buatan tangan. Mereka memilih motif yang sama, tetapi cara mengerjakannya ternyata tidak bisa persis sama.',
+  tanya:[['Jika kamu ingin menghias sampul buku, motif apa yang akan kamu pilih?','Apa alasanmu? Apakah motif itu tetap jelas jika digambar kecil?'],
+   ['Bagaimana cara menyusun satu motif agar menghasilkan pola yang menarik?','Coba pikirkan tiga hal yang bisa diubah: jarak, arah, dan warna. Mana yang paling ingin kamu coba?'],
+   ['Apakah pola yang sama dapat diterapkan pada kertas dan benda kriya?','Perhatikan permukaan vas. Apa bedanya dengan selembar kertas? Apakah alatnya juga sama?'],
+   ['Apa yang perlu diperhatikan agar hasil karya terlihat rapi dan indah?','Ingat karya yang menurutmu rapi. Langkah apa yang mungkin dilakukan pembuatnya sebelum mewarnai?']],
+  tuju:['Membedakan media gambar dan media kriya.','Memilih alat, bahan, motif, dan pola.','Membuat karya ragam hias dari sketsa sampai berwarna.','Menghargai karya sendiri dan karya teman.']}
+];
+
+/* materi: [judul, isi, gambar (opsional)] */
+const MATERI = [
+ [['1. Apa itu ragam hias?','<b>Ragam hias</b> adalah hiasan yang dibuat untuk memperindah suatu benda. Bentuk dasarnya disebut <b>motif</b>, misalnya daun, ikan, atau segitiga. Ragam hias Nusantara banyak terinspirasi dari alam dan budaya daerah.', () => svg('360 150', `<rect width="360" height="150" fill="#fdf3d8"/>${['daun','kupu','awan','ketupat'].map((k,i)=>m(k,45+i*90,65,74,0,i%2?'#1f3f73':'#a8432a',i%2?'#a8432a':'#1f3f73')+`<text x="${45+i*90}" y="134" text-anchor="middle" font-size="13" fill="#33261d">${['flora','fauna','alam','geometris'][i]}</text>`).join('')}`,'empat contoh motif')],
+  ['2. Apa itu pola?','<b>Pola</b> adalah cara atau aturan menyusun motif pada suatu bidang. Motif menjawab "<i>apa</i> yang digambar", sedangkan pola menjawab "<i>bagaimana</i> menyusunnya".', () => `<div class="dua"><figure>${svg('160 160','<rect width="160" height="160" fill="#fdf3d8"/>'+m('bunga',80,80,120),'satu motif')}<figcaption>Satu motif</figcaption></figure><figure>${pola('pengulangan',160,160,{jarak:52,ukuran:46},'motif disusun')}<figcaption>Disusun menjadi pola</figcaption></figure></div>`],
+  ['3. Fungsi pola','Pola membuat hiasan terlihat <b>indah, teratur, dan seimbang</b>. Pola juga mengisi bidang kosong, menuntun arah pandangan mata, dan memudahkan perajin mengulang motif.'],
+  ['4. Pola beraturan','Motif disusun mengikuti <b>aturan yang jelas</b>: ukuran, jarak, dan arahnya terencana, sering berselang-seling atau seimbang (simetris). <br><b>Ciri:</b> rapi, seimbang, dan bagian berikutnya dapat ditebak.', () => pola('beraturan',320,210,{},'pola beraturan selang-seling bunga dan daun')],
+  ['5. Pola tidak beraturan','Motif disusun <b>bebas</b>: ukuran, jarak, atau arahnya berbeda-beda tanpa aturan tetap. <br><b>Ciri:</b> terasa lincah dan bebas. Tidak beraturan bukan berarti asal-asalan; seluruh bidang tetap bisa diatur agar enak dilihat.', () => pola('acak',320,210,{},'pola tidak beraturan')],
+  ['6. Pola pengulangan','<b>Satu motif</b> (atau satu kelompok motif) diulang terus dengan cara yang sama, ke samping, ke bawah, atau menyerong. <br><b>Ciri:</b> motif sama, jarak tetap. <br><i>Catatan:</i> pola pengulangan juga teratur. Sebutan "pengulangan" dipakai saat ciri utamanya adalah motif yang sama muncul berkali-kali.', () => pola('pengulangan',320,210,{A:'ikan',c1:'#1f3f73',c2:'#d9a21b',jarak:70,ukuran:62},'pola pengulangan ikan')],
+  ['7. Pola menyudut','Motif ditempatkan <b>di sudut-sudut bidang</b> dan biasanya mengarah mengikuti sudut itu, sedangkan bagian tengah lebih lapang. <br><b>Ciri:</b> perhatikan keempat pojoknya. Sering dipakai pada taplak, sapu tangan, dan bingkai.', () => pola('menyudut',320,210,{},'pola menyudut')],
+  ['8. Perbedaan keempat pola','<table style="width:100%;border-collapse:collapse;font-size:.85rem">'+[['Pola','Motif','Letak'],['Beraturan','boleh berbeda','mengikuti aturan, seimbang'],['Tidak beraturan','beragam','bebas'],['Pengulangan','sama','berulang, jarak tetap'],['Menyudut','menyesuaikan sudut','di pojok bidang']].map(r=>'<tr>'+r.map(c=>`<td style="border:1px solid #e2cc9c;padding:4px 5px">${c}</td>`).join('')+'</tr>').join('')+'</table>'],
+  ['9. Pola di sekitar kita','Lantai keramik yang berulang, kain batik, tikar anyaman, taplak meja berhias di pojok, wadah keramik, dan stiker yang ditempel bebas pada kotak pensil. Coba cari satu contoh di rumahmu!'],
+  ['10. Kain','Batik dan tenun sering memakai pola pengulangan sehingga motif memenuhi seluruh kain.', () => media('kain')],
+  ['Keramik','Pada vas atau piring, motif sering diulang melingkar mengikuti bentuk benda.', () => media('keramik')],
+  ['Hiasan dinding','Bidang persegi cocok untuk pola menyudut dengan satu hiasan di tengah.', () => media('dinding')],
+  ['Anyaman dan benda lain','Pada anyaman, pola muncul dari selang-seling bilah yang berbeda warna. Kipas, kotak, dan tas juga bisa dihias.', () => media('anyaman')]],
+ [['1. Pengertian stilasi','<b>Stilasi</b> (penggayaan) adalah mengubah bentuk asli menjadi bentuk hias, dengan cara disederhanakan atau dilebih-lebihkan, tetapi <b>ciri utamanya masih dapat dikenali</b>. Stilasi bukan sekadar menyalin.', () => `<div class="dua">${stilasi('bunga',0)}${stilasi('bunga',4)}</div>`],
+  ['2. Tujuan stilasi','Agar motif lebih <b>indah dan khas</b>, lebih <b>mudah diulang</b> menjadi pola, sesuai dengan bidang atau benda, dan menunjukkan kreativitas pembuatnya.'],
+  ['3. Bentuk alam sebagai inspirasi','<b>Bentuk alam</b> adalah segala bentuk yang kita temukan di alam: tumbuhan, hewan, awan, matahari, air, gunung, dan batu. Kita mengamatinya, lalu menggubahnya menjadi motif.'],
+  ['4. Stilasi tumbuhan','Daun, bunga, buah, dan sulur. Ciri yang dipertahankan misalnya bentuk daun, tulang daun, dan susunan kelopak.', () => `<div class="dua">${stilasi('daun',0)}${stilasi('daun',4)}</div>`],
+  ['5. Stilasi hewan','Kupu-kupu, ikan, burung. Ciri yang dipertahankan misalnya sayap, sirip, ekor, paruh, dan mata.', () => `<div class="dua">${stilasi('ikan',0)}${stilasi('ikan',4)}</div>`],
+  ['6. Stilasi bentuk alam lain','Awan menjadi lengkung berlapis (seperti Mega Mendung dari Cirebon), matahari menjadi lingkaran bersinar, ombak menjadi garis melingkar.', () => svg('360 130', `<rect width="360" height="130" fill="#fdf3d8"/>${m('awan',65,65,108,0,'#1f3f73','#5d86bd')}${m('matahari',180,65,108,0,'#d9a21b','#a8432a')}${m('ombak',295,65,104,0,'#1f3f73','#4f8a62')}`,'stilasi awan, matahari, ombak')],
+  ['7. Menyederhanakan tanpa kehilangan ciri','① Amati objeknya. ② Temukan bentuk utamanya (lingkaran, segitiga, lonjong). ③ Pilih satu sampai tiga ciri penting. ④ Buang detail kecil yang tidak perlu.', () => `<div class="dua">${stilasi('kupu',1)}${stilasi('kupu',2)}</div>`],
+  ['8. Membuat lebih dekoratif','Tambahkan lengkung, garis berulang, titik, sulur, atau bingkai. Bagian penting boleh diperbesar, misalnya sayap atau ekor.', () => `<div class="dua">${stilasi('kupu',3)}${stilasi('kupu',4)}</div>`],
+  ['9. Variasi garis, bentuk, dan warna','<b>Garis:</b> lurus, lengkung, zigzag, putus-putus. <b>Bentuk:</b> diperbesar, diputar, dicerminkan. <b>Warna:</b> tidak harus sama dengan aslinya. Pilih warna yang serasi dan cukup berbeda dengan latar.'],
+  ['10. Menghasilkan motif baru','Amati langsung → catat ciri utama → buat beberapa sketsa → pilih yang terbaik → hias dan warnai. Dua orang yang mengamati daun yang sama bisa menghasilkan motif berbeda. Itu wajar dan bagus!']],
+ [['1. Media gambar dan media kriya','<b>Media gambar</b> adalah tempat menggambar yang umumnya datar, misalnya kertas atau kanvas (karya dua dimensi). <b>Media kriya</b> adalah benda atau bahan kerajinan tangan yang sering punya fungsi pakai, misalnya kain, keramik, anyaman, dan kayu.'],
+  ['2. Perbedaan penerapannya','Pada media gambar, pola digambar di bidang datar dan mudah dihapus saat sketsa. Pada media kriya, pola harus <b>menyesuaikan bentuk benda dan bahannya</b>: melengkung pada vas, mengikuti bilah pada anyaman.', () => `<div class="dua">${media('kertas')}${media('keramik')}</div>`],
+  ['3. Alat dan bahan','Pensil, penghapus, penggaris, jangka, pensil warna, krayon, spidol, cat air atau cat akrilik, kuas, palet, air, lap, serta kertas gambar. Untuk kriya: cat yang sesuai dengan bahan dan bendanya. Mintalah bantuan orang dewasa saat memakai gunting, pisau, atau lem panas.'],
+  ['4. Menentukan sumber inspirasi','Pilih dari tumbuhan, hewan, bentuk alam, atau motif budaya daerahmu. Amati, lalu catat ciri utamanya.'],
+  ['5. Menentukan jenis pola','Sesuaikan dengan bidang: kain panjang cocok dengan pengulangan; taplak persegi cocok dengan pola menyudut; hiasan yang ceria dapat memakai pola tidak beraturan.', () => `<div class="dua">${pola('pengulangan',260,170,{jarak:56,ukuran:48},'pola pengulangan')}${pola('menyudut',260,170,{},'pola menyudut')}</div>`],
+  ['6. Membuat sketsa motif','Gambar tipis dengan pensil. Coba dua atau tiga rancangan sebelum memilih satu.', () => stilasi('bunga',2)],
+  ['7. Menyusun pola','Buat garis bantu (kotak atau garis sudut), tentukan jarak, lalu jiplak motif dengan kertas tipis atau cetakan agar ukurannya sama.', () => svg('320 210', `<rect width="320" height="210" fill="#fffdf6"/>${ulang(5,i=>garisS(`M${i*80} 0V210`,'#9ab',1,'stroke-dasharray="5 5"'))}${ulang(4,i=>garisS(`M0 ${i*70}H320`,'#9ab',1,'stroke-dasharray="5 5"'))}${ulang(3,j=>ulang(4,i=>j==0||(j==1&&i<2)?m('daun',40+i*80,35+j*70,58,0,'#4f8a62','#24503a'):garisS(`M${40+i*80} ${10+j*70}C${65+i*80} ${22+j*70} ${64+i*80} ${46+j*70} ${40+i*80} ${62+j*70}C${16+i*80} ${46+j*70} ${15+i*80} ${22+j*70} ${40+i*80} ${10+j*70}`,'#999',1.5)))}`,'menyusun motif dengan garis bantu')],
+  ['8. Warna dan variasi bentuk','Gunakan 2 sampai 4 warna utama. Buat motif tampak jelas dengan warna latar yang berbeda terang-gelapnya. Variasikan ukuran atau arah secara terencana.'],
+  ['9. Menerapkan pada media gambar','Kertas gambar, sampul buku, dan hiasan dinding.', () => `<div class="dua">${media('buku')}${media('dinding')}</div>`],
+  ['10. Menerapkan pada benda kriya','Kain, keramik, anyaman, dan kipas bambu.', () => `<div class="dua">${media('kain')}${media('kipas')}</div>`],
+  ['11. Mengapresiasi karya','Sebutkan hal yang terlihat (motif, pola, warna), sampaikan yang kamu sukai beserta alasannya, lalu beri satu saran dengan santun. Contoh: "Polanya rapi. Warna latarnya bisa dibuat lebih terang." Jangan mengejek, dan jangan mengakui karya orang lain sebagai karyamu.'],
+  ['12. Kerapian dan kreativitas','Jaga tangan dan meja tetap bersih, tunggu cat kering, rapikan alat. Beranilah mencoba ide baru; salah coret adalah bagian dari belajar.']]
+];
+
+const RINGKAS = [
+ ['Ragam hias adalah hiasan; motif adalah bentuk dasarnya; pola adalah cara menyusunnya.','Beraturan: mengikuti aturan yang jelas. Tidak beraturan: susunan bebas.','Pengulangan: motif sama diulang. Menyudut: motif di sudut bidang.','Pola dapat diterapkan pada kain, keramik, hiasan dinding, dan anyaman.'],
+ ['Stilasi adalah menggayakan bentuk asli menjadi motif.','Ciri utama objek tetap dipertahankan.','Urutan: amati, temukan bentuk utama, sederhanakan, beri variasi, warnai.','Sumber inspirasi: tumbuhan, hewan, dan bentuk alam lain.'],
+ ['Media gambar umumnya datar; media kriya berupa benda atau bahan kerajinan.','Langkah berkarya: inspirasi, stilasi, pilih pola, sketsa, susun, warnai.','Sesuaikan motif dan alat dengan medianya.','Hargai karya dengan komentar yang jujur dan santun.']
+];
+
+/* ==================================================================
+   BAGIAN 3 · DATA SOAL  [pertanyaan, BENAR, salah, salah, salah, pembahasan, gambar?]
+   Urutan pilihan diacak saat kuis dimulai.
+   ================================================================== */
+const gm = (j, o) => () => pola(j, 320, 200, o, 'gambar untuk soal');
+const gs = (k, t) => () => stilasi(k, t);
+const SOAL = [
+ [['Perhatikan gambar. Pola apakah yang digunakan?','Pola menyudut','Pola tidak beraturan','Pola pengulangan penuh','Tidak memakai pola','Motif berada di keempat sudut dan mengarah mengikuti sudut.',gm('menyudut',{A:'daun',B:'bunga',c1:'#4f8a62'})],
+  ['Dalam ragam hias, pola adalah…','cara menyusun motif pada suatu bidang','alat untuk mewarnai motif','nama daerah asal motif','harga benda yang dihias','Motif adalah bentuknya, pola adalah cara menyusunnya.'],
+  ['Perhatikan gambar. Pola apakah ini?','Pola pengulangan','Pola menyudut','Pola tidak beraturan','Pola yang hanya di tengah','Satu motif yang sama muncul berulang dengan jarak tetap.',gm('pengulangan',{A:'burung',c1:'#1f3f73',c2:'#a8432a'})],
+  ['Pada gambar, ukuran, arah, dan jarak motif berbeda-beda. Ini termasuk pola…','tidak beraturan','pengulangan','menyudut','selang-seling yang teratur','Tidak ada aturan tetap pada ukuran, arah, dan jaraknya.',gm('acak',{benih:23})],
+  ['Manakah fungsi pola dalam ragam hias?','Membuat susunan motif indah dan seimbang','Membuat benda menjadi lebih kuat','Membuat cat lebih cepat kering','Menambah daya tampung benda','Pola berperan pada keindahan dan keteraturan tampilan.'],
+  ['Rini ingin menghias keempat pojok sapu tangannya. Pola yang paling sesuai adalah…','pola menyudut','pola tidak beraturan','pola pengulangan di tengah saja','tanpa pola sama sekali','Pola menyudut menempatkan motif di sudut bidang.'],
+  ['Gambar menunjukkan bunga dan daun berselang-seling dengan jarak sama. Pernyataan yang tepat adalah…','Susunannya beraturan karena mengikuti aturan tetap','Susunannya tidak beraturan karena ada dua motif','Susunannya menyudut karena ada daun','Susunannya bebas karena warnanya berbeda','Dua motif boleh dipakai selama aturan susunnya jelas.',gm('beraturan',{})],
+  ['Andi menyusun bintang berderet: jaraknya 1 cm, 3 cm, lalu 6 cm tanpa rencana. Agar menjadi pengulangan yang teratur, Andi sebaiknya…','menyamakan jarak antarbintang','mengganti warna kertas','memperbesar satu bintang saja','memindahkan semua bintang ke satu sisi','Pengulangan teratur membutuhkan jarak yang tetap.'],
+  ['Satu motif di tengah pola pengulangan diputar sendiri sampai terbalik. Akibat yang paling mungkin adalah…','keteraturan pola terganggu di bagian itu','pola otomatis menjadi menyudut','semua motif lain ikut berputar','motif berubah menjadi hewan','Perubahan yang tidak mengikuti aturan membuat bagian itu tidak seragam.'],
+  ['Perajin akan membuat tikar dengan hiasan yang memenuhi seluruh permukaan secara rapi. Pilihan terbaik adalah…','mengulang satu susunan motif dengan jarak tetap','meletakkan satu motif kecil di satu pojok','mencoret bebas tanpa perencanaan','memakai ukuran motif yang diundi','Pengulangan membuat bidang luas terisi rapi.']],
+ [['Stilasi adalah…','menggayakan bentuk asli menjadi motif hias','menyalin bentuk asli persis seperti foto','menghapus semua bagian objek','mewarnai gambar dengan satu warna','Stilasi mengubah bentuk menjadi lebih dekoratif.'],
+  ['Motif pada gambar terinspirasi dari…','ikan','daun','kupu-kupu','matahari','Terlihat mata, sirip, ekor, dan sisik.',gs('ikan',4)],
+  ['Hal yang harus tetap dipertahankan saat stilasi adalah…','ciri utama objek','semua detail terkecil','warna aslinya','ukuran aslinya','Ciri utama membuat sumber inspirasinya masih dikenali.'],
+  ['Urutan stilasi yang paling tepat adalah…','amati, sederhanakan, tambah variasi, warnai','warnai, sederhanakan, amati, tambah variasi','tambah variasi, amati, warnai, sederhanakan','sederhanakan, warnai, amati, tambah variasi','Pengamatan dilakukan paling awal agar ciri objek diketahui.'],
+  ['Garis putus-putus merah pada gambar membantu kita untuk…','menemukan bentuk utama objek','menentukan harga karya','menandai bagian yang rusak','memberi warna akhir','Garis bantu menunjukkan bentuk dasar yang akan disederhanakan.',gs('kupu',1)],
+  ['Manakah sumber inspirasi motif yang berupa hewan?','Burung','Awan','Sulur','Ombak','Burung adalah hewan.'],
+  ['Saat menstilasi kupu-kupu, bagian yang paling penting dipertahankan agar tetap dikenali adalah…','sepasang sayap, badan, dan sungut','titik debu pada sayap','jumlah helai bulu di badan','bayangan di atas tanah','Itulah ciri utama kupu-kupu.'],
+  ['Beni menggambar daun berwarna biru dengan sulur di dalamnya. Menurutmu…','boleh, karena stilasi memberi kebebasan warna dan ornamen','salah, karena daun harus selalu hijau','salah, karena daun tidak boleh diberi garis','bukan motif, karena tidak mirip foto','Warna dan ornamen boleh dikembangkan selama ciri daun masih terlihat.'],
+  ['Motif akan diulang 40 kali pada kain. Mengapa sebaiknya disederhanakan?','Agar lebih mudah digambar ulang dengan bentuk seragam','Agar kain menjadi lebih tebal','Agar tidak perlu memakai warna','Agar sumber inspirasinya tidak diketahui','Bentuk sederhana lebih mudah diulang secara konsisten.'],
+  ['Sari menyederhanakan bunga sampai tersisa satu titik saja. Kekurangannya adalah…','ciri bunga tidak lagi dapat dikenali','titik tidak boleh diwarnai','motifnya terlalu banyak garis','bunga tidak boleh distilasi','Penyederhanaan tidak boleh menghilangkan ciri utama.']],
+ [['Manakah yang termasuk media kriya?','Vas keramik','Kertas gambar','Halaman buku gambar','Lembar sketsa','Vas adalah benda kerajinan yang memiliki fungsi.'],
+  ['Langkah yang sebaiknya dilakukan sebelum mewarnai adalah…','membuat sketsa dan menyusun pola','membingkai karya','memamerkan karya','memberi nilai karya','Sketsa membantu merencanakan susunan.'],
+  ['Gambar berikut menunjukkan ragam hias pada…','vas keramik','sampul buku','kain','anyaman','Bentuknya wadah melengkung dari keramik.',() => media('keramik')],
+  ['Pada anyaman, pola hias terutama terbentuk dari…','selang-seling bilah yang berbeda warna','malam yang diteteskan','pahatan pada batu','jahitan benang emas','Bilah disilangkan sehingga muncul pola.',() => media('anyaman')],
+  ['Mengapa pola untuk vas perlu direncanakan berbeda dari pola untuk kertas?','Permukaan vas melengkung dan melingkar','Vas tidak boleh diberi warna','Kertas tidak bisa diberi pola','Motif pada vas harus selalu hewan','Susunan perlu mengikuti bentuk benda.'],
+  ['Alat yang paling membantu membuat garis bantu lurus adalah…','penggaris','kuas','palet','lap','Penggaris dipakai untuk menarik garis lurus.'],
+  ['Dito ingin motifnya sama besar di seluruh sampul buku. Cara terbaik adalah…','menjiplak dengan satu cetakan motif','menggambar tanpa melihat contoh','memakai kuas yang lebih besar','mewarnai sebelum menggambar','Cetakan membuat ukuran dan bentuk motif seragam.'],
+  ['Komentar apresiasi yang paling baik adalah…','"Polanya rapi; warna latarnya bisa lebih terang."','"Jelek, buat ulang saja."','"Aku tidak mau melihatnya."','"Punyaku pasti lebih bagus."','Komentarnya jelas, memberi saran, dan santun.'],
+  ['Motif kuning muda digambar di latar putih sehingga sulit terlihat. Perbaikan yang tepat adalah…','mengganti latar dengan warna yang lebih gelap','menghapus semua motif','memperkecil motif','menambah motif berwarna putih','Perbedaan terang-gelap membuat motif jelas.'],
+  ['Urutan berkarya yang paling tepat adalah…','inspirasi, stilasi, pilih pola, susun, warnai','warnai, pilih pola, inspirasi, stilasi, susun','susun, warnai, inspirasi, pilih pola, stilasi','pilih pola, warnai, susun, stilasi, inspirasi','Berkarya dimulai dari ide, lalu diolah, disusun, dan diwarnai.']]
+];
+/* Asesmen Bab 10 */
+SOAL.push([
+  ['Pada gambar, motif hanya ditonjolkan di pojok-pojok bidang. Jenis polanya…','menyudut','pengulangan','tidak beraturan','selang-seling penuh','Ciri pola menyudut ada pada sudut bidang.',gm('menyudut',{A:'bunga',B:'daun',c1:'#1f3f73',c2:'#a8432a'})],
+  ['Perbedaan utama pola beraturan dan tidak beraturan terletak pada…','ada atau tidaknya aturan susunan yang tetap','jumlah warna yang dipakai','besar kertas yang digunakan','nama motif yang dipilih','Keteraturan ditentukan oleh aturan jarak, ukuran, dan arah.'],
+  ['Motif ikan yang sama disusun berjajar ke samping dan ke bawah dengan jarak tetap. Itu pola…','pengulangan','menyudut','tidak beraturan','bebas','Motif sama dengan jarak tetap.'],
+  ['Stiker bunga ditempel dengan jarak dan arah sesuka hati. Pola tersebut…','tidak beraturan','menyudut','pengulangan teratur','simetris','Susunannya bebas.'],
+  ['Kegiatan yang merupakan stilasi adalah…','mengubah daun mangga menjadi motif daun berhias lengkung','memotret daun mangga','menempelkan daun asli pada kertas','menulis nama ilmiah daun','Stilasi menggayakan bentuk.'],
+  ['Motif pada gambar berasal dari bentuk…','kupu-kupu','ikan','bunga','awan','Terlihat sayap, badan, dan sungut.',gs('kupu',4)],
+  ['Matahari paling tepat distilasi dengan mempertahankan…','bentuk bulat dan sinarnya','panas yang dirasakan','jaraknya dari bumi','awan di sekelilingnya','Bulatan dan sinar adalah ciri visual utamanya.'],
+  ['Penerapan ragam hias pada benda kriya adalah…','menghias kipas bambu','menggambar di buku sketsa','membaca buku batik','melihat foto ukiran','Kipas bambu adalah benda kriya.'],
+  ['Kamu akan membuat taplak persegi yang bagian tengahnya kosong untuk tempat vas. Rancangan terbaik adalah…','pola menyudut dengan motif stilasi di tiap pojok','pola acak paling ramai di tengah','satu motif besar tepat di tengah','foto bunga ditempel di tengah','Pola menyudut menghias pojok dan membiarkan tengah lapang.'],
+  ['Hasil polamu tampak berat sebelah: kiri ramai, kanan kosong. Tindakan yang tepat adalah…','menata ulang jarak motif agar kedua sisi seimbang','mewarnai sisi kanan dengan hitam','memperbesar motif di sisi kiri','menghentikan pekerjaan','Keseimbangan diperoleh dengan menata letak motif.']
+]);
+
+/* Sumber gambar untuk halaman rangkuman */
+const BISA = [['menyudut','Mengenali jenis pola ragam hias'],['beraturan','Membedakan karakteristik setiap pola'],['stil','Mengubah bentuk alam menjadi motif melalui stilasi'],['baru','Mengembangkan motif baru'],['pengulangan','Menyusun pola ragam hias'],['kriya','Membuat karya pada media gambar atau kriya']];
+
+/* ==================================================================
+   BAGIAN 4 · PENYIMPANAN & KEMAJUAN
+   ================================================================== */
+const $ = s => document.querySelector(s), semua = s => document.querySelectorAll(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const ambil = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+const taruh = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+let nama = ambil('sr10-nama') || '', D = {};
+const muat = () => { D = ambil('sr10-data-' + nama) || {}; D.f = D.f || {}; D.j = D.j || {}; D.hasil = D.hasil || {}; D.cek = D.cek || {}; };
+const simpan = () => taruh('sr10-data-' + nama, D);
+const tandai = k => { if (!D.f[k]) { D.f[k] = 1; simpan(); } };
+
+const AKTIVITAS = [['galeri','detektif','susun','banding'], ['lab','tebak','studio','sebelum'], ['media','rancang','kanvas','proyek']];
+const langkah = t => ['awal','materi', ...AKTIVITAS[t], 'ringkas', 'kuis'].map(k => t + '-' + k);
+const persen = t => Math.round(langkah(t).filter(k => D.f[k]).length / langkah(t).length * 100);
+const persenTotal = () => Math.round((persen(0) + persen(1) + persen(2)) / 3);
+const bar = p => `<div class="bar" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100"><i style="width:${p}%"></i></div>`;
+
+/* ==================================================================
+   BAGIAN 5 · NAVIGASI
+   ================================================================== */
+const BAGIAN = ['Pengetahuan Awal','Materi','Aktivitas','Ringkasan'];
+const tb = (teks, aksi, kelas = '', extra = '') => `<button type="button" class="${kelas}" onclick="${aksi}" ${extra}>${teks}</button>`;
+const kartu = (isi, k = '') => `<section class="kartu ${k}">${isi}</section>`;
+const pergi = h => { if (location.hash == '#' + h) tampil(); else location.hash = h; };
+window.addEventListener('hashchange', () => tampil());
+
+function tampil() {
+  if (!nama) return login();
+  const [hal, a, b] = location.hash.slice(1).split('/');
+  const t = Math.min(2, Math.max(0, +a || 0));
+  if (hal == 't') return topik(t, Math.min(3, +b || 0));
+  if (hal == 'kuis') return mulaiKuis(Math.min(3, Math.max(0, +a || 0)));
+  if (hal == 'hasil') return hasil(Math.min(3, Math.max(0, +a || 0)));
+  if (hal == 'rangkuman') return rangkuman();
+  if (hal == 'progres') return progres();
+  beranda();
+}
+function kerangka(isi, aktif = '') {
+  const n = (teks, h) => tb(teks, `pergi('${h}')`, aktif == h ? 'aktif' : '');
+  $('#app').innerHTML = `<header><div class="head"><div class="merek"><img class="logo" src="${LOGO}" alt="Logo S.R.L Course"><span>Seni Rupa 5</span></div>
+    <nav aria-label="Menu utama">${n('Beranda','home')}${[0,1,2].map(i => n('Topik ' + (i+1), 't/' + i)).join('')}${n('Asesmen','kuis/3')}${n('Rangkuman','rangkuman')}${n('Progres','progres')}${tb('Keluar','keluar()')}</nav></div></header>
+    <main class="wadah muncul">${isi}</main><div class="pita"></div><footer>S.R.L Course · Di buat oleh: AHMAD SHOLEH, S.Pd.</footer>`;
+  scrollTo(0, 0);
+}
+
+/* ---------- Masuk & keluar ---------- */
+function login() {
+  $('#app').innerHTML = `<div class="login"><div class="login-atas"><img class="logo" src="${LOGO}" alt="Logo S.R.L Course"><span>S.R.L Course</span></div>
+    <div class="login-isi">${utama()}<form class="kartu" onsubmit="masuk(event)"><span class="chip">BAB 10</span><h1>MENGKREASI JENIS DAN POLA RAGAM HIAS</h1><p><b>Buku Digital Seni Rupa Kelas 5 SD</b></p>
+    <label for="n">Nama Pengguna</label><input type="text" id="n" maxlength="30" autocomplete="off" placeholder="Tulis namamu"><p id="e" role="alert" style="color:#a8231a;min-height:1.4em;margin:4px 0"></p><button class="utama" style="width:100%">MULAI BELAJAR</button></form></div>
+    <footer>Di buat oleh: AHMAD SHOLEH, S.Pd.</footer><div class="pita"></div></div>`;
+}
+function masuk(ev) {
+  ev.preventDefault();
+  const v = $('#n').value.trim();
+  if (!v) { $('#e').textContent = 'Isi namamu dulu, ya.'; return; }
+  nama = v; taruh('sr10-nama', nama); muat(); pergi('home');
+}
+function keluar() {
+  try { localStorage.removeItem('sr10-nama'); } catch (e) {}
+  nama = ''; D = {}; Q = null; history.replaceState(null, '', location.pathname + location.search); login();
+}
+
+/* ---------- Beranda, progres, rangkuman ---------- */
+function beranda() {
+  const sampul = [() => pola('beraturan',320,180,{jarak:64}), () => svg('320 180', `<rect width="320" height="180" fill="#fdf3d8"/>${m('daun',70,90,130,-15,'#4f8a62','#24503a')}${garisS('M140 90h34m-12-12 12 12-12 12','#a8432a',6)}${m('bunga',245,90,130)}`, 'daun menjadi bunga hias'), () => media('buku')];
+  kerangka(kartu(`<div class="grid2" style="align-items:center"><div><h2>Halo, ${esc(nama)}! 👋</h2><h1>BAB 10: Mengkreasi Jenis dan Pola Ragam Hias</h1>
+    <p>Di bab ini kamu akan mengenali pola ragam hias, menggayakan bentuk alam menjadi motif, lalu membuat karyamu sendiri pada media gambar dan kriya.</p>
+    <p>Kemajuan belajarmu: <b>${persenTotal()}%</b></p>${bar(persenTotal())}${tb('Mulai dari Topik 1', "pergi('t/0')", 'utama')}</div>${utama()}</div>`) +
+    `<div class="grid">${[0,1,2].map(i => `<article class="kartu">${sampul[i]()}<h3>Topik ${i+1} · 3 JP</h3><p><b>${JUDUL[i]}</b><br>${SUB[i]}</p><p style="margin:0">Progres: ${persen(i)}%</p>${bar(persen(i))}${tb('Buka materi', `pergi('t/${i}')`)}</article>`).join('')}</div>`, 'home');
+}
+const namaKuis = i => i == 3 ? 'Asesmen Bab 10' : 'Kuis Topik ' + (i+1);
+function progres() {
+  const label = {awal:'Pengetahuan awal',materi:'Materi',galeri:'Galeri pola',detektif:'Detektif pola',susun:'Susun polaku',banding:'Bandingkan pola',lab:'Laboratorium stilasi',tebak:'Detektif bentuk alam',studio:'Studio motif',sebelum:'Sebelum & sesudah',media:'Galeri media',rancang:'Perancang pola',kanvas:'Studio menggambar',proyek:'Proyek karyaku',ringkas:'Ringkasan',kuis:'Kuis'};
+  kerangka(kartu(`<h2>Progres ${esc(nama)}</h2><p>Keseluruhan materi: <b>${persenTotal()}%</b></p>${bar(persenTotal())}
+    ${[0,1,2].map(t => `<h3>Topik ${t+1}: ${persen(t)}%</h3>${bar(persen(t))}<p>${langkah(t).map(k => (D.f[k] ? '✅ ' : '⬜ ') + label[k.slice(2)]).join(' · ')}</p>`).join('')}`) +
+    kartu(`<h2>Nilai kuis</h2><div class="grid">${[0,1,2,3].map(i => `<div class="mt"><h3>${namaKuis(i)}</h3><div class="nilai">${D.hasil[i] ? D.hasil[i].nilai : '–'}</div><p style="text-align:center">${D.hasil[i] ? tb('Lihat pembahasan', `pergi('hasil/${i}')`, 'garis') : tb('Kerjakan', `pergi('kuis/${i}')`)}</p></div>`).join('')}</div>`), 'progres');
+}
+function rangkuman() {
+  const gambar = k => k == 'stil' ? `<div class="grid2" style="gap:6px">${stilasi('daun',0)}${stilasi('daun',4)}</div>` : k == 'baru' ? svg('320 180', `<rect width="320" height="180" fill="#fdf3d8"/>${m('kupu',80,90,130)}${m('awan',235,90,140,0,'#1f3f73','#5d86bd')}`, 'motif baru') : k == 'kriya' ? media('kipas') : pola(k,320,180,{jarak:64});
+  kerangka(kartu(`<h1>Rangkuman BAB 10</h1><div class="grid">${RINGKAS.map((r,t) => `<div class="mt"><h3>Topik ${t+1}: ${JUDUL[t]}</h3><ul>${r.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
+    <h3>Alur berkarya</h3>${svg('640 110', ['Amati','Stilasi','Pilih pola','Susun','Warnai'].map((v,i) => `<g transform="translate(${i*128+6} 8)"><rect width="104" height="94" rx="16" fill="${['#a8432a','#d9a21b','#4f8a62','#1f3f73','#7a4a24'][i]}"/>${m(['daun','bunga','ketupat','kawung','matahari'][i],52,38,52,0,'#fdf3d8','#e2cc9c')}<text x="52" y="82" text-anchor="middle" fill="#fff" font-size="15" font-weight="bold">${v}</text>${i<4?garisS('M108 47h14m-6-6 6 6-6 6','#33261d',3):''}</g>`).join(''), 'alur: amati, stilasi, pilih pola, susun, warnai')}`) +
+    kartu(`<h2>Sekarang Aku Bisa!</h2><p>Centang kemampuan yang sudah kamu kuasai.</p><div class="grid">${BISA.map(([k,v],i) => `<div class="mt">${gambar(k)}<label class="cek"><input type="checkbox" ${D.cek['b'+i]?'checked':''} onchange="D.cek['b${i}']=this.checked;simpan()"><b>${v}</b></label></div>`).join('')}</div>${tb('Kembali ke Halaman Utama', "pergi('home')")}`), 'rangkuman');
+}
+
+/* ---------- Halaman topik ---------- */
+function topik(t, b) {
+  const isi = [hAwal, hMateri, hAktivitas, hRingkas][b](t);
+  const lanjut = b < 3 ? tb('Materi berikutnya →', `pergi('t/${t}/${b+1}')`, 'utama') : tb('Kerjakan Kuis →', `pergi('kuis/${t}')`, 'utama');
+  const balik = b > 0 ? tb('← Materi sebelumnya', `pergi('t/${t}/${b-1}')`, 'garis') : t > 0 ? tb('← Topik sebelumnya', `pergi('t/${t-1}/3')`, 'garis') : '';
+  kerangka(kartu(`<span class="chip">Topik ${t+1} · 3 JP</span><h2>${JUDUL[t]}</h2><p>Progres topik: ${persen(t)}%</p>${bar(persen(t))}
+    <div class="tahap">${BAGIAN.map((n,j) => tb(n, `pergi('t/${t}/${j}')`, j == b ? '' : 'garis')).join('')}${tb('Kuis', `pergi('kuis/${t}')`, 'garis')}${t == 2 ? tb('Asesmen Bab 10', "pergi('kuis/3')", 'garis') : ''}</div>`) +
+    isi + `<div class="baris">${balik}${tb('Daftar topik', "pergi('home')", 'garis')}${lanjut}</div>`, 't/' + t);
+  if (b == 2) pasangAktivitas(t);
+}
+function hAwal(t) {
+  const x = AWAL[t];
+  return kartu(`<h2>Pengetahuan Awal</h2>${x.gambar()}<p class="catatan">${x.cerita}</p>
+    ${x.tanya.map(([q], i) => `<label for="a${i}"><b>${i+1}. ${q}</b></label><textarea id="a${i}" oninput="D.j['a${t}${i}']=this.value;simpan()">${esc(D.j['a'+t+i])}</textarea><div id="ua${i}"></div>`).join('')}
+    <div class="baris">${tb('Lihat tanggapan', `tanggapan(${t})`)}</div><div id="u" role="status"></div><div id="tuju">${D.f[t+'-awal'] ? tujuan(t) : ''}</div>`);
+}
+const tujuan = t => `<div class="catatan"><h3>Apa yang Akan Kita Pelajari?</h3><ul>${AWAL[t].tuju.map(v => `<li>${v}</li>`).join('')}</ul></div>`;
+function tanggapan(t) {
+  const x = AWAL[t];
+  if (x.tanya.some((_, i) => $('#a'+i).value.trim().length < 3)) { $('#u').innerHTML = '<p class="umpan no">Jawab semua pertanyaan dulu. Tidak apa-apa jika belum yakin, tuliskan dugaanmu.</p>'; return; }
+  x.tanya.forEach(([, h], i) => $('#ua'+i).innerHTML = `<p class="umpan"><b>Pikirkan lagi:</b> ${h}</p>`);
+  $('#u').innerHTML = '<p class="umpan ok">Hebat, kamu sudah berani berpendapat! Simpan dugaanmu, lalu buktikan di materi.</p>';
+  tandai(t + '-awal'); $('#tuju').innerHTML = tujuan(t);
+}
+function hMateri(t) {
+  return kartu(`<h2>Materi Inti</h2><div class="grid2">${MATERI[t].map(([j,p,g]) => `<article class="mt"><h3>${j}</h3>${g ? g() : ''}<div style="margin-top:8px">${p}</div></article>`).join('')}</div>
+    <div class="baris">${tb('Aku sudah membaca dan mengamati', `tandai('${t}-materi');pergi('t/${t}/2')`, 'utama')}</div>`);
+}
+function hRingkas(t) {
+  const g = [() => `<div class="grid">${['beraturan','acak','pengulangan','menyudut'].map((j,i) => `<figure>${pola(j,240,160,{jarak:52,ukuran:42})}<figcaption>${['Beraturan','Tidak beraturan','Pengulangan','Menyudut'][i]}</figcaption></figure>`).join('')}</div>`,
+    () => `<div class="grid">${[0,1,2,3,4].map(i => `<figure>${stilasi('bunga',i)}<figcaption>${i+1}. ${TAHAP[i]}</figcaption></figure>`).join('')}</div>`,
+    () => `<div class="grid">${['kertas','buku','kain','anyaman'].map(media).join('')}</div>`];
+  return kartu(`<h2>Ringkasan Topik ${t+1}</h2>${g[t]()}<ul>${RINGKAS[t].map(x => `<li>${x}</li>`).join('')}</ul>
+    <div class="baris">${tb('Aku paham, lanjut kuis', `tandai('${t}-ringkas');pergi('kuis/${t}')`, 'utama')}${t == 2 ? tb('Rangkuman seluruh Bab 10', "pergi('rangkuman')", 'garis') : ''}</div>`);
+}
+
+/* ==================================================================
+   BAGIAN 6 · AKTIVITAS INTERAKTIF
+   ================================================================== */
+const hAktivitas = t => [aktivitas1, aktivitas2, aktivitas3][t]();
+function pasangAktivitas(t) {
+  if (t == 0) { detektifPola(0); gambarPapan(); banding(); }
+  if (t == 1) { lab(); tebakBentuk(0); studioMotif(); sebelum(); }
+  if (t == 2) { rancang(); siapkanKanvas(); }
+}
+
+/* ---------- Topik 1 ---------- */
+const POLA = [
+  ['beraturan','Pola beraturan','Motif disusun mengikuti aturan tetap. Di sini bunga dan daun berselang-seling.','rapi · seimbang · dapat ditebak'],
+  ['acak','Pola tidak beraturan','Motif disusun bebas dengan ukuran, arah, dan jarak berbeda.','bebas · lincah · sulit ditebak'],
+  ['pengulangan','Pola pengulangan','Satu motif yang sama diulang dengan jarak tetap.','motif sama · jarak tetap · memenuhi bidang'],
+  ['menyudut','Pola menyudut','Motif ditempatkan di sudut dan mengarah mengikuti sudut.','ada di pojok · tengah lapang']];
+let dilihat = new Set();
+function aktivitas1() {
+  dilihat = new Set();
+  return kartu(`<h2>A. Galeri Jenis Pola</h2><p>Ketuk setiap pola untuk memperbesar dan membaca cirinya.</p><div class="grid">${POLA.map(([j,n],i) => `<figure class="klik" role="button" tabindex="0" onclick="lihatPola(${i})">${pola(j,240,180,{jarak:56,ukuran:46},n)}<figcaption>${n}</figcaption></figure>`).join('')}</div><div id="zp"></div>`) +
+    kartu(`<h2>B. Detektif Pola</h2><div id="dp"></div>`) +
+    kartu(`<h2>C. Susun Polaku</h2><p>Pilih motif, warna, dan arah. Lalu ketuk kotak untuk menempelkan motif. Coba buat pola beraturan atau pengulangan!</p>
+      <div class="baris"><label class="f">Motif <select id="sm">${pilihanMotif('bunga')}<option value="">Penghapus</option></select></label><label class="f">Warna <input type="color" id="sw" value="#a8432a"></label><label class="f">Arah <select id="sr"><option value="0">Tegak</option><option value="90">Kanan</option><option value="180">Terbalik</option><option value="270">Kiri</option></select></label></div>
+      <div class="papan" id="papan"></div><div class="baris">${tb('Contoh pengulangan', "contohPapan('ulang')", 'garis')}${tb('Contoh beraturan', "contohPapan('selang')", 'garis')}${tb('Contoh menyudut', "contohPapan('sudut')", 'garis')}${tb('Kosongkan', "contohPapan('')", 'garis')}${tb('Periksa polaku', 'periksaPapan()', 'utama')}</div><div id="up" role="status"></div>`) +
+    kartu(`<h2>D. Bandingkan Pola</h2><div class="grid2">${[1,2].map(n => `<div><label class="f">Pola ${n} <select id="bd${n}" onchange="banding()">${POLA.map(([j,v],i) => `<option value="${j}" ${i == (n-1)*2 ? 'selected' : ''}>${v}</option>`).join('')}</select></label><div id="bg${n}"></div></div>`).join('')}</div>
+      <label class="f">Jarak motif <input type="range" id="bj" min="48" max="110" value="64" oninput="banding()"></label>
+      ${['Pola mana yang memiliki susunan paling teratur? Mengapa?','Apa yang terjadi jika bentuk motif diulang dengan jarak berbeda?','Bagaimana cara mengetahui bahwa suatu pola termasuk pola menyudut?'].map((q,i) => `<p><b>${q}</b></p><textarea id="bq${i}" oninput="D.j['bq${i}']=this.value;simpan()">${esc(D.j['bq'+i])}</textarea>`).join('')}
+      <div class="baris">${tb('Lihat tanggapan', 'cekBanding()', 'utama')}</div><div id="ub" role="status"></div>`);
+}
+function lihatPola(i) {
+  const [j,n,p,c] = POLA[i];
+  semua('figure.klik').forEach((e,k) => e.classList.toggle('aktif', k == i));
+  $('#zp').innerHTML = `<div class="umpan grid2">${pola(j,400,260,{jarak:66,ukuran:54},n)}<div><h3>${n}</h3><p>${p}</p><p><b>Ciri:</b> ${c}</p></div></div>`;
+  dilihat.add(i); if (dilihat.size == 4) tandai('0-galeri');
+}
+const KASUS = [
+  [2,{A:'kawung',c1:'#7a4a24',c2:'#3b2414'}], [3,{A:'kupu',B:'bunga',c1:'#1f3f73',c2:'#a8432a'}], [1,{A:'ikan',B:'burung',benih:41}],
+  [0,{A:'ketupat',B:'lingkaran',c1:'#4f8a62',c2:'#a8432a'}], [2,{A:'matahari',c1:'#d9a21b',c2:'#a8432a'}], [1,{A:'awan',B:'kupu',benih:77,c1:'#1f3f73'}]];
+let skorDp = 0;
+function detektifPola(i) {
+  if (i == 0) skorDp = 0;
+  if (i >= KASUS.length) { tandai('0-detektif'); $('#dp').innerHTML = `<p class="umpan ok">Penyelidikan selesai! Tepat pada tebakan pertama: ${skorDp} dari ${KASUS.length}.</p>${tb('Main lagi','detektifPola(0)','garis')}`; return; }
+  const [k,o] = KASUS[i];
+  $('#dp').innerHTML = `<p>Kasus ${i+1} dari ${KASUS.length}: pola apa yang dipakai?</p><div class="sedang">${pola(POLA[k][0],360,220,o,'pola yang harus ditebak')}</div><div class="baris">${POLA.map(([,n],j) => tb(n, `tebakPola(this,${i},${j})`, 'pilih')).join('')}</div><div id="ud" role="status"></div>`;
+}
+function tebakPola(el, i, j) {
+  const k = KASUS[i][0], pertama = !$('#ud').innerHTML;
+  if (j != k) { el.classList.add('salah'); el.disabled = true; $('#ud').innerHTML = '<p class="umpan no">Belum tepat. Amati jarak, arah, dan letak motifnya.</p>'; return; }
+  if (pertama) skorDp++;
+  semua('#dp .pilih').forEach(b => b.disabled = true); el.classList.add('benar');
+  $('#ud').innerHTML = `<p class="umpan ok">Benar! ${POLA[k][2]}</p>${tb('Lanjut', `detektifPola(${i+1})`)}`;
+}
+const papan = () => D.papan || (D.papan = Array(30).fill(null));
+function gambarPapan() {
+  $('#papan').innerHTML = papan().map((v,i) => `<button type="button" aria-label="kotak ${i+1}${v ? ' berisi ' + NAMA_MOTIF[v[0]] : ' kosong'}" onclick="tempel(${i})">${v ? ikon(v[0], v[1], '#1f3f73', v[2]) : ''}</button>`).join('');
+}
+function tempel(i) { const k = $('#sm').value; papan()[i] = k ? [k, $('#sw').value, +$('#sr').value] : null; simpan(); gambarPapan(); $('#up').innerHTML = ''; }
+function contohPapan(j) {
+  const k = $('#sm').value || 'bunga', w = $('#sw').value, lain = k == 'daun' ? 'bunga' : 'daun';
+  D.papan = Array.from({length:30}, (_,i) => {
+    const x = i % 6, y = Math.floor(i/6);
+    if (j == 'ulang') return [k, w, 0];
+    if (j == 'selang') return (x+y) % 2 ? [lain, '#4f8a62', 0] : [k, w, 0];
+    if (j == 'sudut') { const kiri = x < 2, kanan = x > 3, atas = y < 2, bawah = y > 2;
+      return (kiri || kanan) && (atas || bawah) && !((x == 1 || x == 4) && (y == 1 || y == 3)) ? ['daun', '#4f8a62', atas ? (kiri ? 315 : 45) : (kiri ? 225 : 135)] : null; }
+    return null;
+  });
+  simpan(); gambarPapan(); $('#up').innerHTML = '';
+}
+function periksaPapan() {
+  const p = papan(), isi = p.map((v,i) => v && {v: v.join(), x: i%6, y: Math.floor(i/6)}).filter(Boolean);
+  let pesan;
+  if (isi.length < 4) pesan = ['no','Tempel minimal 4 motif dulu, ya.'];
+  else {
+    const jenis = new Set(isi.map(a => a.v)).size;
+    const diSudut = isi.every(a => (a.x < 2 || a.x > 3) && (a.y < 2 || a.y > 2));
+    const empat = new Set(isi.map(a => (a.x < 3) + '' + (a.y < 3))).size == 4;
+    const selang = isi.length == 30 && jenis == 2 && p.every((v,i) => { const x = i%6, y = Math.floor(i/6); return v.join() == p[(x+y)%2].join(); });
+    if (diSudut && empat) pesan = ['ok','Motifmu berkumpul di keempat sudut: ini pola menyudut!'];
+    else if (jenis == 1 && isi.length == 30) pesan = ['ok','Satu motif sama memenuhi bidang dengan jarak tetap: ini pola pengulangan!'];
+    else if (selang) pesan = ['ok','Dua motif berselang-seling dengan aturan tetap: ini pola beraturan!'];
+    else pesan = ['','Susunanmu cenderung bebas atau belum lengkap. Jika ingin teratur, tentukan aturanmu (misalnya selang-seling) lalu isi semua kotak dengan aturan itu.'];
+    if (pesan[0] == 'ok') tandai('0-susun');
+    else if (isi.length >= 8) tandai('0-susun');
+  }
+  $('#up').innerHTML = `<p class="umpan ${pesan[0]}">${pesan[1]}</p>`;
+}
+function banding() {
+  const j = +$('#bj').value;
+  [1,2].forEach(n => $('#bg'+n).innerHTML = pola($('#bd'+n).value, 320, 220, {jarak:j, ukuran:44}, 'pola ' + n));
+}
+function cekBanding() {
+  if ([0,1,2].some(i => $('#bq'+i).value.trim().length < 5)) { $('#ub').innerHTML = '<p class="umpan no">Jawab ketiga pertanyaan dulu.</p>'; return; }
+  tandai('0-banding');
+  $('#ub').innerHTML = '<div class="umpan ok"><b>Cocokkan dengan pendapatmu:</b><ol><li>Lihat pola yang jarak, ukuran, dan arahnya paling tetap. Pola pengulangan dan beraturan biasanya paling mudah ditebak.</li><li>Jarak rapat membuat bidang terasa ramai, jarak renggang terasa lapang. Jika jaraknya berubah-ubah tanpa aturan, keteraturan berkurang.</li><li>Periksa pojok bidang: motif utama ada di sudut dan mengarah mengikuti sudut, bagian tengah lebih lapang.</li></ol></div>';
+}
+
+/* ---------- Topik 2 ---------- */
+const JELAS = {
+  daun:['Daun asli memiliki tepi bergerigi, banyak urat, dan bercak.','Bentuk utamanya lonjong meruncing dengan satu tulang tengah.','Gerigi, bercak, dan urat kecil dibuang.','Ditambah lapisan dalam, sulur melingkar, dan titik.','Warna dipilih serasi. Ujung runcing dan tulang daun tetap ada.'],
+  bunga:['Bunga asli memiliki kelopak tidak persis sama, serbuk sari, dan daun.','Bentuk utamanya lingkaran: pusat bulat dikelilingi kelopak.','Kelopak dibuat sama besar dan tersusun rata.','Ditambah garis di kelopak, titik, dan belah ketupat di pusat.','Jadilah motif bunga geometris. Pusat dan kelopaknya tetap dikenali.'],
+  kupu:['Kupu-kupu asli memiliki banyak urat sayap dan bintik.','Sayap atas mirip segitiga, sayap bawah mirip lingkaran.','Urat dan bintik dihilangkan, bentuk kiri-kanan disamakan.','Ditambah garis dalam, lingkaran hias, dan sungut melingkar.','Jadilah motif kupu-kupu simetris berwarna hias.'],
+  ikan:['Ikan asli memiliki banyak sisik dan sirip bertulang halus.','Badannya mirip lonjong, ekornya mirip segitiga.','Badan dibuat dari dua lengkung, sirip dibuat sederhana.','Ekor diberi lengkung bergelombang, sisik disusun berulang.','Jadilah motif ikan dekoratif. Mata, sirip, dan ekor tetap ada.']};
+let lb = {k:'daun', t:0};
+function aktivitas2() {
+  lb = {k:'daun', t:0};
+  return kartu(`<h2>A. Laboratorium Stilasi</h2><div class="baris">${Object.entries(OBJEK).map(([k,v]) => tb(v, `lab('${k}',0)`, 'pilih', `data-ob="${k}"`)).join('')}</div><div id="lab"></div>`) +
+    kartu(`<h2>B. Detektif Bentuk Alam</h2><div id="tb"></div>`) +
+    kartu(`<h2>C. Studio Kreasi Motif</h2><div class="grid2"><div class="kolom">
+      <label class="f">Bentuk dasar <select id="km" oninput="studioMotif()">${pilihanMotif(D.motif?.k || 'daun')}</select></label>
+      <label class="f">Warna utama <input type="color" id="k1" value="${D.motif?.a || '#a8432a'}" oninput="studioMotif()"> Warna kedua <input type="color" id="k2" value="${D.motif?.b || '#1f3f73'}" oninput="studioMotif()"></label>
+      <label class="f">Ornamen <select id="ko" oninput="studioMotif()">${['Tanpa ornamen','Titik-titik','Garis sinar','Sulur','Bingkai'].map((v,i) => `<option value="${i}" ${D.motif?.o == i ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+      <label class="f">Ukuran <input type="range" id="ku" min="40" max="150" value="${D.motif?.u || 100}" oninput="studioMotif()"></label>
+      <label class="f">Variasi susunan <select id="kv" oninput="studioMotif()">${[[1,'Tunggal'],[2,'Cermin atas-bawah'],[4,'Putar 4'],[6,'Putar 6'],[8,'Putar 8']].map(([n,v]) => `<option value="${n}" ${D.motif?.v == n ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+      <label class="f">Putar <input type="range" id="kp" min="0" max="360" step="15" value="${D.motif?.p || 0}" oninput="studioMotif()"></label>
+      ${tb('Simpan sebagai "Motifku"', 'simpanMotif()', 'utama')}<div id="uk" role="status"></div></div>
+      <div><figure class="kecil" id="kh"></figure><figure id="kpola" style="margin-top:8px"></figure></div></div>`) +
+    kartu(`<h2>D. Sebelum dan Sesudah Stilasi</h2><p>Pilih objek, lalu ketuk lingkaran bernomor untuk mengetahui perubahannya.</p><div class="baris">${Object.entries(OBJEK).map(([k,v]) => tb(v, `sebelum('${k}')`, 'pilih')).join('')}</div><div id="sb"></div><p class="catatan">Ingat: stilasi <b>bukan sekadar menyalin</b> bentuk asli. Kita mengembangkannya menjadi lebih dekoratif dengan tetap mempertahankan ciri utama.</p>`);
+}
+function lab(k = lb.k, t = lb.t) {
+  lb = {k, t};
+  semua('[data-ob]').forEach(b => b.classList.toggle('aktif', b.dataset.ob == k));
+  $('#lab').innerHTML = `<div class="grid2"><div class="sedang" style="width:100%">${stilasi(k,t)}</div><div><h3>Tahap ${t+1}: ${TAHAP[t]}</h3><p>${JELAS[k][t]}</p><div class="baris">${tb('← Mundur', `lab('${k}',${t-1})`, 'garis', t == 0 ? 'disabled' : '')}${tb('Tahap berikutnya →', `lab('${k}',${t+1})`, '', t == 4 ? 'disabled' : '')}</div></div></div>
+    <div class="grid" style="grid-template-columns:repeat(5,1fr);gap:5px;margin-top:10px">${[0,1,2,3,4].map(i => `<div class="klik ${i == t ? 'aktif' : ''}" style="padding:2px" role="button" tabindex="0" aria-label="${TAHAP[i]}" onclick="lab('${k}',${i})">${stilasi(k,i)}</div>`).join('')}</div>`;
+  if (t == 4) tandai('1-lab');
+}
+const TEBAK = ['ikan','daun','matahari','kupu','awan','bunga','burung','ombak'];
+let skorTb = 0;
+function tebakBentuk(i) {
+  if (i == 0) skorTb = 0;
+  if (i >= TEBAK.length) { tandai('1-tebak'); $('#tb').innerHTML = `<p class="umpan ok">Selesai! Tepat pada tebakan pertama: ${skorTb} dari ${TEBAK.length}.</p>${tb('Main lagi','tebakBentuk(0)','garis')}`; return; }
+  const k = TEBAK[i], lain = TEBAK.filter(x => x != k);
+  const opsi = [lain[(i+1)%7], lain[(i+3)%7], lain[(i+5)%7]]; opsi.splice((i*3+1)%4, 0, k);
+  $('#tb').innerHTML = `<p>Motif ${i+1} dari ${TEBAK.length}: bentuk alam apa sumber inspirasinya?</p><div class="kecil">${OBJEK[k] ? stilasi(k,4) : svg('240 200', '<rect width="240" height="200" fill="#fdf6e4"/>' + m(k,120,100,170,0,k == 'matahari' ? '#d9a21b' : '#1f3f73', k == 'matahari' ? '#a8432a' : '#5d86bd'), 'motif teka-teki')}</div><div class="baris">${opsi.map(o => tb(NAMA_MOTIF[o], `jawabBentuk(this,${i},'${o}')`, 'pilih')).join('')}</div><div id="ut" role="status"></div>`;
+}
+function jawabBentuk(el, i, o) {
+  const k = TEBAK[i], pertama = !$('#ut').innerHTML;
+  if (o != k) { el.classList.add('salah'); el.disabled = true; $('#ut').innerHTML = '<p class="umpan no">Belum tepat. Cari ciri utamanya.</p>'; return; }
+  if (pertama) skorTb++;
+  semua('#tb .pilih').forEach(b => b.disabled = true); el.classList.add('benar');
+  $('#ut').innerHTML = `<p class="umpan ok">Benar, ini stilasi ${NAMA_MOTIF[k].toLowerCase()}.</p>${tb('Lanjut', `tebakBentuk(${i+1})`)}`;
+}
+/* isi SVG motif buatan siswa (kotak -100..100) */
+function isiMotifku(o) {
+  const s = o.u / 100;
+  let isi = '';
+  if (o.o == 4) isi += `<circle r="96" fill="none" stroke="${o.b}" stroke-width="5"/><circle r="87" fill="none" stroke="${o.a}" stroke-width="2.5" stroke-dasharray="7 5"/>`;
+  if (o.o == 2) isi += ulang(24, i => garisS(`M0-78V-${i%2 ? 96 : 88}`, i%2 ? o.a : o.b, 3.5, `transform="rotate(${i*15})"`));
+  let inti = '';
+  if (o.v == 1) inti = m(o.k, 0, 0, 120, 0, o.a, o.b);
+  else if (o.v == 2) inti = m(o.k, 0, -38, 76, 0, o.a, o.b) + `<g transform="scale(1 -1)">${m(o.k, 0, -38, 76, 0, o.a, o.b)}</g>`;
+  else inti = ulang(o.v, i => `<g transform="rotate(${i*360/o.v})">${m(o.k, 0, -46, o.v > 6 ? 40 : o.v > 4 ? 48 : 62, 0, o.a, o.b)}</g>`) + m('lingkaran', 0, 0, 30, 0, o.b, o.a);
+  isi += `<g transform="rotate(${o.p}) scale(${s})">${inti}</g>`;
+  if (o.o == 1) isi += ulang(20, i => bulat(0, -88, i%2 ? 3.5 : 6, i%2 ? o.b : o.a, `transform="rotate(${i*18})"`));
+  if (o.o == 3) isi += ulang(4, i => `<g transform="rotate(${i*90+45})">${garisS('M0-62C4-92 34-98 36-78C36-66 20-66 22-76M0-62C-4-92-34-98-36-78C-36-66-20-66-22-76', o.b, 4)}</g>`);
+  return isi;
+}
+const bacaStudio = () => ({k:$('#km').value, a:$('#k1').value, b:$('#k2').value, o:+$('#ko').value, u:+$('#ku').value, v:+$('#kv').value, p:+$('#kp').value});
+function studioMotif() {
+  const isi = isiMotifku(bacaStudio());
+  $('#kh').innerHTML = svg('200 200', `<rect width="200" height="200" fill="#fdf6e4"/><g transform="translate(100 100)">${isi}</g>`, 'hasil motifmu') + '<figcaption>Hasil motifmu</figcaption>';
+  $('#kpola').innerHTML = svg('400 160', `<rect width="400" height="160" fill="#fdf6e4"/>${ulang(10, i => `<g transform="translate(${40+(i%5)*80} ${40+Math.floor(i/5)*80}) scale(.38)">${isi}</g>`)}`, 'motifmu sebagai pola') + '<figcaption>Jika diulang menjadi pola</figcaption>';
+}
+function simpanMotif() { D.motif = bacaStudio(); simpan(); tandai('1-studio'); $('#uk').innerHTML = '<p class="umpan ok">Tersimpan! "Motifku" bisa dipakai di Topik 3.</p>'; }
+const UBAH = {
+  daun:[[96,50,'Tepi bergerigi dibuat menjadi lengkung halus.'],[120,100,'Urat daun yang banyak diganti sulur melingkar yang teratur.'],[160,70,'Warna dan titik hias ditambahkan; ujung runcing tetap ada.']],
+  bunga:[[120,30,'Kelopak yang tidak sama dibuat seragam, delapan buah.'],[120,96,'Serbuk sari diganti titik melingkar dan belah ketupat.'],[60,96,'Tangkai dan daun dihilangkan agar motif mudah diulang.']],
+  kupu:[[182,52,'Urat sayap diganti garis lengkung yang rapi.'],[58,62,'Bintik kecil diganti lingkaran hias yang besar.'],[152,28,'Sungut lurus dibuat melingkar.']],
+  ikan:[[120,92,'Sisik halus dibuat menjadi lengkung besar berulang.'],[212,66,'Ekor dibuat bergelombang agar lebih luwes.'],[52,92,'Mata diperbesar sebagai ciri yang mudah dikenali.']]};
+let sbK = 'daun';
+function sebelum(k = sbK) {
+  sbK = k;
+  const titik = UBAH[k].map(([x,y],i) => `<g class="titik" role="button" tabindex="0" aria-label="perubahan ${i+1}" onclick="ubah(${i})">${bulat(x,y,12,'#fff','stroke="#c0271b" stroke-width="3"')}<text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="bold" fill="#c0271b">${i+1}</text></g>`).join('');
+  $('#sb').innerHTML = `<div class="grid2"><figure>${stilasi(k,0)}<figcaption>Sebelum: bentuk asli</figcaption></figure><figure>${stilasi(k,4).replace('</svg>', titik + '</svg>')}<figcaption>Sesudah: hasil stilasi</figcaption></figure></div><div id="us" role="status"></div>`;
+}
+function ubah(i) { $('#us').innerHTML = `<p class="umpan"><b>Perubahan ${i+1}:</b> ${UBAH[sbK][i][2]}</p>`; tandai('1-sebelum'); }
+
+/* ---------- Topik 3 ---------- */
+const MEDIA = [
+  ['kertas','Kertas gambar','Datar, mudah digambar dan dihapus.','Latihan sketsa dan karya pola.'],
+  ['buku','Sampul buku','Bidang persegi panjang dan sering dipegang.','Pola pengulangan agar sampul penuh dan menarik.'],
+  ['dinding','Hiasan dinding','Dilihat dari jarak agak jauh, sehingga motif perlu cukup besar.','Pola menyudut dengan hiasan tengah.'],
+  ['kain','Kain','Lentur, menyerap warna, perlu cat khusus kain.','Batik, tenun, taplak, sapu tangan.'],
+  ['keramik','Keramik','Keras, licin, sering melengkung.','Pita pola melingkar pada vas dan piring.'],
+  ['anyaman','Anyaman','Tersusun dari bilah bambu, rotan, atau daun yang disilangkan.','Keranjang, tikar, tas dengan bilah berwarna.'],
+  ['kipas','Benda kriya sederhana: kipas bambu','Rangka bambu dengan bidang berbentuk setengah lingkaran.','Motif mengikuti lengkung tepi kipas.']];
+let mediaDilihat = new Set();
+function lihatMedia(i) {
+  const [k,n,c,p] = MEDIA[i];
+  semua('figure.klik').forEach((e,j) => e.classList.toggle('aktif', j == i));
+  $('#zm').innerHTML = `<div class="umpan grid2">${media(k)}<div><h3>${n}</h3><p><b>Karakteristik:</b> ${c}</p><p><b>Contoh penerapan:</b> ${p}</p></div></div>`;
+  mediaDilihat.add(i); if (mediaDilihat.size >= 4) tandai('2-media');
+  $('#zm').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+let manual = [];
+function aktivitas3() {
+  mediaDilihat = new Set();
+  const langkahProyek = ['Pilih sumber inspirasi dari tumbuhan, hewan, atau bentuk alam.','Amati ciri utama objek.','Buat stilasi menjadi motif baru (boleh di Studio Kreasi Motif Topik 2).','Tentukan jenis pola ragam hias.','Susun motif pada bidang gambar.','Berikan warna yang sesuai.','Simpan hasil karya (tombol Simpan PNG).'];
+  const contoh = [['pengulangan',{A:'ikan',c1:'#1f3f73',c2:'#d9a21b'},'Ikan · pengulangan'],['menyudut',{A:'bunga',B:'daun'},'Bunga · menyudut'],['beraturan',{A:'kupu',B:'daun',c1:'#a8432a'},'Kupu dan daun · beraturan']];
+  return kartu(`<h2>A. Galeri Media Ragam Hias</h2><p>Ketuk gambar untuk mengenal medianya (lihat minimal 4).</p><div class="grid">${MEDIA.map(([k,n],i) => `<figure class="klik" role="button" tabindex="0" onclick="lihatMedia(${i})">${media(k)}<figcaption>${n}</figcaption></figure>`).join('')}</div><div id="zm"></div>`) +
+    kartu(`<h2>B. Perancang Pola Ragam Hias</h2><div class="baris">
+      <label class="f">Motif 1 <select id="r1" onchange="rancang()">${pilihanMotif('bunga')}</select></label><label class="f">Motif 2 <select id="r2" onchange="rancang()">${pilihanMotif('daun')}</select></label>
+      <label class="f">Jenis pola <select id="rj" onchange="rancang()"><option value="pengulangan">Pengulangan</option><option value="beraturan">Beraturan (selang-seling)</option><option value="bata">Pengulangan susun bata</option><option value="menyudut">Menyudut</option><option value="acak">Tidak beraturan</option><option value="manual">Susun sendiri (ketuk bidang)</option></select></label></div>
+      <div class="baris"><label class="f">Warna 1 <input type="color" id="rw" value="#a8432a" oninput="rancang()"></label><label class="f">Warna 2 <input type="color" id="rx" value="#1f3f73" oninput="rancang()"></label><label class="f">Latar <input type="color" id="rl" value="#fdf3d8" oninput="rancang()"></label>
+      <label class="f">Ukuran <input type="range" id="ru" min="24" max="100" value="56" oninput="rancang()"></label><label class="f">Jarak ulang <input type="range" id="rr" min="44" max="140" value="72" oninput="rancang()"></label></div>
+      <div class="sedang" id="rh" style="max-width:640px"></div><div class="baris">${tb('Batalkan motif terakhir', 'manual.pop();rancang()', 'garis')}${tb('Kosongkan susunan sendiri', 'manual=[];rancang()', 'garis')}${tb('Kirim ke Studio Menggambar', 'kirimKeKanvas()', 'utama')}</div><div id="ur" role="status"></div>`) +
+    kartu(`<h2 id="studio">C. Studio Menggambar Ragam Hias</h2><div class="baris">${[['kuas','Kuas'],['hapus','Penghapus'],['motif','Stempel motif']].map(([k,v]) => tb(v, `alat('${k}')`, 'pilih', `data-alat="${k}"`)).join('')}
+      <label class="f">Warna <input type="color" id="cw" value="#a8432a"></label><label class="f">Ukuran kuas <input type="range" id="cu" min="2" max="50" value="8"></label></div>
+      <div class="baris"><label class="f">Motif <select id="cm" onchange="alat('motif')">${pilihanMotif('bunga')}${D.motif ? '<option value="motifku">Motifku</option>' : ''}</select></label><label class="f">Ukuran motif <input type="range" id="cs" min="30" max="300" value="150"></label></div>
+      <canvas id="kanvas" width="900" height="640" aria-label="bidang gambar"></canvas>
+      <div class="baris">${tb('Undo', 'batal()', 'garis', 'id="undo"')}${tb('Hapus semua', 'tanyaHapus()', 'garis')}${tb('Simpan PNG', 'simpanPNG()', 'utama')}</div><div id="uc" role="status"></div>`) +
+    kartu(`<h2>D. Proyek Karyaku</h2><p class="catatan"><b>"Membuat Kreasi Pola Ragam Hias Terinspirasi Alam dan Budaya Nusantara."</b></p>
+      <h3>Contoh hasil karya (referensi, jangan hanya meniru)</h3><div class="grid">${contoh.map(([j,o,n]) => `<figure>${pola(j,300,200,o,n)}<figcaption>${n}</figcaption></figure>`).join('')}</div>
+      <h3>Langkah kerja</h3>${langkahProyek.map((v,i) => `<label class="cek"><input type="checkbox" ${D.cek['p'+i] ? 'checked' : ''} onchange="D.cek['p${i}']=this.checked;simpan()"><span><b>Langkah ${i+1}.</b> ${v}</span></label>`).join('')}
+      <p><label for="nk"><b>Nama karya</b></label><input type="text" id="nk" value="${esc(D.j.nk)}" oninput="D.j.nk=this.value;simpan()"></p>
+      <p><label for="ck"><b>Inspirasiku, jenis pola, dan alasan memilih warna</b></label><textarea id="ck" oninput="D.j.ck=this.value;simpan()">${esc(D.j.ck)}</textarea></p>
+      <p><label for="ap"><b>Apresiasi: lihat karyamu atau karya teman. Apa yang kamu sukai, dan apa saranmu?</b></label><textarea id="ap" oninput="D.j.ap=this.value;simpan()">${esc(D.j.ap)}</textarea></p>
+      ${tb('Selesaikan proyek', 'kumpulProyek()', 'utama')}<div id="uj" role="status"></div>`);
+}
+function isiRancang() {
+  const j = $('#rj').value, o = {A:$('#r1').value, B:$('#r2').value, c1:$('#rw').value, c2:$('#rx').value, latar:$('#rl').value, ukuran:+$('#ru').value, jarak:+$('#rr').value};
+  if (j != 'manual') return isiPola(j, 600, 400, o);
+  return `<rect width="600" height="400" fill="${o.latar}"/>` + manual.map(p => m(p.k, p.x, p.y, p.u, 0, p.a, p.b)).join('');
+}
+function rancang() {
+  $('#rh').innerHTML = svg('600 400', isiRancang(), 'rancangan polamu');
+  const s = $('#rh svg');
+  s.style.border = '3px solid #7a4a24';
+  if ($('#rj').value == 'manual') {
+    s.style.cursor = 'crosshair';
+    s.onclick = e => { const r = s.getBoundingClientRect(); manual.push({k:$('#r1').value, x:Math.round((e.clientX-r.left)/r.width*600), y:Math.round((e.clientY-r.top)/r.height*400), u:+$('#ru').value*1.3, a:$('#rw').value, b:$('#rx').value}); tandai('2-rancang'); rancang(); };
+  }
+}
+/* ----- kanvas ----- */
+let ctx, riwayat = [], alatAktif = 'kuas', gores = null;
+const gambarSVG = (isi, vb, w, h) => new Promise((ok, gagal) => {
+  const img = new Image(); img.onload = () => ok(img); img.onerror = gagal;
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="${w}" height="${h}">${isi}</svg>`);
+});
+const kunciGambar = () => 'sr10-gambar-' + nama;
+function simpanKanvas() { const c = $('#kanvas'); if (c && !taruh(kunciGambar(), c.toDataURL('image/png'))) $('#uc').innerHTML = '<p class="umpan no">Penyimpanan perangkat penuh. Unduh karyamu dengan tombol Simpan PNG.</p>'; }
+const putih = () => { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 900, 640); };
+function catatRiwayat() { riwayat.push(ctx.getImageData(0, 0, 900, 640)); if (riwayat.length > 15) riwayat.shift(); $('#undo').disabled = false; }
+function alat(a) { alatAktif = a; semua('[data-alat]').forEach(b => b.classList.toggle('aktif', b.dataset.alat == a)); }
+function siapkanKanvas() {
+  const c = $('#kanvas');
+  ctx = c.getContext('2d', {willReadFrequently:true});
+  riwayat = []; gores = null; putih(); $('#undo').disabled = true; alat('kuas');
+  const lama = ambil(kunciGambar());
+  if (lama) { const img = new Image(); img.onload = () => { if (c.isConnected && !riwayat.length) ctx.drawImage(img, 0, 0); }; img.src = lama; }
+  const posisi = e => { const r = c.getBoundingClientRect(); return [(e.clientX - r.left - c.clientLeft) / c.clientWidth * 900, (e.clientY - r.top - c.clientTop) / c.clientHeight * 640]; };
+  const garis = (a, b) => {
+    ctx.strokeStyle = alatAktif == 'hapus' ? '#fff' : $('#cw').value;
+    ctx.lineWidth = +$('#cu').value * (alatAktif == 'hapus' ? 2.5 : 1);
+    ctx.lineCap = ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke();
+  };
+  c.onpointerdown = async e => {
+    e.preventDefault();
+    const p = posisi(e);
+    catatRiwayat();
+    if (alatAktif == 'motif') return cap(p);
+    try { c.setPointerCapture(e.pointerId); } catch (x) {}
+    gores = {id:e.pointerId, p}; garis(p, [p[0] + .1, p[1]]);
+  };
+  c.onpointermove = e => { if (!gores || e.pointerId != gores.id) return; const p = posisi(e); garis(gores.p, p); gores.p = p; };
+  c.onpointerup = c.onpointercancel = () => { if (gores) { gores = null; simpanKanvas(); tandai('2-kanvas'); } };
+}
+async function cap([x, y]) {
+  const k = $('#cm').value, u = +$('#cs').value, w = $('#cw').value;
+  const isi = k == 'motifku' ? isiMotifku(D.motif) : `<g transform="scale(2)">${MOTIF[k](w, w.toLowerCase() == '#1f3f73' ? '#a8432a' : '#1f3f73')}</g>`;
+  const img = await gambarSVG(isi, '-104 -104 208 208', u, u);
+  ctx.drawImage(img, x - u/2, y - u/2, u, u); simpanKanvas(); tandai('2-kanvas');
+}
+function batal() { if (!riwayat.length) return; ctx.putImageData(riwayat.pop(), 0, 0); $('#undo').disabled = !riwayat.length; simpanKanvas(); }
+function tanyaHapus() {
+  const d = document.createElement('div');
+  d.className = 'modal'; d.id = 'modal';
+  d.innerHTML = `<div class="kartu" role="dialog" aria-modal="true"><h3>Hapus seluruh gambar?</h3><p>Gambar di bidang akan dikosongkan.</p><div class="baris">${tb('Batal', "document.getElementById('modal').remove()", 'garis')}${tb('Ya, hapus', 'hapusSemua()', 'utama')}</div></div>`;
+  document.body.appendChild(d);
+}
+function hapusSemua() { $('#modal').remove(); catatRiwayat(); putih(); simpanKanvas(); }
+async function kirimKeKanvas() {
+  const img = await gambarSVG(isiRancang(), '0 0 600 400', 900, 600);
+  catatRiwayat(); putih(); ctx.drawImage(img, 0, 20, 900, 600); simpanKanvas(); tandai('2-rancang'); tandai('2-kanvas');
+  $('#ur').innerHTML = '<p class="umpan ok">Rancanganmu sudah ada di Studio Menggambar (tombol Undo untuk membatalkan).</p>';
+  $('#studio').scrollIntoView({behavior:'smooth'});
+}
+function simpanPNG() {
+  const file = 'Karya-Ragam-Hias-' + (nama.replace(/[^\p{L}\p{N}]+/gu, '-') || 'siswa') + '.png';
+  $('#kanvas').toBlob(blob => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = file;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    $('#uc').innerHTML = '<p class="umpan ok">Karya disimpan sebagai gambar PNG. Cek folder unduhan.</p>';
+  }, 'image/png');
+}
+function kosongKanvas() { const d = ctx.getImageData(0, 0, 900, 640).data; for (let i = 0; i < d.length; i += 16) if (d[i] < 250 || d[i+1] < 250 || d[i+2] < 250) return false; return true; }
+function kumpulProyek() {
+  const kurang = [];
+  if (kosongKanvas()) kurang.push('gambar di Studio Menggambar');
+  if ([0,1,2,3,4,5,6].some(i => !D.cek['p'+i])) kurang.push('centang ketujuh langkah kerja');
+  if (!$('#nk').value.trim()) kurang.push('nama karya');
+  if ($('#ck').value.trim().length < 10) kurang.push('cerita inspirasi');
+  if ($('#ap').value.trim().length < 10) kurang.push('apresiasi');
+  if (!kurang.length) tandai('2-proyek');
+  $('#uj').innerHTML = kurang.length ? `<p class="umpan no">Lengkapi dulu: ${kurang.join(', ')}.</p>` : `<p class="umpan ok">Hebat, ${esc(nama)}! Proyek "${esc($('#nk').value.trim())}" selesai.</p>`;
+}
+
+/* ==================================================================
+   BAGIAN 7 · KUIS & PENILAIAN
+   ================================================================== */
+let Q = null;
+const kocok = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i+1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const hitungNilai = benar => benar / 10 * 100;
+function mulaiKuis(t) {
+  Q = {t, i:0, pilih:[], opsi:SOAL[t].map(s => kocok(s.slice(1, 5)))};
+  soal();
+}
+function soal() {
+  const s = SOAL[Q.t][Q.i];
+  kerangka(kartu(`<span class="chip">${namaKuis(Q.t)}</span><h2>Soal ${Q.i+1} dari 10</h2>${bar(Q.i * 10)}${s[6] ? `<div class="kecil">${s[6]()}</div>` : ''}<h3>${s[0]}</h3>
+    <div class="kolom">${Q.opsi[Q.i].map((o,j) => tb('<b>' + 'ABCD'[j] + '.</b> ' + o, `jawab(${j})`, 'pilih')).join('')}</div><div id="u" role="status"></div>
+    <div class="baris">${tb(Q.i < 9 ? 'Lanjut →' : 'Lihat hasil', 'lanjut()', 'utama', 'id="lanjut" disabled')}</div>`), Q.t == 3 ? 'kuis/3' : 't/' + Q.t);
+}
+function jawab(j) {
+  if (Q.pilih[Q.i] !== undefined) return;
+  const s = SOAL[Q.t][Q.i], opsi = Q.opsi[Q.i], ok = opsi[j] == s[1];
+  Q.pilih[Q.i] = opsi[j];
+  semua('.kolom button.pilih').forEach((b,k) => { b.disabled = true; if (opsi[k] == s[1]) b.classList.add('benar'); else if (k == j) b.classList.add('salah'); });
+  $('#u').innerHTML = `<p class="umpan ${ok ? 'ok' : 'no'}"><b>${ok ? 'Benar!' : 'Belum tepat.'}</b> ${s[5]}</p>`;
+  $('#lanjut').disabled = false;
+}
+function lanjut() {
+  if (Q.pilih[Q.i] === undefined) return;
+  if (++Q.i < 10) return soal();
+  const benar = Q.pilih.filter((p,i) => p == SOAL[Q.t][i][1]).length;
+  D.hasil[Q.t] = {benar, nilai:hitungNilai(benar), pilih:Q.pilih};
+  simpan();
+  if (Q.t < 3) tandai(Q.t + '-kuis');
+  pergi('hasil/' + Q.t);
+}
+function hasil(t) {
+  const h = D.hasil[t];
+  if (!h) return pergi('kuis/' + t);
+  const pesan = h.nilai >= 90 ? 'Luar biasa! Kamu sangat memahami materinya.' : h.nilai >= 70 ? 'Bagus sekali! Sedikit lagi sempurna.' : h.nilai >= 50 ? 'Sudah cukup baik. Baca lagi bagian yang belum tepat, ya.' : 'Tetap semangat! Pelajari materinya, lalu coba lagi.';
+  kerangka(kartu(`<h2>Hasil ${namaKuis(t)}</h2><p>Nama: <b>${esc(nama)}</b><br>Topik: <b>${t < 3 ? JUDUL[t] : 'Seluruh materi BAB 10'}</b><br>Jumlah benar: <b>${h.benar}</b> · Jumlah salah: <b>${10 - h.benar}</b></p>
+    <div class="nilai">${h.nilai}</div><p style="text-align:center"><b>${pesan}</b></p><div class="baris">${tb('Ulangi Kuis', `pergi('kuis/${t}')`, 'utama')}${tb('Kembali ke Materi', `pergi('t/${t < 3 ? t : 0}/1')`, 'garis')}${tb('Halaman Utama', "pergi('home')", 'garis')}${t == 3 ? tb('Sekarang Aku Bisa!', "pergi('rangkuman')") : ''}</div>`) +
+    kartu(`<h2>Pembahasan</h2>${SOAL[t].map((s,i) => `<div class="mt" style="margin-bottom:10px"><b>${i+1}. ${s[0]}</b>${s[6] ? `<div style="max-width:220px">${s[6]()}</div>` : ''}<p style="margin:4px 0">${h.pilih[i] == s[1] ? '✅' : '❌'} Jawabanmu: ${h.pilih[i]}<br>Jawaban benar: <b>${s[1]}</b><br><i>${s[5]}</i></p></div>`).join('')}`), t == 3 ? 'kuis/3' : 't/' + t);
+}
+
+/* ---------- Mulai aplikasi ---------- */
+document.addEventListener('keydown', e => {
+  if ((e.key == 'Enter' || e.key == ' ') && e.target.getAttribute('role') == 'button' && e.target.tagName != 'BUTTON') { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', {bubbles:true})); }
+});
+if (nama) muat();
+tampil();
+</script>
+</body>
+</html>
