@@ -15,7 +15,7 @@ h1{font-size:clamp(1.5rem,3.6vw,2.1rem);color:var(--biru)}
 h2{font-size:1.45rem}h3{font-size:1.15rem;color:var(--cokelat)}
 p{margin:.4em 0 .9em}
 svg{max-width:100%;display:block}
-.g{width:100%;height:auto;border-radius:12px}
+.g{width:100%;height:auto;border-radius:12px;box-shadow:0 4px 14px rgba(70,40,10,.18)}
 .wadah{max-width:1040px;margin:0 auto;padding:18px}
 .kartu{background:var(--putih);border-radius:22px;box-shadow:var(--bayang);padding:22px;margin-bottom:18px}
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
@@ -111,33 +111,66 @@ const elips = (x, y, rx, ry, w, rot = 0, x2 = '') => `<ellipse cx="${x}" cy="${y
 const acak = benih => () => (benih = (benih * 16807) % 2147483647) / 2147483647;
 const KREM = '#fdf3d8';
 
-/* ---------- Kumpulan motif (kotak -50..50) ---------- */
+
+/* ---------- Alat lukis: warna bergradasi, serat kertas, bayangan ---------- */
+const campur = (hex, f) => { const n = parseInt(hex.slice(1), 16), t = f < 0 ? 0 : 255, p = Math.abs(f);
+  return '#' + [n >> 16, (n >> 8) & 255, n & 255].map(c => Math.round(c + (t - c) * p).toString(16).padStart(2, '0')).join(''); };
+/* gradasi cat: terang di tengah, pekat di tepi */
+const cat = (w) => { const id = idBaru(); return [`<radialGradient id="${id}" cx=".42" cy=".36" r=".72"><stop offset="0" stop-color="${campur(w,.32)}"/><stop offset=".55" stop-color="${w}"/><stop offset="1" stop-color="${campur(w,-.38)}"/></radialGradient>`, `url(#${id})`]; };
+const EMAS = '#e6b23a', SOGA = '#3b2112';
+const titikLingkar = (n, r, rr, w, cx = 0, cy = 0) => ulang(n, i => bulat(+(cx + r * Math.cos(i / n * 6.283)).toFixed(1), +(cy + r * Math.sin(i / n * 6.283)).toFixed(1), rr, w));
+const lembut = (x, y, rx, ry, op = .3) => { const id = idBaru(); return `<radialGradient id="${id}"><stop offset=".45" stop-color="#2a1204" stop-opacity="${op}"/><stop offset="1" stop-color="#2a1204" stop-opacity="0"/></radialGradient><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#${id})"/>`; };
+/* tekstur serat dibuat sekali lalu dipakai berulang (ringan untuk HP) */
+const SERAT = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), r = acak(97);
+  for (let i = 0; i < 1500; i++) { x.fillStyle = r() < .5 ? `rgba(120,80,30,${.05 + r() * .1})` : `rgba(255,255,255,${.2 + r() * .35})`; x.fillRect(r() * 128, r() * 128, 1 + r() * (i % 9 ? 1.5 : 9), 1 + r()); }
+  return c.toDataURL(); })();
+function serat(w, h, op = 1) { const id = idBaru(); return `<pattern id="${id}" width="128" height="128" patternUnits="userSpaceOnUse"><image href="${SERAT}" width="128" height="128"/></pattern><rect width="${w}" height="${h}" fill="url(#${id})" opacity="${op}"/>`; }
+function cahaya(w, h) { const id = idBaru(); return `<radialGradient id="${id}" cx=".35" cy=".25" r=".95"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#5a2f0a" stop-opacity=".2"/></radialGradient><rect width="${w}" height="${h}" fill="url(#${id})"/>`; }
+/* urat kayu */
+function kayu(x, y, w, h, benih = 3) { const id = idBaru(), r = acak(benih);
+  return `<linearGradient id="${id}" x2="0" y2="1"><stop offset="0" stop-color="#a86d3c"/><stop offset="1" stop-color="#6d3d1c"/></linearGradient><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id})"/>` +
+    ulang(Math.round(h / 4), i => { const yy = y + i * 4 + r() * 3; return garisS(`M${x} ${yy}C${x + w * .3} ${yy - 5 + r() * 10} ${x + w * .65} ${yy - 5 + r() * 10} ${x + w} ${yy + r() * 4}`, r() < .6 ? '#4a2610' : '#d09a63', .5 + r() * 1.3, `opacity="${(.2 + r() * .35).toFixed(2)}"`); }); }
+
+/* ---------- Kumpulan motif (kotak -50..50): berlapis, berisen, berkontur ---------- */
+const sulur = (w, t = 2.4) => garisS('M0 0C2-12 18-15 19-4C20 5 8 6 8-1C8-5 12-6 13-3', w, t);
 const MOTIF = {
-  daun: (a, b) => `<path d="M0-46C30-30 36 8 0 40C-36 8-30-30 0-46Z" fill="${a}" stroke="${b}" stroke-width="3"/>` +
-    garisS('M0-36V48M0-18L-15-28M0-18L15-28M0 0L-19-12M0 0L19-12M0 18L-15 7M0 18L15 7', KREM, 2.6) + bulat(0, 46, 4, b),
-  bunga: (a, b) => ulang(8, i => `<path d="M0-8C-17-20-13-42 0-48C13-42 17-20 0-8Z" fill="${i%2?b:a}" stroke="${KREM}" stroke-width="2" transform="rotate(${i*45})"/>`) +
-    bulat(0,0,15,KREM) + bulat(0,0,10,b) + ulang(8, i => bulat(0,-12,2.2,a,`transform="rotate(${i*45+22})"`)),
-  kupu: (a, b) => [1,-1].map(s => `<g transform="scale(${s} 1)"><path d="M3-6C12-44 50-46 47-20C45 0 22 2 3 2Z" fill="${a}" stroke="${b}" stroke-width="3"/>
-    <path d="M3 4C24 4 46 10 39 30C30 48 8 36 3 10Z" fill="${b}" stroke="${a}" stroke-width="3"/>${bulat(29,-20,9,KREM)}${bulat(29,-20,4,b)}${bulat(23,22,6,KREM)}
-    ${garisS('M3-18Q6-38 18-44', b, 2.5)}${bulat(19,-45,3.5,b)}</g>`).join('') + elips(0,4,4.5,28,'#4a2c1a') + bulat(0,-24,6,'#4a2c1a'),
-  ikan: (a, b) => `<path d="M20 0L47-25Q38 0 47 25Z" fill="${b}"/><path d="M-46 0Q-18-34 24-4Q28 0 24 4Q-18 34-46 0Z" fill="${a}" stroke="${b}" stroke-width="3"/>
-    <path d="M-16-18Q0-40 14-13ZM-12 18Q0 36 10 14Z" fill="${b}"/>` + garisS('M-22-16Q-12 0-22 16M-9-13Q0-7-9 0Q0 7-9 13M4-9Q12-4 4 0Q12 4 4 9', KREM, 2.4) +
-    bulat(-31,-5,5,KREM) + bulat(-31,-5,2.5,'#2a1a10') + garisS('M-44 4Q-38 7-33 4','#2a1a10',2),
-  burung: (a, b) => `<path d="M14 4C30-6 36-30 50-30C40-18 46-10 50-6C38-8 36 0 50 14C34 4 28 18 14 14Z" fill="${b}"/>
-    <path d="M-30-14C-10-22 0-2 18 2C22 26-20 32-30 10Q-34 0-30-14Z" fill="${a}"/>${bulat(-27,-18,13,a)}
-    <path d="M-38-22L-50-16L-38-12Z" fill="#d9a21b"/><path d="M-18 4C-6-8 12-4 24 8C8 22-10 20-18 4Z" fill="${b}" stroke="${KREM}" stroke-width="2"/>` +
-    bulat(-29,-21,3.4,KREM) + bulat(-29,-21,1.6,'#222') + garisS('M-28-31Q-24-44-14-42M-12 26L-14 42M0 26L2 42','#7a4a24',2.5),
-  awan: (a, b) => [a, '#3f6aa3', b, '#a9c6e4', KREM].map((w,i) =>
-    `<path transform="scale(${1-i*.17} ${1-i*.17})" d="M-46 18C-54 0-38-10-24-6C-28-30 6-40 14-18C28-34 52-18 40-2C56 4 50 26 30 20C20 32 4 30-4 22C-14 34-32 30-32 22C-38 28-44 26-46 18Z" fill="${w}" stroke="${KREM}" stroke-width="1.6"/>`).join(''),
-  matahari: (a, b) => ulang(12, i => `<path d="M-8-26L0-48L8-26Z" fill="${i%2?b:a}" transform="rotate(${i*30})"/>`) +
-    bulat(0,0,27,a) + bulat(0,0,19,KREM) + bulat(0,0,12,b) + ulang(8, i => bulat(0,-23,2.3,KREM,`transform="rotate(${i*45})"`)),
-  ombak: (a, b) => [0,1,2].map(i => garisS(`M-48 ${-18+i*24}C-30 ${-44+i*24} 4 ${-30+i*24} -8 ${-12+i*24}C-16 ${-4+i*24} -24 ${-18+i*24} -14 ${-22+i*24}M-8 ${-12+i*24}C10 ${2+i*24} 30 ${-4+i*24} 48 ${-20+i*24}`, i%2?b:a, 8)).join(''),
-  kawung: (a, b) => ulang(4, i => `<g transform="rotate(${i*90+45})">${elips(0,-26,15,23,a,0,`stroke="${b}" stroke-width="4"`)}${garisS('M-5-34V-18M5-34V-18',KREM,2.4)}</g>`) +
-    '<path d="M0-10L10 0L0 10L-10 0Z" fill="' + b + '"/>',
-  bintang: (a, b) => `<path d="M-30-30H30V30H-30Z" fill="${a}"/><path d="M0-46L46 0L0 46L-46 0Z" fill="${a}"/>${bulat(0,0,24,KREM)}<path d="M0-22L6-6L22 0L6 6L0 22L-6 6L-22 0L-6-6Z" fill="${b}"/>`,
-  ketupat: (a, b) => [[48,a],[36,KREM],[26,b],[14,'#d9a21b'],[6,KREM]].map(([r,w]) => `<path d="M0-${r}L${r} 0L0 ${r}L-${r} 0Z" fill="${w}"/>`).join(''),
-  segitiga: (a, b) => `<path d="M0-44L46 40H-46Z" fill="${a}"/><path d="M0-22L28 30H-28Z" fill="${KREM}"/><path d="M0-4L14 22H-14Z" fill="${b}"/>` + ulang(7, i => bulat(-36+i*12,46,3,b)),
-  lingkaran: (a, b) => [[46,a],[36,KREM],[29,b],[17,KREM],[9,a]].map(([r,w]) => bulat(0,0,r,w)).join('') + ulang(12, i => bulat(0,-41,2.6,KREM,`transform="rotate(${i*30})"`))
+  daun: (a, b) => { const [d, f] = cat(a); return d + `<path d="M0-48C14-38 36-22 33 4C31 26 14 34 0 44C-14 34-31 26-33 4C-36-22-14-38 0-48Z" fill="${f}" stroke="${b}" stroke-width="3.2"/>
+    <path d="M0-39C12-30 27-16 25 3C23 20 10 27 0 35C-10 27-23 20-25 3C-27-16-12-30 0-39Z" fill="none" stroke="${EMAS}" stroke-width="1.5" stroke-dasharray="1 4.5" stroke-linecap="round"/>
+    <path d="M-1.2-34L1.2-34L2.6 44L-2.6 44Z" fill="${KREM}"/>` + [1,-1].map(s => `<g transform="scale(${s} 1)">${[[-18,19],[-3,22],[12,19]].map(([y,p]) => garisS(`M1 ${y+8}Q${p*.45} ${y+3} ${p} ${y-9}`, KREM, 1.7) + bulat(p, y-9, 1.7, KREM) + garisS(`M${p*.5} ${y+2}q5 1 8 -3`, KREM, .9, 'opacity=".75"')).join('')}</g>`).join('') +
+    garisS('M0 43Q2 50 8 49', b, 3); },
+  bunga: (a, b) => { const [d, f] = cat(a), [e, g] = cat(b); return d + e +
+    ulang(8, i => `<path d="M0-20C-9-30-9-40 0-49C9-40 9-30 0-20Z" fill="${g}" stroke="${KREM}" stroke-width="1.2" transform="rotate(${i*45+22.5})"/>`) +
+    ulang(8, i => `<g transform="rotate(${i*45})"><path d="M0-7C-18-16-20-38-8-45Q-3-48 0-42Q3-48 8-45C20-38 18-16 0-7Z" fill="${f}" stroke="${SOGA}" stroke-width="1.6"/><path d="M0-13C-9-20-11-32-5-37Q0-40 0-34Q0-40 5-37C11-32 9-20 0-13Z" fill="none" stroke="${KREM}" stroke-width="1.5"/>${bulat(0,-28,2,KREM)}${bulat(0,-22,1.3,KREM)}</g>`) +
+    bulat(0,0,16,EMAS,`stroke="${SOGA}" stroke-width="1.8"`) + titikLingkar(12,12.5,1.7,SOGA) + bulat(0,0,8.5,g,`stroke="${KREM}" stroke-width="1.6"`) + titikLingkar(5,3.6,1.4,KREM); },
+  kupu: (a, b) => { const [d, f] = cat(a), [e, g] = cat(b); return d + e + [1,-1].map(s => `<g transform="scale(${s} 1)">
+    <path d="M3-6C8-30 24-45 40-44Q52-42 48-30Q50-18 40-12Q38 0 22 2Q10 4 3 2Z" fill="${f}" stroke="${SOGA}" stroke-width="2.4"/>
+    <path d="M3 4C18 0 42 6 42 22Q44 34 33 34Q34 46 23 45Q12 46 8 32Q4 20 3 4Z" fill="${g}" stroke="${SOGA}" stroke-width="2.4"/>
+    <path d="M9-5C16-28 28-38 40-37C44-30 42-20 34-14C30-4 20-2 9-5ZM9 8C22 6 35 12 36 22C36 30 28 30 28 36C22 40 14 34 11 24Z" fill="none" stroke="${KREM}" stroke-width="1.4"/>
+    ${garisS('M4-3Q18-16 30-28M5-1Q20-6 33-12M5 7Q18 16 25 30', KREM, 1)}${bulat(31,-27,7.5,KREM)}${bulat(31,-27,5,g)}${bulat(31,-27,2,EMAS)}${bulat(25,24,5.5,EMAS)}${bulat(25,24,2.5,SOGA)}
+    ${[[44,-34],[45,-24],[37,-16],[38,24],[30,38],[19,40]].map(([x,y]) => bulat(x,y,1.7,KREM)).join('')}
+    ${garisS('M2-22C6-40 16-52 24-47C28-43 22-38 19-42', SOGA, 2)}</g>`).join('') + `<path d="M0-16C6-8 6 18 0 34C-6 18-6-8 0-16Z" fill="${SOGA}"/>` + bulat(0,-20,5.5,SOGA) + garisS('M-3-4h6M-4 4h8M-4 12h8M-3 20h6', EMAS, 1.4); },
+  ikan: (a, b) => { const [d, f] = cat(a), [e, g] = cat(b); return d + e +
+    `<path d="M18 0C28-8 30-28 50-32C42-18 46-8 36 0C46 8 42 18 50 32C30 28 28 8 18 0Z" fill="${g}" stroke="${SOGA}" stroke-width="2"/>` + garisS('M24-2Q34-12 44-27M25 0Q34-3 41-8M24 2Q34 12 44 27M25 1Q34 4 41 9', KREM, 1.1) +
+    `<path d="M-24-17C-16-36 8-38 22-30C12-26 12-16 8-12ZM-14 18C-10 34 6 38 16 32C8 26 8 18 6 12Z" fill="${g}" stroke="${SOGA}" stroke-width="2"/>` + garisS('M-16-23L4-33M-8-18L14-30M-6 23L10 33', KREM, 1) +
+    `<path d="M-48 1C-34-26 0-30 26-3Q29 0 26 3C0 30-34 26-48 1Z" fill="${f}" stroke="${SOGA}" stroke-width="2.4"/>` + garisS('M-24-17Q-13 0-24 17', KREM, 3) +
+    [[-15,[-11,0,11]],[-6,[-13,-4,5,14]],[3,[-10,0,10]],[12,[-5,5]]].map(([x,ys]) => ys.map(y => garisS(`M${x} ${y-5}Q${x+9} ${y} ${x} ${y+5}`, KREM, 1.5) + bulat(x+1,y,1.1,EMAS)).join('')).join('') +
+    bulat(-34,-4,6.5,KREM,`stroke="${SOGA}" stroke-width="1.5"`) + bulat(-34,-4,3.4,SOGA) + bulat(-35,-5.5,1.2,'#fff') + garisS('M-46 5q7 4 13-1', SOGA, 1.6); },
+  burung: (a, b) => { const [d, f] = cat(a), [e, g] = cat(b); return d + e +
+    [[-26,44],[0,50],[26,46]].map(([r,p]) => `<g transform="translate(8 8) rotate(${r+8})"><path d="M0 0C14-9 ${p-16}-10 ${p-4}-2Q${p+4} 6 ${p-8} 7C${p-18} 4 14 7 0 0Z" fill="${g}" stroke="${SOGA}" stroke-width="1.5"/>${garisS(`M4 0L${p-14} 0`,KREM,1)}${bulat(p-8,1,4,EMAS)}${bulat(p-8,1,1.8,SOGA)}</g>`).join('') +
+    `<path d="M-34-18C-32-34-14-34-12-18C-10-6 2-8 16 4C24 20 6 34-10 30C-28 26-32 8-30-2Q-34-8-34-18Z" fill="${f}" stroke="${SOGA}" stroke-width="2.2"/>
+    <path d="M-18 4C-4-8 16-8 30-20C28-2 18 16 2 20C-8 21-16 14-18 4Z" fill="${g}" stroke="${KREM}" stroke-width="1.5"/>` + garisS('M-10 6Q6 4 22-10M-8 12Q6 12 18 0', KREM, 1.1) +
+    `<path d="M-33-22L-49-17L-33-13Z" fill="${EMAS}" stroke="${SOGA}" stroke-width="1.2"/>` + bulat(-23,-21,4,KREM) + bulat(-23,-21,2,SOGA) + garisS('M-22-31Q-24-48-10-46M-19-30Q-14-42-3-37', SOGA, 1.6) + bulat(-10,-46,2.6,EMAS) + bulat(-3,-37,2.2,EMAS) + garisS('M-12 29l-3 15m-5 0h10M0 30l1 14m-5 0h10', SOGA, 2); },
+  awan: (a, b) => [campur(b,-.3), b, campur(b,.22), campur(b,.45), campur(b,.68), KREM].map((w,i) =>
+    `<path transform="translate(${i*.6} ${i*1.3}) scale(${1-i*.145})" d="M-48 14C-50 4-42-3-32-1C-40-18-20-30-8-20C-6-38 22-42 26-22C38-32 54-16 42-4C54 2 50 20 36 18C36 30 18 34 10 25C2 36-18 34-20 24C-30 34-48 28-48 14Z" fill="${w}" stroke="${KREM}" stroke-width="1.5"/>`).join('') + `<g transform="translate(-9 6) scale(.62)">${sulur(a, 4)}</g>`,
+  matahari: (a, b) => { const [d, f] = cat(a), [e, g] = cat(b); return d + e +
+    ulang(10, i => `<path transform="rotate(${i*36})" d="M-9-24C-12-36 6-36 1-49C15-41 15-32 9-24Z" fill="${i%2?g:f}" stroke="${SOGA}" stroke-width="1.2"/>`) + titikLingkar(20,32,1.6,EMAS) +
+    bulat(0,0,27,f,`stroke="${SOGA}" stroke-width="2"`) + bulat(0,0,21,KREM) + ulang(12, i => `<path transform="rotate(${i*30})" d="M0-20Q4-15 0-10Q-4-15 0-20Z" fill="${g}"/>`) + bulat(0,0,10,g,`stroke="${EMAS}" stroke-width="2"`) + titikLingkar(6,5,1.3,KREM); },
+  ombak: (a, b) => [0,1,2].map(i => { const w = i == 1 ? b : a; return `<g transform="translate(0 ${-24+i*24})"><path d="M-49 8C-36-4-30-19-14-18C2-17 6 0-6 5C-15 8-21-2-14-6C-10-8-7-4-10-2C-8-12-24-13-23-1C-22 10-4 14 10 7C24 0 34-8 49-5C36 0 30 14 8 17C-12 20-30 8-49 8Z" fill="${w}" stroke="${KREM}" stroke-width="1.3"/>${garisS('M4 11Q22 8 34-1', KREM, 1)}${bulat(20,-7,2.2,w)}${bulat(29,-11,1.5,w)}</g>`; }).join(''),
+  kawung: (a, b) => { const [d, f] = cat(a); return d + ulang(4, i => `<g transform="rotate(${i*90+45})"><path d="M0-4C-22-14-22-44 0-50C22-44 22-14 0-4Z" fill="${f}" stroke="${b}" stroke-width="3"/><path d="M0-12C-13-20-13-37 0-43C13-37 13-20 0-12Z" fill="${KREM}"/><path d="M0-16C-7-22-7-33 0-39C7-33 7-22 0-16Z" fill="${f}"/>${garisS('M-2.5-33v10M2.5-33v10', KREM, 1.3)}${bulat(0,-46.5,1.3,KREM)}</g><g transform="rotate(${i*90})">${bulat(0,-30,4,b)}${bulat(0,-30,1.5,EMAS)}${bulat(0,-20,2,b)}</g>`) + `<path d="M0-11L11 0L0 11L-11 0Z" fill="${b}" stroke="${EMAS}" stroke-width="1.6"/>` + bulat(0,0,3,KREM); },
+  bintang: (a, b) => { const [d, f] = cat(a), [e, g] = cat(b); const s = 'M0-48L14-34H34V-14L48 0L34 14V34H14L0 48L-14 34H-34V14L-48 0L-34-14V-34H-14Z'; return d + e + `<path d="${s}" fill="${f}" stroke="${SOGA}" stroke-width="2"/><path d="${s}" transform="scale(.76)" fill="none" stroke="${KREM}" stroke-width="2.4" stroke-dasharray="5 3"/>` + bulat(0,0,22,KREM) + ulang(8, i => `<path transform="rotate(${i*45})" d="M0-21Q7-11 0 0Q-7-11 0-21Z" fill="${i%2?f:g}"/>`) + bulat(0,0,6,EMAS,`stroke="${SOGA}"`); },
+  ketupat: (a, b) => { const [d, f] = cat(a), [e, g] = cat(b); const k = r => `M0-${r}L${r} 0L0 ${r}L-${r} 0Z`; return d + e + `<path d="${k(48)}" fill="${f}" stroke="${SOGA}" stroke-width="2"/><path d="${k(38)}" fill="${KREM}"/><path d="${k(30)}" fill="${g}"/>` + ulang(4, i => `<g transform="rotate(${i*90+45})">${bulat(0,-30,3,f)}</g><g transform="rotate(${i*90})">${bulat(0,-43,2,KREM)}<path d="M0-24Q9-14 0-6Q-9-14 0-24Z" fill="${EMAS}"/></g>`) + titikLingkar(4,13,2.4,KREM) + bulat(0,0,5,KREM) + bulat(0,0,2.4,f); },
+  segitiga: (a, b) => { const [d, f] = cat(a), [e, g] = cat(b); return d + e + `<path d="M0-48C10-20 30 14 48 38H-48C-30 14-10-20 0-48Z" fill="${f}" stroke="${SOGA}" stroke-width="2.2"/><path d="M0-31C7-13 18 9 30 27H-30C-18 9-7-13 0-31Z" fill="${KREM}"/><path d="M0-16C10-2 9 10 0 23C-9 10-10-2 0-16Z" fill="${g}"/>` + [1,-1].map(s => `<g transform="translate(${s*5} 24) scale(${s*.72} .72)">${sulur(a, 3)}</g>`).join('') + bulat(0,3,3,EMAS) + `<path d="M-48 40H48V48H-48Z" fill="${g}"/>` + ulang(9, i => bulat(-40+i*10,44,2.2,KREM)); },
+  lingkaran: (a, b) => { const [d, f] = cat(a), [e, g] = cat(b); return d + e + bulat(0,0,47,f,`stroke="${SOGA}" stroke-width="2"`) + titikLingkar(24,41,2,KREM) + bulat(0,0,35,KREM) + ulang(16, i => `<path transform="rotate(${i*22.5})" d="M0-34Q6-24 0-17Q-6-24 0-34Z" fill="${i%2?f:g}"/>`) + bulat(0,0,17,g,`stroke="${EMAS}" stroke-width="2.4"`) + titikLingkar(10,11,1.8,KREM) + bulat(0,0,6,f,`stroke="${KREM}" stroke-width="1.5"`); }
 };
 const NAMA_MOTIF = {daun:'Daun',bunga:'Bunga',kupu:'Kupu-kupu',ikan:'Ikan',burung:'Burung',awan:'Awan',matahari:'Matahari',ombak:'Ombak',kawung:'Kawung',bintang:'Bintang',ketupat:'Belah ketupat',segitiga:'Segitiga',lingkaran:'Lingkaran'};
 const KELOMPOK = {Flora:['daun','bunga'], Fauna:['kupu','ikan','burung'], 'Bentuk alam':['awan','matahari','ombak'], Geometris:['kawung','bintang','ketupat','segitiga','lingkaran']};
@@ -148,31 +181,42 @@ const ikon = (k, a, b, rot = 0) => `<svg viewBox="-52 -52 104 104"><g transform=
 /* ---------- Penyusun pola: beraturan | pengulangan | menyudut | acak | bata ---------- */
 function isiPola(jenis, w, h, o = {}) {
   const {A='bunga', B='daun', c1='#a8432a', c2='#1f3f73', latar=KREM, ukuran=56, jarak=70, benih=7} = o;
-  let s = `<rect width="${w}" height="${h}" fill="${latar}"/>`;
+  let s = `<rect width="${w}" height="${h}" fill="${latar}"/>` + serat(w, h);
+  const cecek = (x, y, r = 2) => bulat(+x.toFixed(1), +y.toFixed(1), r, campur(c1,-.1), 'opacity=".45"');
+  const bingkai = `<rect x="3" y="3" width="${w-6}" height="${h-6}" rx="7" fill="none" stroke="${campur(c1,-.3)}" stroke-width="2.5"/><rect x="7.5" y="7.5" width="${w-15}" height="${h-15}" rx="4" fill="none" stroke="${EMAS}" stroke-width="1.6" stroke-dasharray="1 5" stroke-linecap="round"/>` + cahaya(w, h);
   if (jenis == 'menyudut') {
     const u = Math.min(w,h);
     [[0,0,0],[w,0,90],[w,h,180],[0,h,270]].forEach(([x,y,r]) => {
-      s += `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 0H${u*.48}Q${u*.34} ${u*.34} 0 ${u*.48}Z" fill="${c2}" opacity=".16"/>
-        ${garisS(`M0 ${u*.48}Q${u*.34} ${u*.34} ${u*.48} 0`, c2, 3)}${garisS(`M0 ${u*.4}Q${u*.28} ${u*.28} ${u*.4} 0`, '#d9a21b', 2, 'stroke-dasharray="5 5"')}
-        ${m(A, u*.17, u*.17, u*.27, -45, c1, c2)}${m(B, u*.34, u*.07, u*.13, 90, c1, c2)}${m(B, u*.07, u*.34, u*.13, 180, c1, c2)}</g>`;
+      const sl = (tx, ty, rot, sc) => `<g transform="translate(${tx} ${ty}) rotate(${rot}) scale(${sc})">${sulur(c2, 3)}</g>`;
+      s += `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M0 0H${u*.5}Q${u*.34} ${u*.34} 0 ${u*.5}Z" fill="${c2}" opacity=".13"/>
+        ${garisS(`M0 ${u*.5}Q${u*.34} ${u*.34} ${u*.5} 0`, c2, 3)}${garisS(`M0 ${u*.43}Q${u*.29} ${u*.29} ${u*.43} 0`, EMAS, 3, 'stroke-dasharray="1 7"')}
+        ${sl(u*.27, u*.27, -10, u/300)}<g transform="matrix(0 1 1 0 0 0)">${sl(u*.27, u*.27, -10, u/300)}</g>
+        ${m(A, u*.16, u*.16, u*.27, -45, c1, c2)}${m(B, u*.35, u*.075, u*.13, 90, c1, c2)}${m(B, u*.075, u*.35, u*.13, 180, c1, c2)}
+        ${[.53,.6,.66].map((p,i) => bulat(u*p, u*.035, u*(.011-i*.002), c2) + bulat(u*.035, u*p, u*(.011-i*.002), c2)).join('')}</g>`;
     });
-    return s;
+    return s + bingkai;
   }
   if (jenis == 'acak') {
     const r = acak(benih), letak = [];
-    for (let i = 0; i < 400 && letak.length < Math.round(w*h/(jarak*jarak*1.15)); i++) {
-      const uk = ukuran * (.55 + r()*.8), x = uk/2 + r()*(w-uk), y = uk/2 + r()*(h-uk);
-      if (letak.every(p => Math.hypot(p.x-x, p.y-y) > (p.uk+uk)*.43)) letak.push({x,y,uk});
+    for (let i = 0; i < 400 && letak.length < Math.round(w*h/(jarak*jarak*1.1)); i++) {
+      const uk = ukuran * (.55 + r()*.8), x = uk/2 + 8 + r()*(w-uk-16), y = uk/2 + 8 + r()*(h-uk-16);
+      if (letak.every(p => Math.hypot(p.x-x, p.y-y) > (p.uk+uk)*.45)) letak.push({x,y,uk});
     }
-    return s + letak.map((p,i) => m([A,B,'daun','lingkaran','segitiga'][i%5], p.x, p.y, p.uk, Math.round(r()*360), i%3 ? c1 : c2, i%3 ? c2 : '#d9a21b')).join('');
+    s += ulang(Math.round(w*h/1300), () => cecek(10 + r()*(w-20), 10 + r()*(h-20), 1 + r()*1.8));
+    return s + letak.map((p,i) => m([A,B,'daun','lingkaran','segitiga'][i%5], p.x, p.y, p.uk, Math.round(r()*360), i%3 ? c1 : c2, i%3 ? c2 : '#d9a21b')).join('') + bingkai;
   }
   const kol = Math.max(1, Math.floor(w/jarak)), brs = Math.max(1, Math.floor(h/jarak)), dx = w/kol, dy = h/brs;
+  /* isen-isen di sela motif */
+  for (let j = 1; j < brs; j++) for (let i = 1; i < kol; i++) {
+    const x = dx*i, y = dy*j;
+    s += cecek(x, y, 3) + [[0,-8],[8,0],[0,8],[-8,0]].map(([p,q]) => cecek(x+p, y+q, 1.6)).join('');
+  }
   for (let j = 0; j < brs; j++) for (let i = 0; i < kol + (jenis=='bata' && j%2 ? 1 : 0); i++) {
     const x = dx*(i+.5) - (jenis=='bata' && j%2 ? dx/2 : 0), y = dy*(j+.5);
     const ganti = jenis == 'beraturan' && (i+j) % 2;
-    s += ganti ? m(B, x, y, ukuran*.8, 0, c2, c1) : m(A, x, y, ukuran, 0, c1, c2);
+    s += ganti ? m(B, x, y, ukuran*.85, 0, c2, c1) : m(A, x, y, ukuran, 0, c1, c2);
   }
-  return s;
+  return s + bingkai;
 }
 const pola = (jenis, w = 320, h = 220, o = {}, label = 'contoh pola ragam hias') => svg(`${w} ${h}`, isiPola(jenis,w,h,o), label);
 /* pola di dalam bentuk tertentu (untuk benda) */
@@ -183,87 +227,100 @@ function dalam(d, jenis, o) {
 const gradasi = (id, a, b, x2 = 1, y2 = 1) => `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
 /* kilap/bayangan agar benda tampak bervolume */
 function volume(d) {
-  const id = idBaru();
-  return `<defs><linearGradient id="${id}"><stop offset="0" stop-color="#000" stop-opacity=".4"/><stop offset=".3" stop-color="#fff" stop-opacity=".3"/><stop offset=".65" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient></defs><path d="${d}" fill="url(#${id})" stroke="#4a2c14" stroke-width="2.5"/>`;
+  const id = idBaru(), j = idBaru();
+  return `<defs><linearGradient id="${id}"><stop offset="0" stop-color="#140800" stop-opacity=".55"/><stop offset=".25" stop-color="#fff" stop-opacity=".25"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#140800" stop-opacity=".6"/></linearGradient>${gradasi(j,'rgba(255,255,255,.2)','rgba(30,10,0,.35)',0,1)}</defs><path d="${d}" fill="url(#${id})"/><path d="${d}" fill="url(#${j})" stroke="#3b2414" stroke-width="1.5"/>`;
 }
 
 /* ---------- Media penerapan ragam hias ---------- */
 function media(k) {
   const id = idBaru();
-  let s = `<defs>${gradasi(id,'#efe0bd','#d6bd8c',0,1)}</defs><rect width="360" height="260" fill="url(#${id})"/><rect y="205" width="360" height="55" fill="#9c6b41"/>${garisS('M0 220H360M0 240H360','#7a4a24',2)}${elips(180,228,135,13,'#000',0,'opacity=".18"')}`;
+  let s = `<defs>${gradasi(id,'#f2e4c6','#bfa074',0,1)}</defs><rect width="360" height="200" fill="url(#${id})"/>${serat(360,200,.8)}
+    <path d="M40 0H130L40 200H-20Z" fill="#fff" opacity=".16"/>${kayu(0,196,360,64,11)}<rect y="196" width="360" height="4" fill="#e0ae76"/>`;
   if (k == 'kertas') {
-    s += `<g transform="rotate(-3 180 125)"><rect x="70" y="24" width="210" height="194" fill="#fff" stroke="#b89d72" stroke-width="2"/><svg x="84" y="38" width="182" height="166" viewBox="0 0 182 166">${isiPola('beraturan',182,166,{jarak:56,ukuran:46,latar:'#fff'})}</svg><rect x="84" y="38" width="182" height="166" fill="none" stroke="#33261d"/></g>
-      <g transform="translate(310 120) rotate(18)"><rect x="-7" y="-80" width="14" height="135" fill="#e0a21b"/><path d="M-7 55L0 82L7 55Z" fill="#f1c999"/><path d="M-3 71L0 82L3 71Z" fill="#33261d"/><rect x="-7" y="-95" width="14" height="15" fill="#d8737f"/></g>`;
+    const kertas = 'M70 22H284L280 204Q270 222 254 220L68 216Z';
+    s += lembut(182,222,140,20,.5) + `<g transform="rotate(-3 180 125)"><path d="${kertas}" fill="#fffdf6"/><svg x="84" y="36" width="184" height="168" viewBox="0 0 184 168">${isiPola('beraturan',184,168,{jarak:56,ukuran:46,latar:'#fffdf6'})}</svg>${serat(1,1)}<path d="M254 220Q262 196 281 196Q276 222 254 220Z" fill="#e8dcc0" stroke="#b89d72"/></g>` +
+      [['#a8432a',306,108,16],['#4f8a62',330,124,6]].map(([w,x,y,r]) => `<g transform="translate(${x} ${y}) rotate(${r})">${lembut(6,30,13,80,.3)}<rect x="-7" y="-72" width="14" height="128" rx="2" fill="${w}"/><path d="M-2-72v128" stroke="${campur(w,.4)}" stroke-width="3"/><path d="M-7 56L0 84L7 56Z" fill="#f1c999"/><path d="M-2.6 73L0 84L2.6 73Z" fill="${w}"/></g>`).join('');
   } else if (k == 'buku') {
-    const d = 'M100 22H262V220H100Z';
-    s += `<path d="M262 22L280 36V232L262 220Z" fill="#e9dcc0" stroke="#7a4a24"/><path d="M100 220L118 232H280L262 220Z" fill="#fff" stroke="#7a4a24"/>` + dalam(d,'bata',{A:'daun',c1:'#4f8a62',c2:'#24503a',jarak:52,ukuran:46}) +
-      `<path d="${d}" fill="none" stroke="#4a2c14" stroke-width="3"/><rect x="100" y="22" width="20" height="198" fill="#a8432a"/><rect x="138" y="92" width="108" height="52" rx="8" fill="#fff" stroke="#a8432a" stroke-width="3"/><text x="192" y="115" text-anchor="middle" font-size="15" font-weight="bold" fill="#33261d">BUKU SENI</text><text x="192" y="134" text-anchor="middle" font-size="13" fill="#33261d">Kelas 5</text>`;
+    const d = 'M98 26L256 18V216L98 224Z';
+    s += lembut(190,228,120,18,.55) + `<path d="M256 18L282 32V226L256 216Z" fill="#efe4c8"/>` + ulang(9, i => garisS(`M${258+i*2.6} ${20+i*1.4}v${197+i*.6}`,'#b49a70',.8)) + `<path d="M98 224L124 236L282 226L256 216Z" fill="#fff9ea" stroke="#9a7c52"/>` +
+      dalam(d,'bata',{A:'daun',c1:'#4f8a62',c2:'#24503a',jarak:52,ukuran:46}) + volume(d) + `<path d="M98 26L120 25V223L98 224Z" fill="#8c2f1c"/>${garisS('M123 26v196','#3b140a',2,'opacity=".5"')}
+      <g transform="rotate(-2.9 188 118)"><rect x="134" y="92" width="112" height="56" rx="6" fill="#fffaf0" stroke="#8c2f1c" stroke-width="3"/><rect x="139" y="97" width="102" height="46" rx="3" fill="none" stroke="${EMAS}"/><text x="190" y="118" text-anchor="middle" font-size="15" font-family="Georgia,serif" font-weight="bold" fill="#33261d">BUKU SENI</text><text x="190" y="136" text-anchor="middle" font-size="12" font-family="Georgia,serif" fill="#33261d">Kelas 5</text></g><path d="M214 224v30l7-9 7 8v-30Z" fill="#a8432a"/>`;
   } else if (k == 'dinding') {
-    s += garisS('M112 48L180 12L248 48','#4a2c14',3) + bulat(180,12,5,'#4a2c14') + `<rect x="74" y="46" width="212" height="170" rx="6" fill="#8a5a30" stroke="#4a2c14" stroke-width="3"/><rect x="86" y="58" width="188" height="146" fill="#fff8e6"/><svg x="96" y="66" width="168" height="130" viewBox="0 0 168 130">${isiPola('menyudut',168,130,{A:'bunga'})}${m('matahari',84,65,58,0,'#d9a21b','#a8432a')}</svg>`;
+    s += `<rect x="82" y="56" width="212" height="174" fill="#2a1204" opacity=".22"/>` + garisS('M112 48L180 12L248 48','#4a2c14',2) + bulat(180,12,5,'#777') + bulat(178,10,2,'#eee');
+    s += [['M70 42H290L272 60H88Z','#b8803f'],['M290 42V218L272 200V60Z','#6b3b16'],['M290 218H70L88 200H272Z','#4f2a0e'],['M70 218V42L88 60V200Z','#94602c']].map(([d,w]) => `<path d="${d}" fill="${w}"/>`).join('') +
+      garisS('M76 48H284V212H76Z','#e8b86a',1.4,'stroke-dasharray="2 4"') + `<rect x="88" y="60" width="184" height="140" fill="#fff8e6"/><svg x="98" y="68" width="164" height="124" viewBox="0 0 164 124">${isiPola('menyudut',164,124,{A:'bunga'})}${m('matahari',82,62,62,0,'#d9a21b','#a8432a')}</svg><path d="M88 60H180L120 200H88Z" fill="#fff" opacity=".16"/>`;
   } else if (k == 'kain') {
-    const d = 'M46 34Q120 54 190 32T318 36Q306 120 328 210Q260 190 190 218T40 208Q58 120 46 34Z';
-    s += garisS('M30 32Q180 16 332 32','#4a2c14',8) + dalam(d,'pengulangan',{A:'kawung',c1:'#7a4a24',c2:'#3b2414',jarak:48,ukuran:47}) + volume(d) +
-      [110,180,250].map(x => garisS(`M${x} 46Q${x+18} 120 ${x-6} 204`,'#000',9,'opacity=".12"')).join('') + ulang(24, i => garisS(`M${48+i*11.6} ${207+Math.sin(i/3)*6}v18`,'#7a4a24',2.5));
+    const d = 'M46 36Q82 54 116 40Q150 26 184 44Q220 58 252 38Q288 24 318 38C306 100 336 150 326 214Q292 198 258 216Q222 232 188 212Q152 196 116 220Q78 236 40 210C58 156 26 100 46 36Z';
+    const lipat = idBaru();
+    s += lembut(184,232,160,18,.45) + `<path d="${d}" transform="translate(8 9)" fill="#2a1204" opacity=".25"/>` + dalam(d,'pengulangan',{A:'kawung',c1:'#8a4a1e',c2:'#3b2112',latar:'#ecd9ad',jarak:47,ukuran:47}) +
+      `<linearGradient id="${lipat}" x1="0" x2="1">${[[0,'#000',.45],[.1,'#fff',.3],[.22,'#000',.35],[.34,'#fff',.28],[.47,'#000',.3],[.6,'#fff',.3],[.72,'#000',.38],[.85,'#fff',.22],[1,'#000',.5]].map(([p,w,a]) => `<stop offset="${p}" stop-color="${w}" stop-opacity="${a}"/>`).join('')}</linearGradient><path d="${d}" fill="url(#${lipat})"/>` +
+      garisS('M30 34Q180 14 334 34','#5a3014',10) + garisS('M30 31Q180 11 334 31','#c99055',2.5) + bulat(30,34,8,'#4a2610') + bulat(334,34,8,'#4a2610') +
+      ulang(40, i => garisS(`M${46+i*7} ${213+Math.sin(i/2.4)*9}q${i%3-1} 9 ${i%2*2-1} 18`,'#7a4a24',1.4));
   } else if (k == 'keramik') {
-    const d = 'M148 28H212Q204 58 222 82Q278 130 240 196Q228 222 212 224H148Q132 222 120 196Q82 130 138 82Q156 58 148 28Z';
-    s += `<path d="${d}" fill="#e8f0f5"/>` + (() => { const c = idBaru(); return `<clipPath id="${c}"><path d="${d}"/></clipPath><g clip-path="url(#${c})"><rect x="60" y="96" width="240" height="84" fill="#1f3f73"/><rect x="60" y="102" width="240" height="72" fill="#f4f8fb"/>${ulang(6, i => m('bunga',92+i*36,138,42,0,'#1f3f73','#5d86bd'))}${ulang(9, i => m('ombak',80+i*26,76,22,0,'#1f3f73','#1f3f73') + m('segitiga',80+i*26,200,24,0,'#1f3f73','#5d86bd'))}</g>`; })() + volume(d) + elips(180,28,32,6,'#1f3f73');
+    const d = 'M150 30H210C204 52 204 64 222 80C262 106 272 150 248 190C236 212 230 220 216 226H144C130 220 124 212 112 190C88 150 98 106 138 80C156 64 156 52 150 30Z', c = idBaru(), kl = idBaru();
+    s += lembut(188,228,104,15,.6) + `<path d="${d}" fill="#eef4f2"/><clipPath id="${c}"><path d="${d}"/></clipPath><g clip-path="url(#${c})"><rect x="80" y="96" width="200" height="84" fill="#1f3f73"/><rect x="80" y="101" width="200" height="74" fill="#f4f8f6"/>${garisS('M80 106q100 9 200 0M80 169q100 9 200 0','#1f3f73',1.5)}${ulang(5, i => m('bunga',106+i*37,138,[30,40,46,40,30][i],0,'#2b559a','#1f3f73'))}${ulang(6, i => m('daun',125+i*37-18,138,17,i%2?35:-35,'#3a66a8','#1f3f73'))}${ulang(8, i => m('segitiga',106+i*22,200,22,180,'#2b559a','#1f3f73') + m('ombak',106+i*22,80,20,0,'#2b559a','#1f3f73'))}<rect x="80" y="30" width="200" height="14" fill="#1f3f73"/></g>` +
+      volume(d) + `<radialGradient id="${kl}"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>` + elips(138,128,10,46,`url(#${kl})`,14) + elips(230,112,5,14,`url(#${kl})`,-35) + elips(180,30,31,7,'#1f3f73') + elips(180,31,24,4.5,'#0d1d38');
   } else if (k == 'anyaman') {
-    const d = 'M80 100H280L252 218Q180 236 108 218Z';
-    const c = idBaru();
-    s += garisS('M108 100C112 6 248 6 252 100','#8a5a30',11) + garisS('M108 100C112 6 248 6 252 100','#d9a866',4,'stroke-dasharray="9 7"') +
-      `<clipPath id="${c}"><path d="${d}"/></clipPath><g clip-path="url(#${c})"><rect x="70" y="90" width="220" height="150" fill="#b98548"/>${ulang(8, j => ulang(11, i => {const merah = (i+j)%4==0 || (i-j+12)%4==0; return `<rect x="${72+i*20}" y="${96+j*18}" width="${(i+j)%2?18:8}" height="${(i+j)%2?8:16}" rx="3" fill="${merah?'#a8432a':'#e8bd7d'}" stroke="#6b3f18"/>`;}))}</g>` +
-      volume(d) + `<rect x="72" y="90" width="216" height="18" rx="9" fill="#8a5a30"/>` + ulang(18, i => garisS(`M${80+i*12} 92l8 14`,'#e8bd7d',2));
+    const d = 'M76 102H284L254 216Q180 238 106 216Z', c = idBaru(), h = idBaru(), v = idBaru(), me = idBaru();
+    const bilah = (x,y,w,t,f) => `<rect x="${x}" y="${y}" width="${w}" height="${t}" rx="3" fill="url(#${f})" stroke="#4a2a0e" stroke-width=".7"/>`;
+    s += lembut(182,228,130,17,.6) + garisS('M106 104C106 -2 254 -2 254 104','#6b3f18',13) + garisS('M106 104C106 -2 254 -2 254 104','#c8924f',7) + garisS('M106 104C106 -2 254 -2 254 104','#efcd94',7,'stroke-dasharray="5 9"') +
+      `<defs>${gradasi(h,'#f3d29a','#a8702f',0,1)}${gradasi(v,'#dba864','#8a5520',1,0)}${gradasi(me,'#c8573a','#7c2a16',0,1)}</defs><clipPath id="${c}"><path d="${d}"/></clipPath><g clip-path="url(#${c})"><rect x="60" y="90" width="240" height="150" fill="#4a2a0e"/>` +
+      ulang(10, j => ulang(15, i => { const x = 68+i*15, y = 98+j*14, f = ((i%8 < 4) != (j%6 < 3)) && j > 1 && j < 8 ? me : null; return (i+j)%2 ? bilah(x-3,y+2,21,10,f||h) : bilah(x+2,y-3,11,20,f||v); })) + `</g>` + volume(d) +
+      `<rect x="68" y="90" width="224" height="20" rx="10" fill="url(#${h})" stroke="#4a2a0e"/>` + ulang(19, i => garisS(`M${76+i*11.6} 92q9 7 6 16`,'#6b3f18',2.6)) + garisS('M108 214q72 20 144 0','#6b3f18',6);
   } else { /* kipas bambu */
-    const d = 'M180 214L52 112Q92 30 180 28Q268 30 308 112Z';
-    const c = idBaru();
-    s += `<clipPath id="${c}"><path d="${d}"/></clipPath><path d="${d}" fill="#f7e3b0"/><g clip-path="url(#${c})"><path d="M36 122Q100 26 180 26T324 122L300 140Q250 62 180 62T60 140Z" fill="#a8432a"/>${[[88,98],[128,70],[180,60],[232,70],[272,98]].map(([x,y],i) => m('bunga',x,y,34,0,'#d9a21b','#fdf3d8')).join('')}${m('kupu',180,122,84,0,'#1f3f73','#a8432a')}</g>` +
-      ulang(9, i => { const t = -52+i*13; return garisS(`M180 214L${180+150*Math.sin(t*Math.PI/144*1.1)} ${214-178*Math.cos(t*Math.PI/144*1.1)}`,'#8a5a30',1.8,'opacity=".6"'); }) +
-      `<path d="${d}" fill="none" stroke="#7a4a24" stroke-width="4"/><path d="M168 208H192L188 250Q180 256 172 250Z" fill="#8a5a30"/>` + bulat(180,214,9,'#d9a21b');
+    const c = idBaru(), R = 158, pt = (deg, r = R) => `${(180+r*Math.sin(deg*Math.PI/180)).toFixed(1)} ${(206-r*Math.cos(deg*Math.PI/180)).toFixed(1)}`;
+    const d = `M${pt(-68,46)}L${pt(-68)}A${R} ${R} 0 0 1 ${pt(68)}L${pt(68,46)}A46 46 0 0 0 ${pt(-68,46)}Z`;
+    s += lembut(184,228,140,16,.4) + `<clipPath id="${c}"><path d="${d}"/></clipPath><path d="${d}" transform="translate(7 8)" fill="#2a1204" opacity=".25"/><path d="${d}" fill="#f7e3b0"/><g clip-path="url(#${c})">${serat(360,260)}<path d="M${pt(-70,148)}A148 148 0 0 1 ${pt(70,148)}" fill="none" stroke="#8c2f1c" stroke-width="28"/><path d="M${pt(-70,132)}A132 132 0 0 1 ${pt(70,132)}" fill="none" stroke="${EMAS}" stroke-width="3"/>` +
+      ulang(11, i => m(i%2?'daun':'bunga', ...pt(-60+i*12,147).split(' ').map(Number), 23, -60+i*12, '#e6b23a', '#fdf3d8')) + m('kupu',180,120,92,0,'#1f3f73','#a8432a') + [-1,1].map(z => m('bunga',180+z*66,142,32,0,'#a8432a','#1f3f73') + m('daun',180+z*48,160,26,z*50,'#4f8a62','#24503a')).join('') +
+      ulang(12, i => `<path d="M180 206L${pt(-68+i*11.4,170)}L${pt(-68+i*11.4+5.7,170)}Z" fill="#3a1c04" opacity=".13"/>`) + `</g><path d="${d}" fill="none" stroke="#6b3f18" stroke-width="2.5"/>` +
+      ulang(13, i => garisS(`M180 206L${pt(-68+i*11.33,48)}`,'#8a5a30',5) + garisS(`M${pt(-68+i*11.33,46)}L${pt(-68+i*11.33,R)}`,'#8a5a30',1.2,'opacity=".55"')) + garisS(`M180 206L${pt(-68)}M180 206L${pt(68)}`,'#6b3f18',7) + `<path d="M172 206h16l-3 32q-5 6-10 0Z" fill="#6b3f18"/>` + bulat(180,206,9,EMAS,'stroke="#6b3f18" stroke-width="2"') + bulat(177,203,3,'#fff3c4');
   }
   return svg('360 260', s, 'ragam hias pada ' + k);
 }
 
-/* ---------- Ilustrasi utama: anak membuat ragam hias ---------- */
+/* ---------- Ilustrasi utama: tangan anak menggambar ragam hias di meja ---------- */
 function utama() {
-  const a = idBaru(), b = idBaru(), c = idBaru(), d = idBaru(), k = idBaru();
-  const kulit = `url(#${k})`;
-  let s = `<defs>${gradasi(a,'#f8e6bb','#e9c98c',0,1)}${gradasi(b,'#b4794a','#6e431f',0,1)}${gradasi(c,'#2c5c99','#17305a')}${gradasi(d,'#c4553a','#86301e',0,1)}${gradasi(k,'#f8cfa4','#dc9d6c')}</defs>
-  <rect width="600" height="440" rx="18" fill="url(#${a})"/>`;
-  s += ulang(7, j => ulang(10, i => m('kawung', 30+i*62, 24+j*62, 40, 0, '#dbb671', '#e6c689')));
-  /* kain batik tergantung */
-  s += garisS('M28 40H190','#6e431f',9) + `<svg x="40" y="42" width="138" height="178" viewBox="0 0 138 178">${isiPola('beraturan',138,178,{A:'kawung',B:'ketupat',c1:'#6b3414',c2:'#1f3f73',jarak:46,ukuran:42})}</svg>` +
-    `<rect x="40" y="42" width="138" height="178" fill="none" stroke="#a8432a" stroke-width="5"/>` + ulang(14, i => garisS(`M${44+i*10} 220v12`,'#a8432a',3));
-  /* bingkai di kanan */
-  s += `<rect x="430" y="48" width="132" height="132" rx="6" fill="#6e431f"/><svg x="439" y="57" width="114" height="114" viewBox="0 0 114 114">${isiPola('menyudut',114,114)}${m('matahari',57,57,44,0,'#d9a21b','#a8432a')}</svg>`;
-  s += m('kupu',398,62,48,18,'#a8432a','#d9a21b') + m('bunga',234,70,34,0,'#4f8a62','#d9a21b');
-  /* anak */
-  s += `<path d="M205 345Q200 232 300 222Q400 232 395 345Z" fill="#fff" stroke="#8b7a68" stroke-width="2"/>
-  <path d="M262 226L300 262L338 226L318 220H282Z" fill="#e8ecf3" stroke="#8b7a68" stroke-width="2"/>
-  <path d="M292 250L308 250L314 310L300 328L286 310Z" fill="url(#${d})"/>
-  <rect x="282" y="188" width="36" height="42" rx="14" fill="${kulit}"/>
-  <ellipse cx="300" cy="148" rx="62" ry="64" fill="${kulit}"/>
-  <ellipse cx="238" cy="154" rx="9" ry="14" fill="${kulit}"/><ellipse cx="362" cy="154" rx="9" ry="14" fill="${kulit}"/>
-  <path d="M236 150C218 72 270 66 300 70C352 58 392 96 364 156C358 122 346 112 330 106C300 130 262 128 250 116C242 124 238 134 236 150Z" fill="#2c1b14"/>`;
-  s += garisS('M262 92Q292 78 330 90M252 108Q270 96 290 96','#6a4a38',3) + garisS('M264 142q12-8 24 0M312 142q12-8 24 0','#3a2317',4);
-  s += [276,324].map(x => elips(x,158,7,9,'#2a1a12') + bulat(x+3,154,2.6,'#fff')).join('') +
-    elips(258,176,12,7,'#ee7f6c',0,'opacity=".55"') + elips(342,176,12,7,'#ee7f6c',0,'opacity=".55"') +
-    `<path d="M282 184Q300 206 318 184Q300 192 282 184Z" fill="#9b3a2c"/>` + garisS('M297 168q3 5 8 2','#b9744c',2.5);
-  /* meja */
-  s += `<path d="M22 338H578L596 440H4Z" fill="url(#${b})"/>` + garisS('M30 370H570M16 405H586','#5a3517',2,'opacity=".6"');
+  const kl = idBaru(), kl2 = idBaru(), bj = idBaru(), air = idBaru(), pl = idBaru(), kn = idBaru();
+  let s = `<defs>${gradasi(kl,'#e9b487','#b9744a')}${gradasi(kl2,'#f4c9a0','#c98a5e',0,1)}${gradasi(bj,'#ffffff','#c3ccd8')}${gradasi(air,'#d7eef5','#6ea6bd',1,0)}${gradasi(pl,'#f0d09a','#b9854a')}<clipPath id="${kn}"><rect width="600" height="440" rx="18"/></clipPath></defs><g clip-path="url(#${kn})">`;
+  /* meja kayu berpapan */
+  s += kayu(0,0,600,440,5) + [110,222,334].map((y,i) => garisS(`M0 ${y}H600`,'#3a1c08',2.5,'opacity=".7"') + garisS(`M0 ${y+2.5}H600`,'#e0ae76',1,'opacity=".5"') + garisS(`M${150+i*170} ${y-110}v110`,'#3a1c08',2,'opacity=".6"')).join('');
+  /* kain batik terlipat */
+  const kain = 'M-10 -10H218C196 30 206 62 168 82C132 100 104 84 82 122C62 156 30 150 -10 184Z';
+  s += `<path d="${kain}" transform="translate(10 12)" fill="#1c0b00" opacity=".35"/><clipPath id="${kl}k"><path d="${kain}"/></clipPath><g clip-path="url(#${kl}k)">${isiPola('pengulangan',240,210,{A:'kawung',c1:'#8a4a1e',c2:'#3b2112',latar:'#ead3a0',jarak:42,ukuran:42})}
+    ${[['M-10 60Q80 40 200 -10',26],['M-10 130Q70 100 130 -10',30],['M30 160Q90 90 220 30',20]].map(([d,t]) => garisS(d,'#2a1204',t,'opacity=".22"') + garisS(d,'#fff2d0',t/4,'opacity=".3" transform="translate(-9 -9)"')).join('')}</g>` +
+    garisS('M218 -10C196 30 206 62 168 82C132 100 104 84 82 122C62 156 30 150 -10 184','#5a2c0c',3);
   /* kertas gambar */
-  s += `<path d="M188 340H418L444 424H162Z" fill="#fffdf6" stroke="#c8ad7c" stroke-width="2"/>` +
-    [0,1,2,3,4].map(i => m(i%2?'daun':'bunga', 224+i*40, 366, 34, 0)).join('') + [0,1,2,3].map(i => m(i%2?'bunga':'daun', 240+i*42, 402, 32, 0, '#4f8a62', '#1f3f73')).join('');
-  /* lengan & pensil */
-  s += `<path d="M222 270Q180 330 232 372" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round"/>${elips(238,376,20,15,kulit,30)}
-  <path d="M378 270Q444 340 412 372" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round"/>
-  <path d="M418 334L378 398" stroke="url(#${c})" stroke-width="11"/><path d="M378 398l-9 15 17-9Z" fill="#f1c999"/>${elips(403,372,19,16,kulit,-30)}`;
-  s += garisS('M396 364l14 8M393 372l14 8','#b9744c',2);
-  /* gelas pensil dan palet */
-  s += [['#a8432a',-16,-14],['#d9a21b',0,0],['#4f8a62',14,12],['#1f3f73',26,20]].map(([w,x,r]) => `<g transform="translate(${82+x} 322) rotate(${r})"><rect x="-5" y="-62" width="10" height="66" fill="${w}"/><path d="M-5-62L0-76L5-62Z" fill="#f1c999"/></g>`).join('') +
-    `<path d="M56 318H122L114 376Q89 386 64 376Z" fill="url(#${c})"/>${m('ketupat',89,347,34,0,'#d9a21b','#a8432a')}
-    <path d="M466 392C452 352 516 334 556 356C590 376 574 416 540 408C522 404 520 424 500 424C480 424 470 408 466 392Z" fill="#e8bd7d" stroke="#7a4a24" stroke-width="3"/>` +
-    [['#a8432a',488,374],['#d9a21b',514,362],['#4f8a62',542,370],['#1f3f73',556,392],['#fdf3d8',490,400]].map(([w,x,y]) => bulat(x,y,10,w)).join('');
-  return svg('600 440', s, 'anak sekolah dasar menggambar pola ragam hias di atas kertas, dengan kain batik tergantung di belakangnya');
+  s += `<g transform="rotate(-3 300 240)"><rect x="160" y="112" width="292" height="300" fill="#1c0b00" opacity=".35" transform="translate(9 11)"/><rect x="156" y="106" width="292" height="300" fill="#fffcf2"/>`;
+  s += `<g transform="translate(156 106)">${serat(292,300)}<rect x="14" y="14" width="264" height="272" fill="none" stroke="#6b5a4a" stroke-width="1.2"/>${garisS('M146 14V286M14 150H278','#a99a86',.8,'stroke-dasharray="4 4"')}`;
+  s += [[14,14,0],[278,14,90],[278,286,180],[14,286,270]].map(([x,y,r],i) => `<g transform="translate(${x} ${y}) rotate(${r})">${garisS('M0 82Q52 52 82 0','#1f3f73',2.4)}${garisS('M0 70Q44 44 70 0',EMAS,3,'stroke-dasharray="1 6"')}${m('bunga',29,29,48,0,'#a8432a','#1f3f73')}${m('daun',62,17,24,95,'#4f8a62','#24503a')}${m('daun',17,62,24,175,'#4f8a62','#24503a')}</g>`).join('');
+  /* bunga tengah: sebagian diwarnai, sebagian masih sketsa */
+  const kelopak = 'M0-14C-22-26-22-58 0-72C22-58 22-26 0-14Z';
+  s += `<g transform="translate(146 150)">` + ulang(8, i => i < 5 ? `<g transform="rotate(${i*45})"><path d="${kelopak}" fill="${i%2?'#1f3f73':'#a8432a'}" stroke="${SOGA}" stroke-width="1.8"/><path d="M0-24C-11-33-11-50 0-60C11-50 11-33 0-24Z" fill="none" stroke="#fdf3d8" stroke-width="2"/>${bulat(0,-43,3.4,EMAS)}${ulang(5,j => garisS(`M${-8+j*4} -22l3 -9`,'#fff',.8,'opacity=".35"'))}</g>` : `<g transform="rotate(${i*45})"><path d="${kelopak}" fill="none" stroke="#6b6560" stroke-width="1.3"/><path d="M0-24C-11-33-11-50 0-60C11-50 11-33 0-24Z" fill="none" stroke="#8d877f" stroke-width="1"/></g>`) + m('lingkaran',0,0,44,0,'#d9a21b','#a8432a') + `</g></g></g>`;
+  /* daun dan bunga asli sebagai sumber inspirasi */
+  s += lembut(526,96,70,56,.45) + `<g transform="translate(452 -6) scale(.66) rotate(24 120 100)">${asli('daun')}</g><g transform="translate(470 58) scale(.6) rotate(-18 120 100)">${asli('bunga')}</g>`;
+  /* gelas air dan kuas */
+  s += lembut(308,66,66,40,.5) + elips(294,52,40,40,'#cfe8ef',0,'opacity=".55" stroke="#eef9fc" stroke-width="3"') + elips(294,52,32,32,`url(#${air})`,0,'opacity=".9"') + garisS('M270 40a28 28 0 0 1 30-15','#fff',4,'opacity=".8"') +
+    [[302,56,38,'#1f3f73'],[282,58,-24,'#a8432a']].map(([x,y,r,w]) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-3-78Q0-86 3-78L5-18H-5Z" fill="#c47d35" stroke="#5a3014"/><rect x="-5.5" y="-18" width="11" height="15" fill="#cfd6de" stroke="#6c747e"/><path d="M-6-3Q-8 12 0 22Q8 12 6-3Z" fill="${w}"/></g>`).join('');
+  /* palet cat */
+  s += lembut(96,306,96,66,.55) + `<path d="M22 292C14 232 92 214 138 244C174 268 160 312 128 308C108 305 104 322 118 332C130 350 108 366 74 356C40 346 26 322 22 292Z" fill="url(#${pl})" stroke="#7a4a24" stroke-width="2.5"/>` + elips(116,322,11,9,'#6d3d1c') +
+    [['#a8432a',52,276],['#d9a21b',82,252],['#4f8a62',118,260],['#1f3f73',136,286],['#fdf3d8',50,314],['#7b3f86',76,336]].map(([w,x,y]) => `<path d="M${x-13} ${y}c-2-10 10-15 18-10c10 3 10 14 1 17c-8 6-18 2-19-7Z" fill="${w}"/>${elips(x-4,y-5,5,3,'#fff',-25,'opacity=".6"')}`).join('');
+  /* pensil warna */
+  s += ['#a8432a','#e07b1f','#d9a21b','#4f8a62','#1f3f73','#7b3f86'].map((w,i) => `<g transform="translate(${516+i*14} ${292+i%2*9}) rotate(${-7+i*2})">${lembut(4,30,10,82,.4)}<rect x="-6" y="-62" width="12" height="138" fill="${w}"/><rect x="-2" y="-62" width="4" height="138" fill="${campur(w,.3)}"/><path d="M-6-62L0-90L6-62Q3-58 0-62Q-3-58-6-62Z" fill="#f1c999"/><path d="M-2.4-79L0-90L2.4-79Z" fill="${w}"/></g>`).join('');
+  s += `<g transform="rotate(14 84 402)">${lembut(88,412,46,24,.45)}<rect x="52" y="388" width="62" height="30" rx="6" fill="#f4f1ea"/><rect x="82" y="388" width="34" height="30" rx="4" fill="#2b5f9a"/></g>`;
+  /* lengan seragam & tangan kiri menahan kertas */
+  const kulit = `url(#${kl2})`, jari = (d, t) => garisS(d,'#a8663f',t+3) + garisS(d,`url(#${kl})`,t) + garisS(d,'#f7d2ae',t*.3,'opacity=".55" transform="translate(-2 -2)"');
+  const kuku = (x,y,r) => elips(x,y,5.4,8,'#f6cdbb',r,'stroke="#b9764e" stroke-width="1"') + elips(x-1.5,y-2.5,1.8,3,'#fff',r,'opacity=".7"');
+  const lengan = d => `<path d="${d}" fill="url(#${bj})" stroke="#9aa5b4" stroke-width="2"/>`;
+  s += lembut(180,372,80,60,.3) + jari('M152 392Q150 356 146 330',19) + jari('M170 388Q176 348 180 316',20) + jari('M188 394Q202 362 214 336',19) + jari('M200 408Q218 388 234 376',17) + jari('M160 408Q128 392 116 374',21) +
+    `<path d="M134 388Q138 358 166 354Q200 356 212 390Q214 424 188 452L134 452Q116 414 134 388Z" fill="${kulit}"/>` + kuku(146,331,-8) + kuku(180,317,6) + kuku(213,337,32) + kuku(232,377,55) + kuku(118,376,-42) +
+    garisS('M152 386q8-6 16-1M178 388q8-5 14 2','#b9764e',1.4,'opacity=".6"') + lengan('M118 436Q158 420 200 434L214 470H96Z') + garisS('M120 437Q158 424 198 436','#9aa5b4',1.5,'stroke-dasharray="4 4"');
+  /* tangan kanan memegang pensil */
+  s += lembut(398,356,74,44,.4) + `<g><path d="M330 268L338 250L432 360L418 372Z" fill="#1f3f73"/><path d="M338 262L425 366" stroke="#5d86bd" stroke-width="4"/><path d="M330 268L322 243L338 250Z" fill="#f1c999"/><path d="M326 255L322 243L329 246Z" fill="#1f3f73"/><path d="M432 360l9 11q-2 9-14 13l-9-12Z" fill="#d8737f"/></g>` +
+    `<path d="M404 344C430 322 464 342 476 368C488 396 490 420 500 452L428 452C420 426 398 418 388 400C372 388 388 356 404 344Z" fill="${kulit}" stroke="#a8663f" stroke-width="1.5"/>` +
+    jari('M452 396Q426 410 404 398',19) + jari('M448 372Q412 388 388 372',20) + jari('M434 350Q398 348 368 310',19) + jari('M416 410Q394 370 372 326',21) + kuku(369,312,-38) + kuku(373,328,-30) +
+    garisS('M412 352q10 2 16 10M430 340q12 4 16 14','#b9764e',1.4,'opacity=".6"') + lengan('M420 432Q462 414 508 430L548 470H418Z') + garisS('M422 434Q462 420 506 432','#9aa5b4',1.5,'stroke-dasharray="4 4"');
+  s += m('kupu',404,66,54,28,'#e07b1f','#3b2112') + cahaya(600,440) + `</g>`;
+  return svg('600 440', s, 'tangan anak berseragam sedang menggambar ragam hias di atas kertas, dikelilingi kain batik, cat, pensil warna, daun dan bunga asli');
 }
 
 /* ---------- Laboratorium stilasi: 5 tahap (0..4) ---------- */
@@ -275,10 +332,11 @@ function asli(k) {
   if (k == 'daun') return `<defs>${rg(g1,'#9ccc52','#2f6b32')}</defs>${garisS('M120 190Q122 170 118 156','#5b7a2c',6)}
     <path d="M118 158C92 156 62 134 66 104L74 108C66 86 78 62 92 52L94 60C98 40 112 26 124 14C130 30 146 38 148 56L156 52C172 70 178 92 166 108L174 108C174 138 146 156 118 158Z" fill="url(#${g1})"/>` +
     garisS('M118 158Q122 90 124 18M120 134Q100 122 76 112M121 134Q146 122 168 112M121 108Q104 92 88 64M122 108Q140 90 156 66M123 80L106 46M123 78L140 46','#d5e89a',2) +
-    garisS('M96 118l-12-4M104 100l-14-12M140 112l18-4M132 92l12-18','#bcd97e',1) + elips(146,128,5,3,'#8a6a1c',20,'opacity=".7"') + elips(92,88,3,2,'#8a6a1c',0,'opacity=".7"');
+    garisS('M96 118l-12-4M104 100l-14-12M140 112l18-4M132 92l12-18','#bcd97e',1) + ulang(7, i => garisS(`M${121+i*.3} ${138-i*15}q${-14-(i<4)*10} -2 ${-30+i*3} -16M${122+i*.3} ${134-i*15}q${14+(i<4)*10} -2 ${30-i*3} -16`,'#1f5128',.7,'opacity=".5"')) + garisS('M124 18Q152 52 166 108M124 18Q100 60 74 104','#e9f7b8',2.5,'opacity=".35"') + elips(146,128,5,3,'#8a6a1c',20,'opacity=".7"') + elips(92,88,3,2,'#8a6a1c',0,'opacity=".7"');
   if (k == 'bunga') return `<defs>${rg(g1,'#ffd9e2','#d4517a')}${rg(g2,'#ffe27a','#c9760f')}</defs>${garisS('M120 108Q112 150 124 196','#4d7c3a',6)}
     <path d="M118 160C94 138 70 146 62 160C82 176 104 176 118 160ZM122 172C142 148 170 154 178 164C160 184 136 188 122 172Z" fill="#5c9d4a"/>` +
     [0,52,100,156,205,255,308].map((r,i) => `<g transform="rotate(${r} 120 82)"><path d="M120 82C${96+i%3*3} 66 ${92+i%2*6} 24 118 ${14+i%3*4}C${146-i%2*5} ${20+i%3*3} 146 62 120 82Z" fill="url(#${g1})"/>${garisS('M120 74Q116 48 120 28M112 66l-5-22M128 66l6-20','#b23c66',1,'opacity=".6"')}</g>`).join('') +
+    [28,80,130,182,230,283,334].map((r,i) => `<g transform="rotate(${r} 120 82)"><path d="M120 82C104 70 ${102+i%3*2} 46 118 ${36+i%3*3}C136 46 138 70 120 82Z" fill="url(#${g1})" stroke="#c4517a" stroke-width=".8"/>${garisS('M120 76Q117 60 120 44','#b23c66',.8,'opacity=".55"')}</g>`).join('') +
     bulat(120,82,19,`url(#${g2})`) + ulang(30, i => { const r = Math.sqrt(i/30)*16, t = i*2.4; return bulat(120+r*Math.cos(t), 82+r*Math.sin(t), 1.8, '#7a4a14'); });
   if (k == 'kupu') return `<defs>${rg(g1,'#ffc34d','#c4560f')}</defs>` + [1,-1].map(s => `<g transform="translate(120 100) scale(${s} 1)">
     <path d="M4-14C24-68 92-90 108-68C114-44 90-14 62-6Q36 2 4 0Z" fill="url(#${g1})" stroke="#241408" stroke-width="6"/>
@@ -289,7 +347,7 @@ function asli(k) {
   return `<defs>${rg(g1,'#ffd27a','#d5621c')}</defs><path d="M172 100L218 62Q206 84 208 100Q206 118 220 140Z" fill="#e8872a"/>
     <path d="M82 66Q120 26 156 70ZM96 134Q116 168 134 132ZM140 128Q158 148 166 118Z" fill="#e8872a"/>
     <path d="M22 102C50 58 118 48 180 92V108C126 158 52 148 22 102Z" fill="url(#${g1})"/>` +
-    ulang(4, j => ulang(5, i => garisS(`M${82+i*18+j%2*9} ${76+j*15}q11 7 0 15`,'#a8480f',1.3))) + garisS('M68 74Q84 102 68 132','#a8480f',2) +
+    elips(96,78,44,8,'#fff',-6,'opacity=".3"') + ulang(4, j => ulang(5, i => garisS(`M${82+i*18+j%2*9} ${76+j*15}q11 7 0 15`,'#a8480f',1.3))) + garisS('M68 74Q84 102 68 132','#a8480f',2) +
     garisS('M184 98L212 72M186 100H206M184 104L212 130M92 62L110 46M112 58L128 46','#b5540f',1) + bulat(52,92,9,'#fff') + bulat(50,92,5,'#1a1008') + bulat(48,90,1.6,'#fff') + garisS('M24 108Q36 112 44 108','#7a3008',2) + elips(92,112,16,8,'#f7a64a',30);
 }
 /* bentuk utama (garis bantu) tiap objek */
@@ -299,18 +357,30 @@ const BANTU = {
   kupu: c => `<path d="M120 88L228 30L190 96ZM120 88L12 30L50 96Z" ${c}/><circle cx="166" cy="140" r="36" ${c}/><circle cx="74" cy="140" r="36" ${c}/><ellipse cx="120" cy="108" rx="8" ry="40" ${c}/>`,
   ikan: c => `<ellipse cx="100" cy="100" rx="80" ry="46" ${c}/><path d="M174 100L220 62V140Z" ${c}/><circle cx="52" cy="92" r="11" ${c}/>`
 };
+/* isen-isen: titik dan garis halus khas batik pada hasil akhir */
+function isen(k) {
+  const garisHalus = (d, w = KREM) => garisS(d, w, 1.3), cecek = (pts, w = KREM, r = 1.7) => pts.map(([x,y]) => bulat(x, y, r, w)).join('');
+  const busur = (n, cx, cy, rx, ry, w, r) => cecek(ulangTitik(n, cx, cy, rx, ry), w, r);
+  if (k == 'daun') return garisS('M120 22C176 52 172 126 120 153C68 126 64 52 120 22Z', EMAS, 2.6, 'stroke-dasharray="1 7"') + [1,-1].map(z => `<g transform="translate(120 0) scale(${z} 1)">${[58,82,106].map(y => garisHalus(`M7 ${y+22}Q18 ${y+16} 26 ${y+4}`) + cecek([[14,y+28],[23,y+22],[31,y+12]])).join('')}</g>`).join('');
+  if (k == 'bunga') return ulang(8, i => `<g transform="rotate(${i*45} 120 96)">${garisHalus('M120 66C106 54 108 36 120 25C132 36 134 54 120 66', EMAS)}${cecek([[108,48],[132,48],[110,38],[130,38],[120,72]])}</g><g transform="rotate(${i*45+22.5} 120 96)"><path d="M120 34Q128 24 120 8Q112 24 120 34Z" fill="${EMAS}" stroke="${SOGA}" stroke-width="1.5"/></g>`) + busur(24, 120, 96, 20.5, 20.5, SOGA, 1.6);
+  if (k == 'kupu') return [1,-1].map(z => `<g transform="translate(120 100) scale(${z} 1)">${[[20,-22],[28,-30],[38,-18],[52,-14],[40,-50],[52,-58],[22,-38],[76,-30],[82,-44],[20,26],[28,40],[44,52],[58,48],[20,44]].map(([x,y]) => bulat(x,y,2,KREM)).join('')}${garisHalus('M10-6Q30-20 44-30M12-2Q40-6 80-20M10 10Q22 24 30 34', EMAS)}${[[62,-38,17],[40,32,13]].map(([x,y,r]) => busur(14, x, y, r, r, EMAS, 1.5)).join('')}</g>`).join('');
+  return garisS('M30 100Q94 40 166 100', EMAS, 2.8, 'stroke-dasharray="1 7"') + garisS('M30 102Q94 158 166 102', EMAS, 2.8, 'stroke-dasharray="1 7"') + garisHalus('M180 96Q196 76 214 66M182 100H206M180 104Q196 124 214 134') + cecek([[196,90],[206,80],[196,110],[206,120],[78,100],[82,86],[82,114],[108,52],[124,48],[140,56],[112,146],[126,148]], EMAS, 2);
+}
+const ulangTitik = (n, cx, cy, rx, ry) => Array.from({length:n}, (_, i) => [+(cx + rx * Math.cos(i / n * 6.283)).toFixed(1), +(cy + ry * Math.sin(i / n * 6.283)).toFixed(1)]);
 function dekor(k, tahap) {   /* tahap 2 = polos, 3 = bergaris, 4 = berwarna */
-  const warna = tahap == 4, a = warna ? '#a8432a' : '#f6ead0', b = warna ? '#1f3f73' : '#efdcb4', e = warna ? '#d9a21b' : '#fffaf0', t = warna ? '#3b2414' : '#4a3826';
+  const warna = tahap == 4, e = warna ? '#e6b23a' : '#fffaf0', t = warna ? '#3b2112' : '#4a3826';
+  const [da, ga] = cat('#a8432a'), [db, gb] = cat('#1f3f73'), [dc, gc] = cat('#4f8a62'), [dd, gd] = cat('#2a5e40');
+  const a = warna ? ga : '#f6ead0', b = warna ? gb : '#efdcb4', defs = warna ? da + db + dc + dd : '';
   const bentuk = (d, f) => `<path d="${d}" fill="${f}" stroke="${t}" stroke-width="3.5" stroke-linejoin="round"/>`;
   const orn = warna ? KREM : t, v = tahap >= 3;
-  if (k == 'daun') return bentuk('M120 14C190 46 184 132 120 162C56 132 50 46 120 14Z', warna?'#4f8a62':a) + (v ? bentuk('M120 36C164 62 160 118 120 140C80 118 76 62 120 36Z', warna?'#2f6b4a':b) : '') +
+  if (k == 'daun') return defs + bentuk('M120 14C190 46 184 132 120 162C56 132 50 46 120 14Z', warna?gc:a) + (v ? bentuk('M120 36C164 62 160 118 120 140C80 118 76 62 120 36Z', warna?gd:b) : '') +
     garisS('M120 36V190', v?orn:t, 4) + (v ? [62,90,118].map(y => garisS(`M120 ${y}Q138 ${y-4} 144 ${y-20}a7 7 0 1 1 -10 4M120 ${y}Q102 ${y-4} 96 ${y-20}a7 7 0 1 0 10 4`, warna?e:t, 3)).join('') + [[120,24],[160,70],[80,70],[152,126],[88,126]].map(([x,y]) => bulat(x,y,4,warna?e:t)).join('') : '') + garisS('M120 162V190',t,5);
-  if (k == 'bunga') return ulang(8, i => `<g transform="rotate(${i*45} 120 96)">${bentuk('M120 80C94 66 96 30 120 14C144 30 146 66 120 80Z', warna?(i%2?b:a):a)}${v?garisS('M120 68V32M120 50l-9-11M120 50l9-11',orn,2.6)+bulat(120,24,3,warna?e:t):''}</g>`) +
+  if (k == 'bunga') return defs + ulang(8, i => `<g transform="rotate(${i*45} 120 96)">${bentuk('M120 80C94 66 96 30 120 14C144 30 146 66 120 80Z', warna?(i%2?b:a):a)}${v?garisS('M120 68V32M120 50l-9-11M120 50l9-11',orn,2.6)+bulat(120,24,3,warna?e:t):''}</g>`) +
     bulat(120,96,26,e,`stroke="${t}" stroke-width="3.5"`) + (v ? bulat(120,96,15,warna?a:'none',`stroke="${t}" stroke-width="2.5"`) + ulang(8, i => bulat(120,75.5,2.8,t,`transform="rotate(${i*45+22} 120 96)"`)) + garisS('M120 85l11 11-11 11-11-11Z', warna?KREM:t, 2.5) : '');
-  if (k == 'kupu') return [1,-1].map(s => `<g transform="translate(120 100) scale(${s} 1)">${bentuk('M4-12C16-78 100-92 106-52C108-18 66 2 4 0Z', a)}${bentuk('M4 4C50-2 90 24 72 56C50 92 8 56 4 4Z', b)}
+  if (k == 'kupu') return defs + [1,-1].map(s => `<g transform="translate(120 100) scale(${s} 1)">${bentuk('M4-12C16-78 100-92 106-52C108-18 66 2 4 0Z', a)}${bentuk('M4 4C50-2 90 24 72 56C50 92 8 56 4 4Z', b)}
     ${v ? garisS('M14-14C28-56 80-70 90-48C94-28 62-10 14-14ZM14 14C40 10 70 28 60 46C46 70 18 46 14 14Z', orn, 3) + bulat(62,-38,13,e,`stroke="${t}" stroke-width="2.5"`) + bulat(62,-38,5,t) + bulat(40,32,9,e,`stroke="${t}" stroke-width="2.5"`) + [[30,-48],[84,-62],[100,-34],[68,58],[24,48]].map(([x,y]) => bulat(x,y,3.4,warna?KREM:t)).join('') : ''}
     ${garisS(v?'M4-30C8-60 30-86 44-74C52-64 40-56 34-64':'M4-30Q14-60 36-76',t,3.5)}</g>`).join('') + elips(120,108,7,36,warna?'#3b2414':'#f6ead0',0,`stroke="${t}" stroke-width="3"`) + bulat(120,66,10,warna?'#3b2414':'#f6ead0',`stroke="${t}" stroke-width="3"`);
-  return bentuk(v?'M170 100C192 76 196 52 224 56C206 72 232 90 206 100C232 110 206 128 224 146C196 148 192 124 170 100Z':'M170 100L218 62V138Z', b) +
+  return defs + bentuk(v?'M170 100C192 76 196 52 224 56C206 72 232 90 206 100C232 110 206 128 224 146C196 148 192 124 170 100Z':'M170 100L218 62V138Z', b) +
     bentuk('M78 70Q116 22 158 74ZM92 132Q116 176 140 130Z', e) + bentuk('M20 100Q94 26 178 100Q94 174 20 100Z', a) +
     (v ? garisS('M70 66Q96 100 70 134', orn, 4) + ulang(3, j => ulang(4-j%2, i => garisS(`M${90+i*22+j%2*11} ${72+j*20}q18 10 0 20`, warna?KREM:t, 3))) + ulang(3, i => garisS(`M${100+i*16} ${60-(i==1)*6}v14`, t, 2.5) + bulat(104+i*14,146,3,t)) : '') +
     bulat(50,94,12,e,`stroke="${t}" stroke-width="3"`) + bulat(50,94,5,t) + (v ? garisS('M20 100q14 8 26 4M32 118a8 8 0 1 0 12 4', warna?KREM:t, 2.6) : '');
@@ -320,6 +390,7 @@ function stilasi(k, tahap) {
   if (tahap == 0) s += asli(k);
   else if (tahap == 1) s += `<g opacity=".45">${asli(k)}</g>` + BANTU[k]('fill="none" stroke="#c0271b" stroke-width="3" stroke-dasharray="8 6"');
   else s += dekor(k, tahap);
+  if (tahap == 4) { const [d, bayang] = [idBaru(), lembut(120, 102, 112, 96, .16)]; s = s.replace('fill="#fdf6e4"/>', `fill="#fdf6e4"/>${serat(240,200)}${bayang}`) + isen(k) + cahaya(240,200); }
   return svg('240 200', s, `${OBJEK[k]}: ${TAHAP[tahap]}`);
 }
 
